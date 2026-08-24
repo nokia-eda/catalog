@@ -1,0 +1,13 @@
+apiVersion: appstore.eda.nokia.com/v1
+kind: AppInstaller
+metadata:
+  name: remote_write-nokia-delete
+  namespace: eda-system
+spec:
+  operation: delete
+  apps:
+    - appId: remotewrite.eda.nokia.com
+      catalog: eda-catalog-builtin-apps
+      version:
+        type: semver
+        value: v7.0.0
