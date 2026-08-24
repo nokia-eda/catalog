@@ -1,31 +1,32 @@
 apiVersion: core.eda.nokia.com/v1
 kind: Manifest
 metadata:
-  name: influxdb-exporter
+  name: influxdbexporter
 spec:
   group: influxdb.eda.nokia.com
   version: v1alpha1
   title: InfluxDB Exporter
   description: Write EDA alarms or any EDB object to an InfluxDB server.
-  image: ghcr.io/nokia-eda/influxdb-exporter:v3.0.0
+  image: ghcr.io/nokia-eda/apps/influxdb:v7.0.0
   author: Nokia
   gitPathPrefix: /
   supportedCoreVersions:
-    - "v5.0"
+    - "v6.0"
   appInfo:
-    readme: README.md
-    documentation: DOCUMENTATION.md
-    license: LICENSE
+    readme: influxdbexporter/README.md
+    documentation: influxdbexporter/docs/
+    license: influxdbexporter/LICENSE
     screenshots:
-      - influx/assets/Influxdb_logo.png
+      - influxdbexporter/assets/Influxdb_logo.png
     categories:
       - "integrations"
-    settings: settings/openapi/eda_oas_influxdb.eda.nokia.com_appsettings.json
+    settings: influxdbexporter/settings/openapi/eda_oas_influxdb.eda.nokia.com_appsettings.json
     ociSpecVersion: v1.0.0
+    appImageDigest: sha256:0ab51c2abafcd8f10d399733fb951638d5499818f256479a60783e6cc6475d19
   components:
     - crd:
-        path: influx/config/crd/bases/influxdb.eda.nokia.com_exports.yaml
-        schema: influx/docs/openapiv3/eda_oas_influxdb.eda.nokia.com_exports.json
+        path: influxdbexporter/crds/influxdb.eda.nokia.com_exports.yaml
+        schema: influxdbexporter/openapiv3/eda_oas_influxdb.eda.nokia.com_exports.json
         namespaced: true
         api:
           expose: readWrite
@@ -36,13 +37,13 @@ spec:
           exportPolicy: all
           importPolicy: all
         names:
-          plural: exports
-          singular: export
           kind: Export
           listKind: ExportList
+          plural: exports
+          singular: export
     - crd:
-        path: influx/config/crd/bases/influxdb.eda.nokia.com_clusterexports.yaml
-        schema: influx/docs/openapiv3/eda_oas_influxdb.eda.nokia.com_clusterexports.json
+        path: influxdbexporter/crds/influxdb.eda.nokia.com_clusterexports.yaml
+        schema: influxdbexporter/openapiv3/eda_oas_influxdb.eda.nokia.com_clusterexports.json
         namespaced: false
         api:
           expose: readWrite
@@ -53,13 +54,13 @@ spec:
           exportPolicy: all
           importPolicy: all
         names:
-          plural: clusterexports
-          singular: clusterexport
           kind: ClusterExport
           listKind: ClusterExportList
+          plural: clusterexports
+          singular: clusterexport
     - crd:
-        path: influx/config/crd/bases/influxdb.eda.nokia.com_servers.yaml
-        schema: influx/docs/openapiv3/eda_oas_influxdb.eda.nokia.com_servers.json
+        path: influxdbexporter/crds/influxdb.eda.nokia.com_servers.yaml
+        schema: influxdbexporter/openapiv3/eda_oas_influxdb.eda.nokia.com_servers.json
         namespaced: true
         api:
           expose: readWrite
@@ -70,13 +71,13 @@ spec:
           exportPolicy: all
           importPolicy: all
         names:
-          singular: server
           kind: Server
           listKind: ServerList
           plural: servers
+          singular: server
     - crd:
-        path: influx/config/crd/bases/influxdb.eda.nokia.com_clusterservers.yaml
-        schema: influx/docs/openapiv3/eda_oas_influxdb.eda.nokia.com_clusterservers.json
+        path: influxdbexporter/crds/influxdb.eda.nokia.com_clusterservers.yaml
+        schema: influxdbexporter/openapiv3/eda_oas_influxdb.eda.nokia.com_clusterservers.json
         namespaced: false
         api:
           expose: readWrite
@@ -87,17 +88,19 @@ spec:
           exportPolicy: all
           importPolicy: all
         names:
-          singular: clusterserver
           kind: ClusterServer
           listKind: ClusterServerList
           plural: clusterservers
+          singular: clusterserver
     - cr:
-        path: influx/manifests/webhooks.yaml
+        path: influxdbexporter/manifests/webhooks.yaml
     - cr:
-        path: influx/manifests/deployment.yaml
+        path: influxdbexporter/manifests/deployment.yaml
     - cr:
-        path: alarms/alarms.yaml
+        path: influxdbexporter/alarms/alarms.yaml
   dependencies:
     - container:
-        name: influxdb-exporter-controller
-        image: image/influxdb-exporter-controller
+        name: influxdbexporter-controller
+        image: image/influxdbexporter-controller
+    - file:
+        path: influxdbexporter/api

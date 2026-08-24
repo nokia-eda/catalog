@@ -19,7 +19,7 @@
       "title": "Specification",
       "properties": {
         "influxDBExporterCPULimit": {
-          "description": "Set the CPU limit for the InfluxDB Exporter pod.",
+          "description": "Set the maximum CPU limit for the InfluxDB exporter.",
           "type": "string",
           "title": "CPU Limit",
           "default": "1",
@@ -28,7 +28,7 @@
           }
         },
         "influxDBExporterMemoryLimit": {
-          "description": "Set the memory limit for the InfluxDB Exporter pod.",
+          "description": "Set the maximum memory limit for the InfluxDB exporter.",
           "type": "string",
           "title": "Memory Limit",
           "default": "1Gi",
@@ -37,7 +37,7 @@
           }
         },
         "influxDBProxyConfig": {
-          "description": "Set the proxy config for the InfluxDB Exporter pod.",
+          "description": "A configMap with the proxy configuration for the InfluxDB exporter.\nExpected to include the keys HTTP_PROXY, HTTPS_PROXY and NO_PROXY.",
           "type": "string",
           "title": "Proxy Config",
           "default": "proxy-config",
