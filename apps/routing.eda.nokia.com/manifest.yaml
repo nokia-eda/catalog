@@ -8,7 +8,7 @@ spec:
   title: Routing
   description: |
     This application provides underlay routing resources for various Network Operating Systems.
-  image: ghcr.io/nokia-eda/apps/routing:v6.0.2
+  image: ghcr.io/nokia-eda/apps/routing:v7.0.0
   gitReference: 1da44402c90fbeba1161ccb8ea3350ef0353843d
   gitPathPrefix: /
   author: Nokia
@@ -17,6 +17,7 @@ spec:
     categories:
       - "networking"
     ociSpecVersion: v1.0.0
+    appImageDigest: sha256:876361bccec465d4ef55765799e8a670d1b7a0cd4df2a31844ea36fe52073f92
   supportedEndpoints:
     - "srl:24.10.*"
     - "srl:25.3.*"
@@ -31,7 +32,7 @@ spec:
     - "eos:4.33.2f:beta"
     - "nxos:10.5.2:alpha"
   supportedCoreVersions:
-    - "v5.0"
+    - "v6.0"
   components:
     - view:
         path: routing/ui/defaultinterface_dashboard.json
@@ -54,10 +55,10 @@ spec:
           expose: readWrite
         conversionScript: routing/intents/defaultinterface/conversion_v1.py
         names:
-          plural: defaultinterfaces
-          singular: defaultinterface
           kind: DefaultInterface
           listKind: DefaultInterfaceList
+          plural: defaultinterfaces
+          singular: defaultinterface
     - crd:
         path: routing/crds/routing.eda.nokia.com_defaultinterfacestates.yaml
         schema: routing/openapiv3/eda_oas_routing.eda.nokia.com_defaultinterfacestates.json
@@ -65,10 +66,10 @@ spec:
           expose: none
         conversionScript: routing/intents/defaultinterfacestate/conversion_v1.py
         names:
-          singular: defaultinterfacestate
           kind: DefaultInterfaceState
           listKind: DefaultInterfaceStateList
           plural: defaultinterfacestates
+          singular: defaultinterfacestate
     - crd:
         path: routing/crds/routing.eda.nokia.com_defaultrouters.yaml
         schema: routing/openapiv3/eda_oas_routing.eda.nokia.com_defaultrouters.json
@@ -80,10 +81,10 @@ spec:
           expose: readWrite
         conversionScript: routing/intents/defaultrouter/conversion_v1.py
         names:
-          plural: defaultrouters
-          singular: defaultrouter
           kind: DefaultRouter
           listKind: DefaultRouterList
+          plural: defaultrouters
+          singular: defaultrouter
     - crd:
         path: routing/crds/routing.eda.nokia.com_defaultrouterstates.yaml
         schema: routing/openapiv3/eda_oas_routing.eda.nokia.com_defaultrouterstates.json
@@ -91,10 +92,10 @@ spec:
           expose: none
         conversionScript: routing/intents/defaultrouterstate/conversion_v1.py
         names:
+          kind: DefaultRouterState
           listKind: DefaultRouterStateList
           plural: defaultrouterstates
           singular: defaultrouterstate
-          kind: DefaultRouterState
     - crd:
         path: routing/crds/routing.eda.nokia.com_drains.yaml
         schema: routing/openapiv3/eda_oas_routing.eda.nokia.com_drains.json
@@ -106,10 +107,10 @@ spec:
           expose: readWrite
         conversionScript: routing/intents/drain/conversion_v1.py
         names:
-          plural: drains
-          singular: drain
           kind: Drain
           listKind: DrainList
+          plural: drains
+          singular: drain
     - crd:
         path: routing/crds/routing.eda.nokia.com_drainstates.yaml
         schema: routing/openapiv3/eda_oas_routing.eda.nokia.com_drainstates.json
@@ -117,10 +118,10 @@ spec:
           expose: none
         conversionScript: routing/intents/drainstate/conversion_v1.py
         names:
-          plural: drainstates
-          singular: drainstate
           kind: DrainState
           listKind: DrainStateList
+          plural: drainstates
+          singular: drainstate
     - crd:
         path: routing/crds/routing.eda.nokia.com_systeminterfaces.yaml
         schema: routing/openapiv3/eda_oas_routing.eda.nokia.com_systeminterfaces.json
@@ -132,10 +133,10 @@ spec:
           expose: readWrite
         conversionScript: routing/intents/systeminterface/conversion_v1.py
         names:
-          plural: systeminterfaces
-          singular: systeminterface
           kind: SystemInterface
           listKind: SystemInterfaceList
+          plural: systeminterfaces
+          singular: systeminterface
     - crd:
         path: routing/crds/routing.eda.nokia.com_systeminterfacestates.yaml
         schema: routing/openapiv3/eda_oas_routing.eda.nokia.com_systeminterfacestates.json
@@ -143,10 +144,10 @@ spec:
           expose: none
         conversionScript: routing/intents/systeminterfacestate/conversion_v1.py
         names:
-          plural: systeminterfacestates
-          singular: systeminterfacestate
           kind: SystemInterfaceState
           listKind: SystemInterfaceStateList
+          plural: systeminterfacestates
+          singular: systeminterfacestate
     - script:
         path: routing/intents/defaultinterface/defaultinterface_intent.py
         type: config
@@ -204,16 +205,16 @@ spec:
         workflow: true
         ui:
           name: Route Lookup
+          category: Troubleshooting
         ai:
           matchTags:
-            - main
             - netops
         conversionScript: routing/intents/routelookup/conversion_v1.py
         names:
-          plural: routelookups
-          singular: routelookup
           kind: RouteLookup
           listKind: RouteLookupList
+          plural: routelookups
+          singular: routelookup
     - crd:
         api:
           expose: readWrite
@@ -223,16 +224,16 @@ spec:
         workflow: true
         ui:
           name: Route Trace
+          category: Troubleshooting
         ai:
           matchTags:
-            - main
             - netops
         conversionScript: routing/intents/routetrace/conversion_v1.py
         names:
-          plural: routetraces
-          singular: routetrace
           kind: RouteTrace
           listKind: RouteTraceList
+          plural: routetraces
+          singular: routetrace
     - crd:
         api:
           expose: readWrite
@@ -242,9 +243,9 @@ spec:
         workflow: true
         ui:
           name: Attachment Lookup
+          category: Troubleshooting
         ai:
           matchTags:
-            - main
             - netops
         conversionScript: routing/intents/attachmentlookup/conversion_v1.py
         names:
@@ -261,6 +262,7 @@ spec:
         workflow: true
         ui:
           name: System Ping
+          category: Troubleshooting
         conversionScript: routing/intents/systemping/conversion_v1.py
         names:
           kind: SystemPing
@@ -269,25 +271,72 @@ spec:
           singular: systemping
     - cr:
         path: routing/alarms/alarms.yaml
+    - crd:
+        api:
+          expose: readWrite
+        path: routing/crds/routing.eda.nokia.com_defaultloopbackinterfaces.yaml
+        schema: routing/openapiv3/eda_oas_routing.eda.nokia.com_defaultloopbackinterfaces.json
+        ui:
+          category: Underlay Routing
+          name: Loopback Interfaces
+        names:
+          kind: DefaultLoopbackInterface
+          listKind: DefaultLoopbackInterfaceList
+          plural: defaultloopbackinterfaces
+          singular: defaultloopbackinterface
+    - crd:
+        path: routing/crds/routing.eda.nokia.com_defaultloopbackinterfacestates.yaml
+        schema: routing/openapiv3/eda_oas_routing.eda.nokia.com_defaultloopbackinterfacestates.json
+        api:
+          expose: none
+        names:
+          kind: DefaultLoopbackInterfaceState
+          listKind: DefaultLoopbackInterfaceStateList
+          plural: defaultloopbackinterfacestates
+          singular: defaultloopbackinterfacestate
+    - script:
+        path: routing/intents/defaultloopbackinterface/defaultloopbackinterface_intent.py
+        type: config
+        trigger:
+          kind: DefaultLoopbackInterface
+    - script:
+        path: routing/intents/defaultloopbackinterfacestate/defaultloopbackinterfacestate_intent.py
+        type: state
+        trigger:
+          kind: DefaultLoopbackInterfaceState
   dependencies:
     - file:
         path: routing/intents
     - file:
         path: routing/api
     - file:
-        path: routingpolicies/
+        path: routingpolicies/api/v1/pysrc
     - file:
-        path: security/
+        path: routingpolicies/intents/common/policycommon.py
+    - file:
+        path: security/api/v1/pysrc
     - file:
         path: common/
     - file:
         path: utils/
     - file:
-        path: interfaces/
+        path: interfaces/api/v1/pysrc
     - file:
         path: routing/alarms/pysrc
     - file:
         path: routing/api/v1/pysrc
+    - container:
+        image: image/routelookup
+        name: routelookup
+    - container:
+        image: image/attachmentlookup
+        name: attachmentlookup
+    - container:
+        image: image/systemping
+        name: systemping
+    - container:
+        image: image/routetrace
+        name: routetrace
   requirements:
     - appId: interfaces.eda.nokia.com
-      version: v6.0.2
+      version: v7.0.0
