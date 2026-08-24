@@ -7,25 +7,26 @@ spec:
   version: v1alpha1
   title: GitHub
   description: Creates GitHub workflows and issues.
-  image: ghcr.io/nokia-eda/apps/github:v2.0.1
+  image: ghcr.io/nokia-eda/apps/github:v7.0.0
   author: Nokia
   gitPathPrefix: /
   supportedCoreVersions:
-    - "v5.0"
+    - "v6.0"
   appInfo:
-    readme: README.md
-    documentation: DOCUMENTATION.md
-    settings: settings/openapi/eda_oas_github.eda.nokia.com_appsettings.json
-    license: LICENSE
+    readme: github/README.md
+    documentation: github/docs/
+    license: github/LICENSE
     screenshots:
-      - gh/assets/github-logo.png
+      - github/assets/github-logo.png
     categories:
       - "integrations"
+    settings: github/settings/openapi/eda_oas_github.eda.nokia.com_appsettings.json
     ociSpecVersion: v1.0.0
+    appImageDigest: sha256:c2ad572e1006f8776c971b07d2c2ae42dc1a115f0c5e9924071900c6c50d76c4
   components:
     - crd:
-        path: gh/config/crd/bases/github.eda.nokia.com_githubinstances.yaml
-        schema: gh/docs/openapiv3/eda_oas_github.eda.nokia.com_githubinstances.json
+        path: github/crds/github.eda.nokia.com_githubinstances.yaml
+        schema: github/openapiv3/eda_oas_github.eda.nokia.com_githubinstances.json
         namespaced: true
         api:
           expose: readWrite
@@ -36,13 +37,13 @@ spec:
           exportPolicy: all
           importPolicy: all
         names:
-          singular: githubinstance
           kind: GitHubInstance
           listKind: GitHubInstanceList
           plural: githubinstances
+          singular: githubinstance
     - crd:
-        path: gh/config/crd/bases/github.eda.nokia.com_clustergithubinstances.yaml
-        schema: gh/docs/openapiv3/eda_oas_github.eda.nokia.com_clustergithubinstances.json
+        path: github/crds/github.eda.nokia.com_clustergithubinstances.yaml
+        schema: github/openapiv3/eda_oas_github.eda.nokia.com_clustergithubinstances.json
         namespaced: false
         api:
           expose: readWrite
@@ -53,13 +54,13 @@ spec:
           exportPolicy: all
           importPolicy: all
         names:
-          plural: clustergithubinstances
-          singular: clustergithubinstance
           kind: ClusterGitHubInstance
           listKind: ClusterGitHubInstanceList
+          plural: clustergithubinstances
+          singular: clustergithubinstance
     - crd:
-        path: gh/config/crd/bases/github.eda.nokia.com_githubactions.yaml
-        schema: gh/docs/openapiv3/eda_oas_github.eda.nokia.com_githubactions.json
+        path: github/crds/github.eda.nokia.com_githubactions.yaml
+        schema: github/openapiv3/eda_oas_github.eda.nokia.com_githubactions.json
         namespaced: true
         api:
           expose: readWrite
@@ -75,8 +76,8 @@ spec:
           plural: githubactions
           singular: githubaction
     - crd:
-        path: gh/config/crd/bases/github.eda.nokia.com_clustergithubactions.yaml
-        schema: gh/docs/openapiv3/eda_oas_github.eda.nokia.com_clustergithubactions.json
+        path: github/crds/github.eda.nokia.com_clustergithubactions.yaml
+        schema: github/openapiv3/eda_oas_github.eda.nokia.com_clustergithubactions.json
         namespaced: false
         api:
           expose: readWrite
@@ -87,13 +88,13 @@ spec:
           exportPolicy: all
           importPolicy: all
         names:
-          plural: clustergithubactions
-          singular: clustergithubaction
           kind: ClusterGitHubAction
           listKind: ClusterGitHubActionList
+          plural: clustergithubactions
+          singular: clustergithubaction
     - crd:
-        path: gh/config/crd/bases/github.eda.nokia.com_githubissues.yaml
-        schema: gh/docs/openapiv3/eda_oas_github.eda.nokia.com_githubissues.json
+        path: github/crds/github.eda.nokia.com_githubissues.yaml
+        schema: github/openapiv3/eda_oas_github.eda.nokia.com_githubissues.json
         namespaced: true
         api:
           expose: readWrite
@@ -109,8 +110,8 @@ spec:
           plural: githubissues
           singular: githubissue
     - crd:
-        path: gh/config/crd/bases/github.eda.nokia.com_clustergithubissues.yaml
-        schema: gh/docs/openapiv3/eda_oas_github.eda.nokia.com_clustergithubissues.json
+        path: github/crds/github.eda.nokia.com_clustergithubissues.yaml
+        schema: github/openapiv3/eda_oas_github.eda.nokia.com_clustergithubissues.json
         namespaced: false
         api:
           expose: readWrite
@@ -121,13 +122,13 @@ spec:
           exportPolicy: all
           importPolicy: all
         names:
+          kind: ClusterGitHubIssue
           listKind: ClusterGitHubIssueList
           plural: clustergithubissues
           singular: clustergithubissue
-          kind: ClusterGitHubIssue
     - crd:
-        path: gh/config/crd/bases/github.eda.nokia.com_creategithubissues.yaml
-        schema: gh/docs/openapiv3/eda_oas_github.eda.nokia.com_creategithubissues.json
+        path: github/crds/github.eda.nokia.com_creategithubissues.yaml
+        schema: github/openapiv3/eda_oas_github.eda.nokia.com_creategithubissues.json
         namespaced: true
         workflow: true
         api:
@@ -135,13 +136,13 @@ spec:
         ui:
           name: Create Github Issue
         names:
-          plural: creategithubissues
-          singular: creategithubissue
           kind: CreateGithubIssue
           listKind: CreateGithubIssueList
+          plural: creategithubissues
+          singular: creategithubissue
     - crd:
-        path: gh/config/crd/bases/github.eda.nokia.com_rungithubworkflows.yaml
-        schema: gh/docs/openapiv3/eda_oas_github.eda.nokia.com_rungithubworkflows.json
+        path: github/crds/github.eda.nokia.com_rungithubworkflows.yaml
+        schema: github/openapiv3/eda_oas_github.eda.nokia.com_rungithubworkflows.json
         namespaced: true
         workflow: true
         api:
@@ -149,19 +150,27 @@ spec:
         ui:
           name: Run Github Workflow
         names:
-          plural: rungithubworkflows
-          singular: rungithubworkflow
           kind: RunGithubWorkflow
           listKind: RunGithubWorkflowList
+          plural: rungithubworkflows
+          singular: rungithubworkflow
     - cr:
-        path: gh/manifests/webhooks.yaml
+        path: github/manifests/webhooks.yaml
     - cr:
-        path: gh/manifests/deployment.yaml
+        path: github/manifests/deployment.yaml
     - cr:
-        path: workflows/v1alpha1/create-github-issue/flowdefinition.yaml
+        path: github/workflows/create-github-issue/core_v1_flowdefinition.yaml
     - cr:
-        path: workflows/v1alpha1/run-github-workflow/flowdefinition.yaml
+        path: github/workflows/run-github-workflow/core_v1_flowdefinition.yaml
   dependencies:
     - container:
         name: github-controller
         image: image/github-controller
+    - container:
+        name: create-github-issue
+        image: image/create-github-issue
+    - container:
+        name: run-github-workflow
+        image: image/run-github-workflow
+    - file:
+        path: github/api
