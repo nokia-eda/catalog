@@ -1,0 +1,68 @@
+apiVersion: core.eda.nokia.com/v1
+kind: Manifest
+metadata:
+  name: discord
+spec:
+  group: discord.eda.nokia.com
+  version: v1alpha1
+  title: Discord
+  author: nokia
+  description: Sample description
+  image: ghcr.io/nokia-eda/apps/discord:v7.0.0
+  supportedCoreVersions:
+    - "v6.0"
+  appInfo:
+    categories:
+      - integrations
+    documentation: discord/docs
+    settings: discord/settings/openapi/eda_oas_discord.eda.nokia.com_appsettings.json
+    ociSpecVersion: v1.0.0
+    appImageDigest: sha256:159560c36b422ac1d326006d0b49a6b2e77581f7f039b072328f1981df3af6f2
+  components:
+    - crd:
+        api:
+          expose: readWrite
+        path: discord/crds/discord.eda.nokia.com_bots.yaml
+        schema: discord/openapiv3/eda_oas_discord.eda.nokia.com_bots.json
+        ui:
+          category: Discord
+          name: Bots
+        names:
+          kind: Bot
+          listKind: BotList
+          plural: bots
+          singular: bot
+    - crd:
+        api:
+          expose: readWrite
+        path: discord/crds/discord.eda.nokia.com_slashcommands.yaml
+        schema: discord/openapiv3/eda_oas_discord.eda.nokia.com_slashcommands.json
+        ui:
+          category: Discord
+          name: Slash Commands
+        names:
+          kind: SlashCommand
+          listKind: SlashCommandList
+          plural: slashcommands
+          singular: slashcommand
+    - crd:
+        api:
+          expose: readWrite
+        path: discord/crds/discord.eda.nokia.com_notifications.yaml
+        schema: discord/openapiv3/eda_oas_discord.eda.nokia.com_notifications.json
+        ui:
+          category: Discord
+          name: Notifications
+        names:
+          kind: Notification
+          listKind: NotificationList
+          plural: notifications
+          singular: notification
+    - cr:
+        path: discord/manifests/deployment.yaml
+  dependencies:
+    - container:
+        image: image/discord-controller
+        name: discord-controller
+    - file:
+        path: discord/api
