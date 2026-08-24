@@ -3,7 +3,7 @@ kind: Manifest
 metadata:
   name: prom-exporter
 spec:
-  image: ghcr.io/nokia-eda/apps/prom-exporter:v6.0.0
+  image: ghcr.io/nokia-eda/apps/prom:v7.0.0
   group: prom.eda.nokia.com
   version: v1alpha1
   title: Prometheus Exporter
@@ -11,22 +11,23 @@ spec:
   author: Nokia
   gitPathPrefix: /
   supportedCoreVersions:
-    - "v5.0"
+    - "v6.0"
   appInfo:
-    readme: README.md
-    documentation: DOCUMENTATION.md
+    readme: prom-exporter/README.md
+    documentation: prom-exporter/docs
     license: LICENSE
     screenshots:
-      - px/assets/screenshot1.png
-      - px/assets/screenshot2.png
+      - prom-exporter/assets/screenshot1.png
+      - prom-exporter/assets/screenshot2.png
     categories:
       - "monitoring"
-    settings: settings-openapi/eda_oas_prom.eda.nokia.com_appsettings.json
+    settings: prom-exporter/settings/openapi/eda_oas_prom.eda.nokia.com_appsettings.json
     ociSpecVersion: v1.0.0
+    appImageDigest: sha256:3595659eb22944533e4c027b6c9e42a379e1ccd61f09a5718e25b6eba22ade90
   components:
     - crd:
-        path: px/config/crd/bases/prom.eda.nokia.com_exports.yaml
-        schema: px/docs/openapiv3/eda_oas_prom.eda.nokia.com_exports.json
+        path: prom-exporter/crds/prom.eda.nokia.com_exports.yaml
+        schema: prom-exporter/openapiv3/eda_oas_prom.eda.nokia.com_exports.json
         namespaced: false
         api:
           expose: readWrite
@@ -42,8 +43,10 @@ spec:
           plural: exports
           singular: export
     - cr:
-        path: px/manifests/app_deployment.yaml
+        path: prom-exporter/manifests/deployment.yaml
   dependencies:
     - container:
         name: prom-exporter-controller
         image: image/prom-exporter-controller
+    - file:
+        path: prom-exporter/api
