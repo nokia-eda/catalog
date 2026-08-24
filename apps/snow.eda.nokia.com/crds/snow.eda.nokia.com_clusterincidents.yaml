@@ -3,7 +3,7 @@ apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
   annotations:
-    controller-gen.kubebuilder.io/version: v0.15.0
+    controller-gen.kubebuilder.io/version: v0.21.0
   name: clusterincidents.snow.eda.nokia.com
 spec:
   group: snow.eda.nokia.com
@@ -138,8 +138,9 @@ spec:
                             1: New
                             2: In Progress
                             3: On Hold
-                            4: Resolved
-                            6: Closed
+                            6: Resolved
+                            7: Closed
+                            8: Canceled
                         type: string
                       subCategory:
                         description: More specific subcategory within the main category.
@@ -157,6 +158,8 @@ spec:
                         type: string
                     type: object
                 type: object
+            required:
+            - sources
             type: object
           status:
             description: ClusterIncidentStatus defines the observed state of ClusterIncident

@@ -7,24 +7,21 @@ spec:
   version: v1alpha1
   title: ServiceNow
   description: This application creates ServiceNow incidents based on alarms from the network.
-  image: ghcr.io/nokia-eda/apps/service-now:v5.0.0
+  image: ghcr.io/nokia-eda/apps/snow:v7.0.0
   author: Nokia
   supportedCoreVersions:
-    - "v5.0"
+    - "v6.0"
   appInfo:
-    readme: README.md
-    documentation: DOCUMENTATION.md
-    license: LICENSE
-    screenshots:
-      - snow/assets/screenshot1.png
+    documentation: service-now/docs
     categories:
       - "integrations"
-    settings: settings-openapi/eda_oas_snow.eda.nokia.com_appsettings.json
+    settings: service-now/settings/openapi/eda_oas_snow.eda.nokia.com_appsettings.json
     ociSpecVersion: v1.0.0
+    appImageDigest: sha256:b40d561243be4dc56229ccbbc7be1d7825d71380209a306d8f1042e58fa625f2
   components:
     - crd:
-        path: snow/config/crd/bases/snow.eda.nokia.com_incidents.yaml
-        schema: snow/docs/openapiv3/eda_oas_snow.eda.nokia.com_incidents.json
+        path: service-now/crds/snow.eda.nokia.com_incidents.yaml
+        schema: service-now/openapiv3/eda_oas_snow.eda.nokia.com_incidents.json
         namespaced: true
         api:
           expose: readWrite
@@ -35,13 +32,13 @@ spec:
           exportPolicy: all
           importPolicy: all
         names:
+          kind: Incident
           listKind: IncidentList
           plural: incidents
           singular: incident
-          kind: Incident
     - crd:
-        path: snow/config/crd/bases/snow.eda.nokia.com_instances.yaml
-        schema: snow/docs/openapiv3/eda_oas_snow.eda.nokia.com_instances.json
+        path: service-now/crds/snow.eda.nokia.com_instances.yaml
+        schema: service-now/openapiv3/eda_oas_snow.eda.nokia.com_instances.json
         namespaced: true
         api:
           expose: readWrite
@@ -52,13 +49,13 @@ spec:
           exportPolicy: all
           importPolicy: all
         names:
-          plural: instances
-          singular: instance
           kind: Instance
           listKind: InstanceList
+          plural: instances
+          singular: instance
     - crd:
-        path: snow/config/crd/bases/snow.eda.nokia.com_clusterincidents.yaml
-        schema: snow/docs/openapiv3/eda_oas_snow.eda.nokia.com_clusterincidents.json
+        path: service-now/crds/snow.eda.nokia.com_clusterincidents.yaml
+        schema: service-now/openapiv3/eda_oas_snow.eda.nokia.com_clusterincidents.json
         namespaced: false
         api:
           expose: readWrite
@@ -69,13 +66,13 @@ spec:
           exportPolicy: all
           importPolicy: all
         names:
+          kind: ClusterIncident
           listKind: ClusterIncidentList
           plural: clusterincidents
           singular: clusterincident
-          kind: ClusterIncident
     - crd:
-        path: snow/config/crd/bases/snow.eda.nokia.com_clusterinstances.yaml
-        schema: snow/docs/openapiv3/eda_oas_snow.eda.nokia.com_clusterinstances.json
+        path: service-now/crds/snow.eda.nokia.com_clusterinstances.yaml
+        schema: service-now/openapiv3/eda_oas_snow.eda.nokia.com_clusterinstances.json
         namespaced: false
         api:
           expose: readWrite
@@ -86,13 +83,34 @@ spec:
           exportPolicy: all
           importPolicy: all
         names:
+          kind: ClusterInstance
           listKind: ClusterInstanceList
           plural: clusterinstances
           singular: clusterinstance
-          kind: ClusterInstance
+    - crd:
+        path: service-now/crds/snow.eda.nokia.com_createincidents.yaml
+        schema: service-now/openapiv3/eda_oas_snow.eda.nokia.com_createincidents.json
+        namespaced: false
+        workflow: true
+        api:
+          expose: readWrite
+        ui:
+          name: Create ServiceNow Incident
+        names:
+          kind: CreateIncident
+          listKind: CreateIncidentList
+          plural: createincidents
+          singular: createincident
     - cr:
-        path: snow/manifests/app_deployment.yaml
+        path: service-now/workflows/create-incident/core_v1_flowdefinition.yaml
+    - cr:
+        path: service-now/manifests/deployment.yaml
   dependencies:
     - container:
         name: service-now-controller
         image: image/service-now-controller
+    - container:
+        name: create-incident
+        image: image/create-incident
+    - file:
+        path: service-now/api
