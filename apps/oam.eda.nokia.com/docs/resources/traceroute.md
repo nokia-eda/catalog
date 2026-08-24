@@ -1,21 +1,23 @@
 ---
-resource_name: MirrorState
-resource_name_plural: mirrorstates
-resource_name_plural_title: Mirror States
-resource_name_acronym: MS
-crd_path: docs/oam.eda.nokia.com/crds/oam.eda.nokia.com_mirrorstates.yaml
+resource_name: Traceroute
+resource_name_plural: traceroutes
+resource_name_plural_title: Traceroutes
+resource_name_acronym: T
+crd_path: docs/oam.eda.nokia.com/crds/oam.eda.nokia.com_traceroutes.yaml
 # 'auto-crd' will automatically select between the normal resource and workflow icon
 icon: auto-crd
 ---
 
-# Mirror State
+# Traceroute
 
 -{{% import 'icons.html' as icons %}}-
 
 -{{ category(resource_name_plural) }}- → -{{ icons.circle(letter=resource_name_acronym, text=resource_name_plural_title) }}-
 
-!!! info "Documentation coming soon!"
+/// admonition | Documentation coming soon!
+    type: info
 
+///
 <!-- ## Dependencies
 
 ..

@@ -8,6 +8,7 @@ spec:
       - networking
     documentation: oam/docs
     ociSpecVersion: v1.0.0
+    appImageDigest: sha256:f83b84f2283042a3e1910c64bf22c591c97d85911ee73c9a6d91f9f1070d1cdd
   author: nokia
   components:
     - crd:
@@ -22,20 +23,20 @@ spec:
           icon: CloudUpgrade
         conversionScript: oam/intents/mirror/conversion_v1.py
         names:
-          plural: mirrors
-          singular: mirror
           kind: Mirror
           listKind: MirrorList
+          plural: mirrors
+          singular: mirror
     - crd:
         namespaced: true
         path: oam/crds/oam.eda.nokia.com_mirrorstates.yaml
         schema: oam/openapiv3/eda_oas_oam.eda.nokia.com_mirrorstates.json
         conversionScript: oam/intents/mirrorstate/conversion_v1.py
         names:
-          plural: mirrorstates
-          singular: mirrorstate
           kind: MirrorState
           listKind: MirrorStateList
+          plural: mirrorstates
+          singular: mirrorstate
     - script:
         path: oam/intents/mirror/mirror_intent.py
         trigger:
@@ -59,11 +60,11 @@ spec:
         workflow: true
         ai:
           matchTags:
-            - main
             - alarm
             - netops
         ui:
           name: Ping
+          category: Troubleshooting
         conversionScript: oam/intents/ping/conversion_v1.py
         names:
           kind: Ping
@@ -81,10 +82,10 @@ spec:
           expose: readWrite
         conversionScript: oam/intents/threshold/conversion_v1.py
         names:
-          plural: thresholds
-          singular: threshold
           kind: Threshold
           listKind: ThresholdList
+          plural: thresholds
+          singular: threshold
     - script:
         path: oam/intents/threshold/threshold_intent.py
         type: state
@@ -109,10 +110,27 @@ spec:
             - main
         conversionScript: oam/intents/techsupport/conversion_v1.py
         names:
-          plural: techsupports
-          singular: techsupport
           kind: TechSupport
           listKind: TechSupportList
+          plural: techsupports
+          singular: techsupport
+    - crd:
+        api:
+          expose: readWrite
+        namespaced: true
+        path: oam/crds/oam.eda.nokia.com_traceroutes.yaml
+        schema: oam/openapiv3/eda_oas_oam.eda.nokia.com_traceroutes.json
+        ui:
+          name: Trace Route
+          category: Troubleshooting
+        workflow: true
+        names:
+          kind: TraceRoute
+          listKind: TraceRouteList
+          plural: traceroutes
+          singular: traceroute
+    - cr:
+        path: oam/workflows/traceroute/core_v1_flowdefinition.yaml
   dependencies:
     - file:
         path: oam/intents
@@ -121,40 +139,59 @@ spec:
     - file:
         path: utils/
     - file:
-        path: services/
+        path: services/api/v2/pysrc
     - file:
-        path: filters/
+        path: filters/api/v1/pysrc
     - file:
-        path: interfaces/
+        path: filters/api/v1alpha1/pysrc
     - file:
-        path: qos/
+        path: filters/intents/common/filterqoscommon.py
+    - file:
+        path: filters/intents/common/filterutils.py
+    - file:
+        path: filters/intents/common/imports.py
+    - file:
+        path: filters/intents/filter/conversion_v1.py
+    - file:
+        path: filters/intents/mirrorfilter/conversion_v1.py
+    - file:
+        path: interfaces/api/v1/pysrc
     - file:
         path: oam/api
     - file:
-        path: routing/
+        path: routing/api/v1/pysrc
     - file:
-        path: topologies/
+        path: topologies/intents/common/gvk.py
     - file:
         path: oam/api/v1/pysrc
+    - container:
+        image: image/techsupport
+        name: techsupport
+    - container:
+        image: image/traceroute
+        name: traceroute
+    - container:
+        image: image/ping
+        name: ping
   requirements:
     - appId: services.eda.nokia.com
-      version: v6.0.2
+      version: v7.0.0
     - appId: filters.eda.nokia.com
-      version: v6.0.2
+      version: v7.0.0
     - appId: interfaces.eda.nokia.com
-      version: v6.0.2
+      version: v7.0.0
     - appId: qos.eda.nokia.com
-      version: v6.0.2
+      version: v7.0.0
     - appId: topologies.eda.nokia.com
-      version: v6.0.2
+      version: v7.0.0
   description: |
     This application provides the ping workflow, along with mirroring services for interfaces, subinterfaces and ipfilters.
   gitPathPrefix: /
   gitReference: 1da44402c90fbeba1161ccb8ea3350ef0353843d
   group: oam.eda.nokia.com
-  image: ghcr.io/nokia-eda/apps/oam:v6.0.2
+  image: ghcr.io/nokia-eda/apps/oam:v7.0.0
   supportedCoreVersions:
-    - "v5.0"
+    - "v6.0"
   supportedEndpoints:
     - "srl:24.10.*"
     - "srl:25.3.*"
