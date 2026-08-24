@@ -8,7 +8,7 @@ spec:
   title: Protocols
   description: |
     This application provides resources related to routing protocols for various Network Operating Systems.
-  image: ghcr.io/nokia-eda/apps/protocols:v6.0.2
+  image: ghcr.io/nokia-eda/apps/protocols:v7.0.0
   gitReference: 1da44402c90fbeba1161ccb8ea3350ef0353843d
   gitPathPrefix: /
   author: Nokia
@@ -17,6 +17,7 @@ spec:
     categories:
       - "networking"
     ociSpecVersion: v1.0.0
+    appImageDigest: sha256:fd6fd40faaff4a15acdde5955ec0a1148c900b0fc30c225d8bafb7362d4be648
   supportedEndpoints:
     - "srl:24.10.*"
     - "srl:25.3.*"
@@ -30,8 +31,9 @@ spec:
     - "sros:26.3.*"
     - "eos:4.33.2f:beta"
     - "nxos:10.5.2:alpha"
+    - "junos:26.2.*"
   supportedCoreVersions:
-    - "v5.0"
+    - "v6.0"
   components:
     - view:
         path: protocols/ui/defaultbgppeer_dashboard.json
@@ -64,10 +66,10 @@ spec:
           expose: readWrite
         conversionScript: protocols/intents/defaultbgpgroup/conversion_v2.py
         names:
-          plural: defaultbgpgroups
-          singular: defaultbgpgroup
           kind: DefaultBGPGroup
           listKind: DefaultBGPGroupList
+          plural: defaultbgpgroups
+          singular: defaultbgpgroup
     - crd:
         path: protocols/crds/protocols.eda.nokia.com_defaultbgpgroupdeployments.yaml
         schema: protocols/openapiv3/eda_oas_protocols.eda.nokia.com_defaultbgpgroupdeployments.json
@@ -75,10 +77,10 @@ spec:
           expose: none
         conversionScript: protocols/intents/defaultbgpgroupdeployment/conversion_v2.py
         names:
-          plural: defaultbgpgroupdeployments
-          singular: defaultbgpgroupdeployment
           kind: DefaultBGPGroupDeployment
           listKind: DefaultBGPGroupDeploymentList
+          plural: defaultbgpgroupdeployments
+          singular: defaultbgpgroupdeployment
     - crd:
         path: protocols/crds/protocols.eda.nokia.com_defaultbgppeers.yaml
         schema: protocols/openapiv3/eda_oas_protocols.eda.nokia.com_defaultbgppeers.json
@@ -105,10 +107,10 @@ spec:
           expose: readWrite
         conversionScript: protocols/intents/defaultstaticroute/conversion_v2.py
         names:
-          plural: defaultstaticroutes
-          singular: defaultstaticroute
           kind: DefaultStaticRoute
           listKind: DefaultStaticRouteList
+          plural: defaultstaticroutes
+          singular: defaultstaticroute
     - crd:
         path: protocols/crds/protocols.eda.nokia.com_defaultaggregateroutes.yaml
         schema: protocols/openapiv3/eda_oas_protocols.eda.nokia.com_defaultaggregateroutes.json
@@ -120,10 +122,10 @@ spec:
           expose: readWrite
         conversionScript: protocols/intents/defaultaggregateroute/conversion_v2.py
         names:
-          plural: defaultaggregateroutes
-          singular: defaultaggregateroute
           kind: DefaultAggregateRoute
           listKind: DefaultAggregateRouteList
+          plural: defaultaggregateroutes
+          singular: defaultaggregateroute
     - crd:
         path: protocols/crds/protocols.eda.nokia.com_defaultroutereflectors.yaml
         schema: protocols/openapiv3/eda_oas_protocols.eda.nokia.com_defaultroutereflectors.json
@@ -135,10 +137,10 @@ spec:
           expose: readWrite
         conversionScript: protocols/intents/defaultroutereflector/conversion_v2.py
         names:
-          plural: defaultroutereflectors
-          singular: defaultroutereflector
           kind: DefaultRouteReflector
           listKind: DefaultRouteReflectorList
+          plural: defaultroutereflectors
+          singular: defaultroutereflector
     - crd:
         path: protocols/crds/protocols.eda.nokia.com_defaultroutereflectorclients.yaml
         schema: protocols/openapiv3/eda_oas_protocols.eda.nokia.com_defaultroutereflectorclients.json
@@ -150,10 +152,10 @@ spec:
           expose: readWrite
         conversionScript: protocols/intents/defaultroutereflectorclient/conversion_v2.py
         names:
-          plural: defaultroutereflectorclients
-          singular: defaultroutereflectorclient
           kind: DefaultRouteReflectorClient
           listKind: DefaultRouteReflectorClientList
+          plural: defaultroutereflectorclients
+          singular: defaultroutereflectorclient
     - crd:
         path: protocols/crds/protocols.eda.nokia.com_bgpgroups.yaml
         schema: protocols/openapiv3/eda_oas_protocols.eda.nokia.com_bgpgroups.json
@@ -165,10 +167,10 @@ spec:
           expose: readWrite
         conversionScript: protocols/intents/bgpgroup/conversion_v2.py
         names:
-          plural: bgpgroups
-          singular: bgpgroup
           kind: BGPGroup
           listKind: BGPGroupList
+          plural: bgpgroups
+          singular: bgpgroup
     - crd:
         path: protocols/crds/protocols.eda.nokia.com_bgpgroupdeployments.yaml
         schema: protocols/openapiv3/eda_oas_protocols.eda.nokia.com_bgpgroupdeployments.json
@@ -176,10 +178,10 @@ spec:
           expose: none
         conversionScript: protocols/intents/bgpgroupdeployment/conversion_v2.py
         names:
-          plural: bgpgroupdeployments
-          singular: bgpgroupdeployment
           kind: BGPGroupDeployment
           listKind: BGPGroupDeploymentList
+          plural: bgpgroupdeployments
+          singular: bgpgroupdeployment
     - crd:
         path: protocols/crds/protocols.eda.nokia.com_bgpgroupstates.yaml
         schema: protocols/openapiv3/eda_oas_protocols.eda.nokia.com_bgpgroupstates.json
@@ -187,10 +189,10 @@ spec:
           expose: none
         conversionScript: protocols/intents/bgpgroupstate/conversion_v2.py
         names:
-          singular: bgpgroupstate
           kind: BGPGroupState
           listKind: BGPGroupStateList
           plural: bgpgroupstates
+          singular: bgpgroupstate
     - crd:
         path: protocols/crds/protocols.eda.nokia.com_bgppeers.yaml
         schema: protocols/openapiv3/eda_oas_protocols.eda.nokia.com_bgppeers.json
@@ -202,10 +204,10 @@ spec:
           expose: readWrite
         conversionScript: protocols/intents/bgppeer/conversion_v2.py
         names:
-          singular: bgppeer
           kind: BGPPeer
           listKind: BGPPeerList
           plural: bgppeers
+          singular: bgppeer
     - crd:
         path: protocols/crds/protocols.eda.nokia.com_staticroutes.yaml
         schema: protocols/openapiv3/eda_oas_protocols.eda.nokia.com_staticroutes.json
@@ -217,10 +219,10 @@ spec:
           expose: readWrite
         conversionScript: protocols/intents/staticroute/conversion_v2.py
         names:
-          plural: staticroutes
-          singular: staticroute
           kind: StaticRoute
           listKind: StaticRouteList
+          plural: staticroutes
+          singular: staticroute
     - crd:
         path: protocols/crds/protocols.eda.nokia.com_aggregateroutes.yaml
         schema: protocols/openapiv3/eda_oas_protocols.eda.nokia.com_aggregateroutes.json
@@ -232,10 +234,10 @@ spec:
           expose: readWrite
         conversionScript: protocols/intents/aggregateroute/conversion_v2.py
         names:
-          singular: aggregateroute
           kind: AggregateRoute
           listKind: AggregateRouteList
           plural: aggregateroutes
+          singular: aggregateroute
     - crd:
         path: protocols/crds/protocols.eda.nokia.com_bgppeerstates.yaml
         schema: protocols/openapiv3/eda_oas_protocols.eda.nokia.com_bgppeerstates.json
@@ -243,10 +245,10 @@ spec:
           expose: none
         conversionScript: protocols/intents/bgppeerstate/conversion_v2.py
         names:
-          plural: bgppeerstates
-          singular: bgppeerstate
           kind: BGPPeerState
           listKind: BGPPeerStateList
+          plural: bgppeerstates
+          singular: bgppeerstate
     - crd:
         path: protocols/crds/protocols.eda.nokia.com_routereflectors.yaml
         schema: protocols/openapiv3/eda_oas_protocols.eda.nokia.com_routereflectors.json
@@ -258,10 +260,10 @@ spec:
           expose: readWrite
         conversionScript: protocols/intents/routereflector/conversion_v2.py
         names:
-          plural: routereflectors
-          singular: routereflector
           kind: RouteReflector
           listKind: RouteReflectorList
+          plural: routereflectors
+          singular: routereflector
     - crd:
         path: protocols/crds/protocols.eda.nokia.com_routereflectorclients.yaml
         schema: protocols/openapiv3/eda_oas_protocols.eda.nokia.com_routereflectorclients.json
@@ -273,10 +275,10 @@ spec:
           expose: readWrite
         conversionScript: protocols/intents/routereflectorclient/conversion_v2.py
         names:
-          plural: routereflectorclients
-          singular: routereflectorclient
           kind: RouteReflectorClient
           listKind: RouteReflectorClientList
+          plural: routereflectorclients
+          singular: routereflectorclient
     - crd:
         path: protocols/crds/protocols.eda.nokia.com_routereflectorstates.yaml
         schema: protocols/openapiv3/eda_oas_protocols.eda.nokia.com_routereflectorstates.json
@@ -284,10 +286,10 @@ spec:
           expose: none
         conversionScript: protocols/intents/routereflectorstate/conversion_v2.py
         names:
-          plural: routereflectorstates
-          singular: routereflectorstate
           kind: RouteReflectorState
           listKind: RouteReflectorStateList
+          plural: routereflectorstates
+          singular: routereflectorstate
     - crd:
         path: protocols/crds/protocols.eda.nokia.com_routereflectorclientstates.yaml
         schema: protocols/openapiv3/eda_oas_protocols.eda.nokia.com_routereflectorclientstates.json
@@ -295,10 +297,10 @@ spec:
           expose: none
         conversionScript: protocols/intents/routereflectorclientstate/conversion_v2.py
         names:
-          plural: routereflectorclientstates
-          singular: routereflectorclientstate
           kind: RouteReflectorClientState
           listKind: RouteReflectorClientStateList
+          plural: routereflectorclientstates
+          singular: routereflectorclientstate
     - crd:
         api:
           expose: readWrite
@@ -310,10 +312,10 @@ spec:
           icon: Path
         conversionScript: protocols/intents/defaultospfinstance/conversion_v2.py
         names:
-          plural: defaultospfinstances
-          singular: defaultospfinstance
           kind: DefaultOSPFInstance
           listKind: DefaultOSPFInstanceList
+          plural: defaultospfinstances
+          singular: defaultospfinstance
     - crd:
         api:
           expose: none
@@ -321,10 +323,10 @@ spec:
         schema: protocols/openapiv3/eda_oas_protocols.eda.nokia.com_defaultospfinstancedeployments.json
         conversionScript: protocols/intents/defaultospfinstancedeployment/conversion_v2.py
         names:
-          plural: defaultospfinstancedeployments
-          singular: defaultospfinstancedeployment
           kind: DefaultOSPFInstanceDeployment
           listKind: DefaultOSPFInstanceDeploymentList
+          plural: defaultospfinstancedeployments
+          singular: defaultospfinstancedeployment
     - crd:
         api:
           expose: readWrite
@@ -336,10 +338,10 @@ spec:
           icon: Network
         conversionScript: protocols/intents/defaultospfarea/conversion_v2.py
         names:
-          plural: defaultospfareas
-          singular: defaultospfarea
           kind: DefaultOSPFArea
           listKind: DefaultOSPFAreaList
+          plural: defaultospfareas
+          singular: defaultospfarea
     - crd:
         api:
           expose: none
@@ -347,10 +349,10 @@ spec:
         schema: protocols/openapiv3/eda_oas_protocols.eda.nokia.com_defaultospfareadeployments.json
         conversionScript: protocols/intents/defaultospfareadeployment/conversion_v2.py
         names:
-          plural: defaultospfareadeployments
-          singular: defaultospfareadeployment
           kind: DefaultOSPFAreaDeployment
           listKind: DefaultOSPFAreaDeploymentList
+          plural: defaultospfareadeployments
+          singular: defaultospfareadeployment
     - crd:
         api:
           expose: readWrite
@@ -362,10 +364,10 @@ spec:
           icon: Interface
         conversionScript: protocols/intents/defaultospfinterface/conversion_v2.py
         names:
+          kind: DefaultOSPFInterface
           listKind: DefaultOSPFInterfaceList
           plural: defaultospfinterfaces
           singular: defaultospfinterface
-          kind: DefaultOSPFInterface
     - crd:
         api:
           expose: readWrite
@@ -377,10 +379,10 @@ spec:
           icon: Path
         conversionScript: protocols/intents/ospfinstance/conversion_v2.py
         names:
-          plural: ospfinstances
-          singular: ospfinstance
           kind: OSPFInstance
           listKind: OSPFInstanceList
+          plural: ospfinstances
+          singular: ospfinstance
     - crd:
         api:
           expose: none
@@ -388,10 +390,10 @@ spec:
         schema: protocols/openapiv3/eda_oas_protocols.eda.nokia.com_ospfinstancedeployments.json
         conversionScript: protocols/intents/ospfinstancedeployment/conversion_v2.py
         names:
-          plural: ospfinstancedeployments
-          singular: ospfinstancedeployment
           kind: OSPFInstanceDeployment
           listKind: OSPFInstanceDeploymentList
+          plural: ospfinstancedeployments
+          singular: ospfinstancedeployment
     - crd:
         api:
           expose: readWrite
@@ -403,10 +405,10 @@ spec:
           icon: Network
         conversionScript: protocols/intents/ospfarea/conversion_v2.py
         names:
-          singular: ospfarea
           kind: OSPFArea
           listKind: OSPFAreaList
           plural: ospfareas
+          singular: ospfarea
     - crd:
         api:
           expose: none
@@ -414,10 +416,10 @@ spec:
         schema: protocols/openapiv3/eda_oas_protocols.eda.nokia.com_ospfareadeployments.json
         conversionScript: protocols/intents/ospfareadeployment/conversion_v2.py
         names:
-          singular: ospfareadeployment
           kind: OSPFAreaDeployment
           listKind: OSPFAreaDeploymentList
           plural: ospfareadeployments
+          singular: ospfareadeployment
     - crd:
         api:
           expose: readWrite
@@ -429,10 +431,10 @@ spec:
           icon: Interface
         conversionScript: protocols/intents/ospfinterface/conversion_v2.py
         names:
-          plural: ospfinterfaces
-          singular: ospfinterface
           kind: OSPFInterface
           listKind: OSPFInterfaceList
+          plural: ospfinterfaces
+          singular: ospfinterface
     - crd:
         path: protocols/crds/protocols.eda.nokia.com_ospfareastates.yaml
         schema: protocols/openapiv3/eda_oas_protocols.eda.nokia.com_ospfareastates.json
@@ -440,10 +442,10 @@ spec:
           expose: none
         conversionScript: protocols/intents/ospfareastate/conversion_v2.py
         names:
-          plural: ospfareastates
-          singular: ospfareastate
           kind: OSPFAreaState
           listKind: OSPFAreaStateList
+          plural: ospfareastates
+          singular: ospfareastate
     - crd:
         path: protocols/crds/protocols.eda.nokia.com_ospfinstancestates.yaml
         schema: protocols/openapiv3/eda_oas_protocols.eda.nokia.com_ospfinstancestates.json
@@ -451,10 +453,10 @@ spec:
           expose: none
         conversionScript: protocols/intents/ospfinstancestate/conversion_v2.py
         names:
-          plural: ospfinstancestates
-          singular: ospfinstancestate
           kind: OSPFInstanceState
           listKind: OSPFInstanceStateList
+          plural: ospfinstancestates
+          singular: ospfinstancestate
     - crd:
         path: protocols/crds/protocols.eda.nokia.com_ospfinterfacestates.yaml
         schema: protocols/openapiv3/eda_oas_protocols.eda.nokia.com_ospfinterfacestates.json
@@ -462,10 +464,12 @@ spec:
           expose: none
         conversionScript: protocols/intents/ospfinterfacestate/conversion_v2.py
         names:
-          singular: ospfinterfacestate
           kind: OSPFInterfaceState
           listKind: OSPFInterfaceStateList
           plural: ospfinterfacestates
+          singular: ospfinterfacestate
+    - cr:
+        path: protocols/resources/nodesidpool.yaml
     - script:
         path: protocols/intents/defaultbgpgroup/defaultbgpgroup_intent.py
         type: config
@@ -621,6 +625,46 @@ spec:
         type: state
         trigger:
           kind: OSPFInterfaceState
+    - script:
+        path: protocols/intents/defaultisisinstance/defaultisisinstance_intent.py
+        type: config
+        trigger:
+          kind: DefaultISISInstance
+    - script:
+        path: protocols/intents/defaultisisinstancedeployment/defaultisisinstancedeployment_intent.py
+        type: config
+        trigger:
+          kind: DefaultISISInstanceDeployment
+    - script:
+        path: protocols/intents/defaultisisinterface/defaultisisinterface_intent.py
+        type: config
+        trigger:
+          kind: DefaultISISInterface
+    - script:
+        path: protocols/intents/isisinstance/isisinstance_intent.py
+        type: config
+        trigger:
+          kind: ISISInstance
+    - script:
+        path: protocols/intents/isisinstancedeployment/isisinstancedeployment_intent.py
+        type: config
+        trigger:
+          kind: ISISInstanceDeployment
+    - script:
+        path: protocols/intents/isisinterface/isisinterface_intent.py
+        type: config
+        trigger:
+          kind: ISISInterface
+    - script:
+        path: protocols/intents/isisinstancestate/isisinstancestate_intent.py
+        type: state
+        trigger:
+          kind: ISISInstanceState
+    - script:
+        path: protocols/intents/isisinterfacestate/isisinterfacestate_intent.py
+        type: state
+        trigger:
+          kind: ISISInterfaceState
     - cr:
         path: protocols/workflows/analyzealarm/core_v1_flowdefinition.yaml
     - crd:
@@ -629,10 +673,10 @@ spec:
         schema: protocols/openapiv3/eda_oas_protocols.eda.nokia.com_analyzealarms.json
         workflow: true
         names:
-          plural: analyzealarms
-          singular: analyzealarm
           kind: AnalyzeAlarm
           listKind: AnalyzeAlarmList
+          plural: analyzealarms
+          singular: analyzealarm
     - cr:
         path: protocols/workflows/checkdefaultbgppeers/core_v1_flowdefinition.yaml
     - crd:
@@ -645,13 +689,110 @@ spec:
         conversionScript: protocols/intents/checkdefaultbgppeers/conversion_v2.py
         ui:
           name: Check BGP
+          category: Troubleshooting
         names:
-          plural: checkdefaultbgppeerss
-          singular: checkdefaultbgppeers
           kind: CheckDefaultBgpPeers
           listKind: CheckDefaultBgpPeersList
+          plural: checkdefaultbgppeerss
+          singular: checkdefaultbgppeers
     - cr:
         path: protocols/alarms/alarms.yaml
+    - crd:
+        api:
+          expose: readWrite
+        path: protocols/crds/protocols.eda.nokia.com_isisinstances.yaml
+        schema: protocols/openapiv3/eda_oas_protocols.eda.nokia.com_isisinstances.json
+        ui:
+          category: Virtual Networks
+          name: ISIS Instances
+          icon: Path
+        names:
+          kind: ISISInstance
+          listKind: ISISInstanceList
+          plural: isisinstances
+          singular: isisinstance
+    - crd:
+        api:
+          expose: readWrite
+        path: protocols/crds/protocols.eda.nokia.com_defaultisisinstances.yaml
+        schema: protocols/openapiv3/eda_oas_protocols.eda.nokia.com_defaultisisinstances.json
+        ui:
+          category: Underlay Routing
+          name: Default ISIS Instances
+          icon: Path
+        names:
+          kind: DefaultISISInstance
+          listKind: DefaultISISInstanceList
+          plural: defaultisisinstances
+          singular: defaultisisinstance
+    - crd:
+        api:
+          expose: none
+        path: protocols/crds/protocols.eda.nokia.com_defaultisisinstancedeployments.yaml
+        schema: protocols/openapiv3/eda_oas_protocols.eda.nokia.com_defaultisisinstancedeployments.json
+        names:
+          kind: DefaultISISInstanceDeployment
+          listKind: DefaultISISInstanceDeploymentList
+          plural: defaultisisinstancedeployments
+          singular: defaultisisinstancedeployment
+    - crd:
+        api:
+          expose: none
+        path: protocols/crds/protocols.eda.nokia.com_isisinstancedeployments.yaml
+        schema: protocols/openapiv3/eda_oas_protocols.eda.nokia.com_isisinstancedeployments.json
+        names:
+          kind: ISISInstanceDeployment
+          listKind: ISISInstanceDeploymentList
+          plural: isisinstancedeployments
+          singular: isisinstancedeployment
+    - crd:
+        api:
+          expose: readWrite
+        path: protocols/crds/protocols.eda.nokia.com_isisinterfaces.yaml
+        schema: protocols/openapiv3/eda_oas_protocols.eda.nokia.com_isisinterfaces.json
+        ui:
+          category: Virtual Networks
+          name: ISIS Interfaces
+          icon: Interface
+        names:
+          kind: ISISInterface
+          listKind: ISISInterfaceList
+          plural: isisinterfaces
+          singular: isisinterface
+    - crd:
+        api:
+          expose: readWrite
+        path: protocols/crds/protocols.eda.nokia.com_defaultisisinterfaces.yaml
+        schema: protocols/openapiv3/eda_oas_protocols.eda.nokia.com_defaultisisinterfaces.json
+        ui:
+          category: Underlay Routing
+          name: Default ISIS Interfaces
+          icon: Interface
+        names:
+          kind: DefaultISISInterface
+          listKind: DefaultISISInterfaceList
+          plural: defaultisisinterfaces
+          singular: defaultisisinterface
+    - crd:
+        path: protocols/crds/protocols.eda.nokia.com_isisinstancestates.yaml
+        schema: protocols/openapiv3/eda_oas_protocols.eda.nokia.com_isisinstancestates.json
+        api:
+          expose: none
+        names:
+          kind: ISISInstanceState
+          listKind: ISISInstanceStateList
+          plural: isisinstancestates
+          singular: isisinstancestate
+    - crd:
+        path: protocols/crds/protocols.eda.nokia.com_isisinterfacestates.yaml
+        schema: protocols/openapiv3/eda_oas_protocols.eda.nokia.com_isisinterfacestates.json
+        api:
+          expose: none
+        names:
+          kind: ISISInterfaceState
+          listKind: ISISInterfaceStateList
+          plural: isisinterfacestates
+          singular: isisinterfacestate
   dependencies:
     - file:
         path: protocols/intents
@@ -660,25 +801,37 @@ spec:
     - file:
         path: utils/
     - file:
-        path: interfaces/
+        path: interfaces/api/v1/pysrc
     - file:
-        path: routing/
+        path: routing/api/v1/pysrc
     - file:
-        path: routingpolicies/
+        path: routing/intents/defaultinterface/common.py
     - file:
-        path: services/
+        path: mpls/api/v1alpha1/pysrc
     - file:
-        path: security/
+        path: routingpolicies/api/v1/pysrc
     - file:
-        path: protocols/api
+        path: routingpolicies/intents/common/policycommon.py
+    - file:
+        path: services/api/v2/pysrc
+    - file:
+        path: security/api/v1/pysrc
     - file:
         path: protocols/alarms/pysrc
     - file:
         path: protocols/api/v2/pysrc
+    - container:
+        image: image/analyzealarm
+        name: analyzealarm
+    - container:
+        image: image/checkdefaultbgppeers
+        name: checkdefaultbgppeers
+    - file:
+        path: protocols/api
   requirements:
     - appId: interfaces.eda.nokia.com
-      version: v6.0.2
+      version: v7.0.0
     - appId: routing.eda.nokia.com
-      version: v6.0.2
+      version: v7.0.0
     - appId: security.eda.nokia.com
-      version: v6.0.2
+      version: v7.0.0

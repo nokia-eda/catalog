@@ -20,12 +20,12 @@ This means that it has support for more routing protocols, which are required to
 
 ## Dependencies
 
-As the Default BGP Group is not configured on the node before a [`DefaultBGPPeer`](bgppeer.md) references it, there are no prerequisites that must be fulfilled before this resource is created. Although every parameter can be overridden individually by the [`DefaultBGPPeer`](bgppeer.md), a `DefaultBGPGroup` must be created first.
+As the Default BGP Group is not configured on the node before a [`DefaultBGPPeer`](defaultbgppeer.md) references it, there are no prerequisites that must be fulfilled before this resource is created. Although every parameter can be overridden individually by the [`DefaultBGPPeer`](defaultbgppeer.md), a `DefaultBGPGroup` must be created first.
 
 ## Referenced resources
 
-- [`Policy`](../../../routingpolicies.eda.nokia.com/docs/resources/policy.md): specification of BGP import and export policies
-- [`Keychain`](../../../security.eda.nokia.com/docs/resources/keychain.md): authentication parameters for the BGP session
+- [`Policy`](-{{ ref_app_doc('routingpolicies', 'policy') }}-): specification of BGP import and export policies
+- [`Keychain`](-{{ ref_app_doc('security', 'keychain') }}-): authentication parameters for the BGP session
 
 ## Examples
 

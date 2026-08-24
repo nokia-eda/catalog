@@ -14,11 +14,7 @@ icon: auto-crd
 
 -{{ category(resource_name_plural) }}- → -{{ icons.circle(letter=resource_name_acronym, text=resource_name_plural_title) }}-
 
-The `BGPGroup` enables centralized management of BGP peer configurations.
-This resource allows setting a description, common BGP settings, and
-peer-specific configurations, simplifying the consistent application
-of policies across multiple peers. It also includes transport settings,
-such as local TCP address configuration, passive mode, and TCP MSS.
+The `BGPGroup` enables centralized management of BGP peer configurations. This resource allows setting a description, common BGP settings, and peer-specific configurations, simplifying the consistent application of policies across multiple peers. It also includes transport settings, such as local TCP address configuration, passive mode, and TCP MSS.
 
 A `BGPGroup` resource defines BGP protocol parameters that are inherited by the [`BGPPeer`](bgppeer.md) resources that reference this group. The parameters set on the [`BGPPeer`](bgppeer.md) level override the group-level parameters.
 
@@ -34,13 +30,13 @@ Although every group-level parameter can be overridden individually on the [`BGP
 
 The following resources are referenced in the specification of the `BGPGroup`:
 
-### [`Policy`](../../../routingpolicies.eda.nokia.com/docs/resources/policy.md)
+### [`Policy`](-{{ ref_app_doc('routingpolicies', 'policy') }}-)
 
 The [`BGPPeer`](bgppeer.md) resources that the `RouteReflector` creates towards each selected [`RouteReflectorClient`](routereflectorclient.md) inherit import/export policies from the assigned [`BGPGroup`](#dependencies). This behavior can be overridden by specifying policies in the `RouteReflector`. Click [here](bgppeer.md#policy) for more information on BGP import/export policies.
 
-### [`KeyChain`](../../../security.eda.nokia.com/docs/resources/keychain.md)
+### [`KeyChain`](-{{ ref_app_doc('security', 'keychain') }}-)
 
-To secure the connection between two BGP peers, a secret authentication key can be configured in a keychain. This ensures that only BGP speakers with the password can establish a connection. Multiple keys can be defined in a [`Keychain`](../../../security.eda.nokia.com/docs/resources/keychain.md) to enable automatic key rollover.
+To secure the connection between two BGP peers, a secret authentication key can be configured in a keychain. This ensures that only BGP speakers with the password can establish a connection. Multiple keys can be defined in a [`Keychain`](-{{ ref_app_doc('security', 'keychain') }}-) to enable automatic key rollover.
 
 ## Examples
 
