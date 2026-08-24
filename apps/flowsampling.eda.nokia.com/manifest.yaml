@@ -8,12 +8,13 @@ spec:
       - networking
     documentation: flowsampling/docs
     ociSpecVersion: v1.0.0
+    appImageDigest: sha256:ae89d77a566bac09c0b3e816dfdb42540a893a3cbb3363d895038358fc720c17
   author: nokia
   description: This application provides sampling (sflow, ipfix, etc) configuration for Network Operating Systems.
   group: flowsampling.eda.nokia.com
-  image: ghcr.io/nokia-eda/apps/flowsampling:v6.0.2
+  image: ghcr.io/nokia-eda/apps/flowsampling:v7.0.0
   supportedCoreVersions:
-    - "v5.0"
+    - "v6.0"
   title: Flow Sampling
   version: v1alpha1
   components:
@@ -27,10 +28,10 @@ spec:
           name: sFlow
           icon: Expand
         names:
-          plural: sflows
-          singular: sflow
           kind: SFlow
           listKind: SFlowList
+          plural: sflows
+          singular: sflow
     - script:
         path: flowsampling/intents/sflow/sflow_intent.py
         trigger:
@@ -42,10 +43,10 @@ spec:
         path: flowsampling/crds/flowsampling.eda.nokia.com_sflowstates.yaml
         schema: flowsampling/openapiv3/eda_oas_flowsampling.eda.nokia.com_sflowstates.json
         names:
-          singular: sflowstate
           kind: SFlowState
           listKind: SFlowStateList
           plural: sflowstates
+          singular: sflowstate
     - script:
         path: flowsampling/intents/sflowstate/sflowstate_intent.py
         trigger:
@@ -53,11 +54,11 @@ spec:
         type: state
   requirements:
     - appId: routing.eda.nokia.com
-      version: v6.0.2
+      version: v7.0.0
     - appId: services.eda.nokia.com
-      version: v6.0.2
+      version: v7.0.0
     - appId: bootstrap.eda.nokia.com
-      version: v6.0.2
+      version: v7.0.0
   dependencies:
     - file:
         path: flowsampling/intents
@@ -66,19 +67,13 @@ spec:
     - file:
         path: utils/
     - file:
-        path: filters/
+        path: routing/api/v1/pysrc
     - file:
-        path: qos/
+        path: services/api/v2/pysrc
     - file:
-        path: routing/
+        path: bootstrap/api/v1/pysrc
     - file:
-        path: routingpolicies/
-    - file:
-        path: services/
-    - file:
-        path: bootstrap/
-    - file:
-        path: interfaces/
+        path: interfaces/api/v1/pysrc
     - file:
         path: flowsampling/api
     - file:
