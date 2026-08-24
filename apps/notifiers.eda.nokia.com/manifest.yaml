@@ -8,25 +8,25 @@ spec:
   title: Notifier
   author: Nokia
   description: Notifies users using external providers
-  image: ghcr.io/nokia-eda/apps/notifier:v6.0.0
+  image: ghcr.io/nokia-eda/apps/notifiers:v7.0.0
   gitPathPrefix: /
   supportedCoreVersions:
-    - "v5.0"
+    - "v6.0"
   appInfo:
-    readme: README.md
-    documentation: DOCUMENTATION.md
-    license: LICENSE
+    readme: notifier/docs/README.md
+    documentation: notifier/docs
+    license: notifier/docs/LICENSE.md
     screenshots:
       - notifier/assets/screenshot1.png
-      - notifier/assets/screenshot2.png
     categories:
       - "integrations"
-    settings: settings-openapi/eda_oas_notifiers.eda.nokia.com_appsettings.json
+    settings: notifier/settings/openapi/eda_oas_notifiers.eda.nokia.com_appsettings.json
     ociSpecVersion: v1.0.0
+    appImageDigest: sha256:1223e678abf994c8fd613df4d79a58ee6570fa4323b9274803e44a1267ce5b95
   components:
     - crd:
-        path: notifier/config/crd/bases/notifiers.eda.nokia.com_notifiers.yaml
-        schema: notifier/docs/openapiv3/eda_oas_notifiers.eda.nokia.com_notifiers.json
+        path: notifier/crds/notifiers.eda.nokia.com_notifiers.yaml
+        schema: notifier/openapiv3/eda_oas_notifiers.eda.nokia.com_notifiers.json
         namespaced: true
         api:
           expose: readWrite
@@ -37,13 +37,13 @@ spec:
           exportPolicy: all
           importPolicy: spec
         names:
+          kind: Notifier
           listKind: NotifierList
           plural: notifiers
           singular: notifier
-          kind: Notifier
     - crd:
-        path: notifier/config/crd/bases/notifiers.eda.nokia.com_providers.yaml
-        schema: notifier/docs/openapiv3/eda_oas_notifiers.eda.nokia.com_providers.json
+        path: notifier/crds/notifiers.eda.nokia.com_providers.yaml
+        schema: notifier/openapiv3/eda_oas_notifiers.eda.nokia.com_providers.json
         namespaced: true
         api:
           expose: readWrite
@@ -54,13 +54,13 @@ spec:
           exportPolicy: all
           importPolicy: spec
         names:
-          plural: providers
-          singular: provider
           kind: Provider
           listKind: ProviderList
+          plural: providers
+          singular: provider
     - crd:
-        path: notifier/config/crd/bases/notifiers.eda.nokia.com_clusternotifiers.yaml
-        schema: notifier/docs/openapiv3/eda_oas_notifiers.eda.nokia.com_clusternotifiers.json
+        path: notifier/crds/notifiers.eda.nokia.com_clusternotifiers.yaml
+        schema: notifier/openapiv3/eda_oas_notifiers.eda.nokia.com_clusternotifiers.json
         namespaced: false
         api:
           expose: readWrite
@@ -71,13 +71,13 @@ spec:
           exportPolicy: all
           importPolicy: spec
         names:
-          plural: clusternotifiers
-          singular: clusternotifier
           kind: ClusterNotifier
           listKind: ClusterNotifierList
+          plural: clusternotifiers
+          singular: clusternotifier
     - crd:
-        path: notifier/config/crd/bases/notifiers.eda.nokia.com_clusterproviders.yaml
-        schema: notifier/docs/openapiv3/eda_oas_notifiers.eda.nokia.com_clusterproviders.json
+        path: notifier/crds/notifiers.eda.nokia.com_clusterproviders.yaml
+        schema: notifier/openapiv3/eda_oas_notifiers.eda.nokia.com_clusterproviders.json
         namespaced: false
         api:
           expose: readWrite
@@ -88,17 +88,19 @@ spec:
           exportPolicy: all
           importPolicy: spec
         names:
-          plural: clusterproviders
-          singular: clusterprovider
           kind: ClusterProvider
           listKind: ClusterProviderList
+          plural: clusterproviders
+          singular: clusterprovider
     - cr:
         path: notifier/manifests/webhooks.yaml
     - cr:
-        path: notifier/manifests/app_deployment.yaml
+        path: notifier/manifests/deployment.yaml
     - cr:
-        path: alarms/alarms.yaml
+        path: notifier/alarms/alarms.yaml
   dependencies:
     - container:
         name: notifier-controller
         image: image/notifier-controller
+    - file:
+        path: notifier/api
