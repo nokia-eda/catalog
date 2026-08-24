@@ -8,7 +8,7 @@ spec:
   title: Fabrics
   description: |
     This application provides automation resources relating to datacenter fabrics.
-  image: ghcr.io/nokia-eda/apps/fabrics:v6.0.2
+  image: ghcr.io/nokia-eda/apps/fabrics:v7.0.0
   gitReference: 1da44402c90fbeba1161ccb8ea3350ef0353843d
   gitPathPrefix: /
   author: Nokia
@@ -17,6 +17,7 @@ spec:
       - "networking"
     documentation: fabrics/docs
     ociSpecVersion: v1.0.0
+    appImageDigest: sha256:69ac5c8f5becefd869a82fd066a7009aab9f03f09858f40f4d63d1ecba9fb78a
   supportedEndpoints:
     - "srl:24.10.*"
     - "srl:25.3.*"
@@ -31,7 +32,7 @@ spec:
     - "eos:4.33.2f:beta"
     - "nxos:10.5.2:alpha"
   supportedCoreVersions:
-    - "v5.0"
+    - "v6.0"
   components:
     - crd:
         path: fabrics/crds/fabrics.eda.nokia.com_fabrics.yaml
@@ -44,10 +45,10 @@ spec:
           expose: readWrite
         conversionScript: fabrics/intents/fabric/conversion_v1.py
         names:
-          plural: fabrics
-          singular: fabric
           kind: Fabric
           listKind: FabricList
+          plural: fabrics
+          singular: fabric
     - crd:
         path: fabrics/crds/fabrics.eda.nokia.com_isls.yaml
         schema: fabrics/openapiv3/eda_oas_fabrics.eda.nokia.com_isls.json
@@ -59,10 +60,10 @@ spec:
           expose: readWrite
         conversionScript: fabrics/intents/isl/conversion_v1.py
         names:
-          plural: isls
-          singular: isl
           kind: ISL
           listKind: ISLList
+          plural: isls
+          singular: isl
     - crd:
         path: fabrics/crds/fabrics.eda.nokia.com_islstates.yaml
         schema: fabrics/openapiv3/eda_oas_fabrics.eda.nokia.com_islstates.json
@@ -70,10 +71,10 @@ spec:
           expose: none
         conversionScript: fabrics/intents/islstate/conversion_v1.py
         names:
-          plural: islstates
-          singular: islstate
           kind: ISLState
           listKind: ISLStateList
+          plural: islstates
+          singular: islstate
     - crd:
         path: fabrics/crds/fabrics.eda.nokia.com_fabricstates.yaml
         schema: fabrics/openapiv3/eda_oas_fabrics.eda.nokia.com_fabricstates.json
@@ -81,10 +82,10 @@ spec:
           expose: none
         conversionScript: fabrics/intents/fabricstate/conversion_v1.py
         names:
-          plural: fabricstates
-          singular: fabricstate
           kind: FabricState
           listKind: FabricStateList
+          plural: fabricstates
+          singular: fabricstate
     - script:
         path: fabrics/intents/fabric/fabric_intent.py
         type: config
@@ -119,30 +120,32 @@ spec:
         workflow: true
         ui:
           name: ISL Ping
+          category: Troubleshooting
         conversionScript: fabrics/intents/islping/conversion_v1.py
         names:
-          plural: islpings
-          singular: islping
           kind: IslPing
           listKind: IslPingList
+          plural: islpings
+          singular: islping
     - crd:
         api:
-          expose: none
+          expose: readWrite
         namespaced: true
         path: fabrics/crds/fabrics.eda.nokia.com_fabrictopologies.yaml
         schema: fabrics/openapiv3/eda_oas_fabrics.eda.nokia.com_fabrictopologies.json
         workflow: true
         ui:
           name: Fabric Topology
+          category: Topology
         names:
-          plural: fabrictopologies
-          singular: fabrictopology
           kind: FabricTopology
           listKind: FabricTopologyList
+          plural: fabrictopologies
+          singular: fabrictopology
     - cr:
         path: fabrics/workflows/islping/core_v1_flowdefinition.yaml
-    # - cr:
-    #     path: fabrics/workflows/fabrictopology/core_v1_flowdefinition.yaml
+    - cr:
+        path: fabrics/workflows/fabrictopology/core_v1_flowdefinition.yaml
     - cr:
         path: fabrics/alarms/alarms.yaml
   dependencies:
@@ -154,92 +157,40 @@ spec:
         path: common/
     - file:
         path: utils/
-        #--- Protocols
     - file:
-        path: protocols/
-        # - file:
-        #     path: protocols/pysrc/
-        # - file:
-        #     path: protocols/bgpgroupdeployment_intent.py
-        # - file:
-        #     path: protocols/bgpgroup_intent.py
-        # - file:
-        #     path: protocols/bgpgroupstate_intent.py
-        # - file:
-        #     path: protocols/bgppeer_intent.py
-        # - file:
-        #     path: protocols/bgppeerstate_intent.py
-        # - file:
-        #     path: protocols/defaultbgpgroupdeployment_intent.py
-        # - file:
-        #     path: protocols/defaultbgpgroup_intent.py
-        # - file:
-        #     path: protocols/defaultbgppeer_intent.py
-        # - file:
-        #     path: protocols/defaultroutereflectorclient_intent.py
-        # - file:
-        #     path: protocols/defaultroutereflector_intent.py
-        # - file:
-        #     path: protocols/routereflectorclient_intent.py
-        # - file:
-        #     path: protocols/routereflectorclientstate_intent.py
-        # - file:
-        #     path: protocols/routereflector_intent.py
-        # - file:
-        #     path: protocols/routereflectorstate_intent.py
+        path: protocols/api/v2/pysrc
     - file:
-        path: routingpolicies/
-        # - file:
-        #     path: routingpolicies/pysrc/
-        # - file:
-        #     path: routingpolicies/policy_intent.py
-        # - file:
-        #     path: routingpolicies/policydeployment_intent.py
-        # - file:
-        #     path: routingpolicies/prefixset_intent.py
-        # - file:
-        #     path: routingpolicies/prefixsetdeployment_intent.py
-      #--- Routing Policies
+        path: routingpolicies/api/v1/pysrc
     - file:
-        path: routing/
-        # - file:
-        #     path: routing/pysrc/
-        # - file:
-        #     path: routing/defaultinterface_intent.py
-        # - file:
-        #     path: routing/defaultrouter_intent.py
-        # - file:
-        #     path: routing/defaultinterfacestate_intent.py
-        # - file:
-        #     path: routing/defaultrouterstate_intent.py
-      #--- Routing
+        path: routing/api/v1/pysrc
     - file:
-        path: interfaces/
-        # - file:
-        #     path: interfaces/pysrc/
-        # - file:
-        #     path: interfaces/interface_intent.py
-      #--- Interfaces
+        path: routing/intents/defaultinterface/common.py
     - file:
-        path: qos/
-        #--- Security
-      #--- Qos
+        path: interfaces/api/v1/pysrc
     - file:
-        path: security/
+        path: qos/api/v2/pysrc
+    - file:
+        path: security/api/v1/pysrc
     - file:
         path: fabrics/alarms/pysrc
     - file:
         path: fabrics/api/v1/pysrc
+    - container:
+        image: image/islping
+        name: islping
+    - container:
+        image: image/fabrictopology
+        name: fabrictopology
   requirements:
     - appId: protocols.eda.nokia.com
-      version: v6.0.2
+      version: v7.0.0
     - appId: routingpolicies.eda.nokia.com
-      version: v6.0.2
+      version: v7.0.0
     - appId: routing.eda.nokia.com
-      version: v6.0.2
+      version: v7.0.0
     - appId: interfaces.eda.nokia.com
-      version: v6.0.2
+      version: v7.0.0
     - appId: qos.eda.nokia.com
-      version: v6.0.2
+      version: v7.0.0
     - appId: security.eda.nokia.com
-      version: v6.0.2
+      version: v7.0.0
