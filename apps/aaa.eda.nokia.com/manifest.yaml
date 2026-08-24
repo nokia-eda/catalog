@@ -10,7 +10,7 @@ spec:
     This application provides functionality relating to authentication, authorization, and accounting.
 
     It allows the deployment of users, groups, and AAA policy, performing any alarming as necessary.
-  image: ghcr.io/nokia-eda/apps/aaa:v6.0.2
+  image: ghcr.io/nokia-eda/apps/aaa:v7.0.0
   gitReference: 1da44402c90fbeba1161ccb8ea3350ef0353843d
   gitPathPrefix: /
   author: nokia
@@ -28,12 +28,13 @@ spec:
     - "eos:4.33.2f:beta"
     - "nxos:10.5.2:alpha"
   supportedCoreVersions:
-    - "v5.0"
+    - "v6.0"
   appInfo:
     categories:
       - "system"
     documentation: aaa/docs
     ociSpecVersion: v1.0.0
+    appImageDigest: sha256:0689845446e01848cdf4d8cdf449c646134d20d6da9f06c4e6152316b0400867
   components:
     - crd:
         path: aaa/crds/aaa.eda.nokia.com_userdeployments.yaml
@@ -43,19 +44,19 @@ spec:
         namespaced: false
         conversionScript: aaa/intents/userdeployment/conversion_v1.py
         names:
-          plural: userdeployments
-          singular: userdeployment
           kind: UserDeployment
           listKind: UserDeploymentList
+          plural: userdeployments
+          singular: userdeployment
     - crd:
         path: aaa/crds/aaa.eda.nokia.com_nodegroupdeployments.yaml
         schema: aaa/openapiv3/eda_oas_aaa.eda.nokia.com_nodegroupdeployments.json
         conversionScript: aaa/intents/nodegroupdeployment/conversion_v1.py
         names:
-          singular: nodegroupdeployment
           kind: NodeGroupDeployment
           listKind: NodeGroupDeploymentList
           plural: nodegroupdeployments
+          singular: nodegroupdeployment
     - crd:
         path: aaa/crds/aaa.eda.nokia.com_nodegroups.yaml
         schema: aaa/openapiv3/eda_oas_aaa.eda.nokia.com_nodegroups.json
@@ -68,19 +69,19 @@ spec:
           expose: readWrite
         conversionScript: aaa/intents/nodegroup/conversion_v1.py
         names:
-          plural: nodegroups
-          singular: nodegroup
           kind: NodeGroup
           listKind: NodeGroupList
+          plural: nodegroups
+          singular: nodegroup
     - crd:
         path: aaa/crds/aaa.eda.nokia.com_nodeuserstates.yaml
         schema: aaa/openapiv3/eda_oas_aaa.eda.nokia.com_nodeuserstates.json
         conversionScript: aaa/intents/nodeuserstate/conversion_v1.py
         names:
-          plural: nodeuserstates
-          singular: nodeuserstate
           kind: NodeUserState
           listKind: NodeUserStateList
+          plural: nodeuserstates
+          singular: nodeuserstate
     - cr:
         path: aaa/resources/default.yaml
     - cr:
@@ -115,10 +116,10 @@ spec:
           name: Server Groups
           icon: DatabaseAuthentication
         names:
-          singular: servergroup
           kind: ServerGroup
           listKind: ServerGroupList
           plural: servergroups
+          singular: servergroup
     - script:
         path: aaa/intents/servergroup/servergroup_intent.py
         trigger:
@@ -130,10 +131,10 @@ spec:
         path: aaa/crds/aaa.eda.nokia.com_servergroupstates.yaml
         schema: aaa/openapiv3/eda_oas_aaa.eda.nokia.com_servergroupstates.json
         names:
-          plural: servergroupstates
-          singular: servergroupstate
           kind: ServerGroupState
           listKind: ServerGroupStateList
+          plural: servergroupstates
+          singular: servergroupstate
     - script:
         path: aaa/intents/servergroupstate/servergroupstate_intent.py
         trigger:
@@ -166,14 +167,48 @@ spec:
         path: aaa/crds/aaa.eda.nokia.com_authenticationpolicystates.yaml
         schema: aaa/openapiv3/eda_oas_aaa.eda.nokia.com_authenticationpolicystates.json
         names:
-          plural: authenticationpolicystates
-          singular: authenticationpolicystate
           kind: AuthenticationPolicyState
           listKind: AuthenticationPolicyStateList
+          plural: authenticationpolicystates
+          singular: authenticationpolicystate
     - script:
         path: aaa/intents/authenticationpolicystate/authenticationpolicystate_intent.py
         trigger:
           kind: AuthenticationPolicyState
+        type: state
+    - crd:
+        api:
+          expose: readWrite
+        path: aaa/crds/aaa.eda.nokia.com_accountingpolicies.yaml
+        schema: aaa/openapiv3/eda_oas_aaa.eda.nokia.com_accountingpolicies.json
+        ui:
+          category: AAA
+          name: Accounting Policies
+          icon: Security
+        names:
+          kind: AccountingPolicy
+          listKind: AccountingPolicyList
+          plural: accountingpolicies
+          singular: accountingpolicy
+    - script:
+        path: aaa/intents/accountingpolicy/accountingpolicy_intent.py
+        trigger:
+          kind: AccountingPolicy
+        type: config
+    - crd:
+        api:
+          expose: readWrite
+        path: aaa/crds/aaa.eda.nokia.com_accountingpolicystates.yaml
+        schema: aaa/openapiv3/eda_oas_aaa.eda.nokia.com_accountingpolicystates.json
+        names:
+          kind: AccountingPolicyState
+          listKind: AccountingPolicyStateList
+          plural: accountingpolicystates
+          singular: accountingpolicystate
+    - script:
+        path: aaa/intents/accountingpolicystate/accountingpolicystate_intent.py
+        trigger:
+          kind: AccountingPolicyState
         type: state
   dependencies:
     - file:
@@ -183,7 +218,7 @@ spec:
     - file:
         path: aaa/intents
     - file:
-        path: core/pysrc/
+        path: core/pysrc
     - file:
         path: aaa/api
     - file:
@@ -195,6 +230,6 @@ spec:
     - file:
         path: aaa/intents/common/common.py
     - file:
-        path: routing/
+        path: routing/api/v1/pysrc
     - file:
-        path: bootstrap/
+        path: bootstrap/api/v1/pysrc
