@@ -7,25 +7,26 @@ spec:
   version: v1alpha1
   title: Pager Duty
   description: This application creates PagerDuty incidents based on alarms from the network.
-  image: ghcr.io/nokia-eda/apps/pager-duty:v5.0.0
+  image: ghcr.io/nokia-eda/apps/pagers:v7.0.0
   author: Nokia
   gitPathPrefix: /
   supportedCoreVersions:
-    - "v5.0"
+    - "v6.0"
   appInfo:
-    readme: README.md
-    documentation: DOCUMENTATION.md
-    license: LICENSE
+    readme: pager-duty/docs/README.md
+    documentation: pager-duty/docs
+    license: pager-duty/docs/LICENSE.md
     screenshots:
-      - pd/assets/screenshot1.png
+      - pager-duty/assets/screenshot1.png
     categories:
       - "integrations"
-    settings: settings-openapi/eda_oas_pagers.eda.nokia.com_appsettings.json
+    settings: pager-duty/settings/openapi/eda_oas_pagers.eda.nokia.com_appsettings.json
     ociSpecVersion: v1.0.0
+    appImageDigest: sha256:b774dcf70d87df4bb0d772cb7e28d9a325aa522d4c76f4c1cf0eaa23b8d060d1
   components:
     - crd:
-        path: pd/config/crd/bases/pagers.eda.nokia.com_pagers.yaml
-        schema: pd/docs/openapiv3/eda_oas_pagers.eda.nokia.com_pagers.json
+        path: pager-duty/crds/pagers.eda.nokia.com_pagers.yaml
+        schema: pager-duty/openapiv3/eda_oas_pagers.eda.nokia.com_pagers.json
         namespaced: true
         api:
           expose: readWrite
@@ -36,13 +37,13 @@ spec:
           exportPolicy: all
           importPolicy: all
         names:
-          singular: pager
           kind: Pager
           listKind: PagerList
           plural: pagers
+          singular: pager
     - crd:
-        path: pd/config/crd/bases/pagers.eda.nokia.com_clusterpagers.yaml
-        schema: pd/docs/openapiv3/eda_oas_pagers.eda.nokia.com_clusterpagers.json
+        path: pager-duty/crds/pagers.eda.nokia.com_clusterpagers.yaml
+        schema: pager-duty/openapiv3/eda_oas_pagers.eda.nokia.com_clusterpagers.json
         namespaced: false
         api:
           expose: readWrite
@@ -53,15 +54,19 @@ spec:
           exportPolicy: all
           importPolicy: all
         names:
-          plural: clusterpagers
-          singular: clusterpager
           kind: ClusterPager
           listKind: ClusterPagerList
+          plural: clusterpagers
+          singular: clusterpager
     - cr:
-        path: pd/manifests/webhooks.yaml
+        path: pager-duty/manifests/webhooks.yaml
     - cr:
-        path: pd/manifests/app_deployment.yaml
+        path: pager-duty/manifests/deployment.yaml
+    - cr:
+        path: pager-duty/alarms/alarms.yaml
   dependencies:
     - container:
         name: pager-duty-controller
         image: image/pager-duty-controller
+    - file:
+        path: pager-duty/api
