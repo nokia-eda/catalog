@@ -8,14 +8,13 @@ spec:
       - "networking"
     documentation: mpls/docs
     ociSpecVersion: v1.0.0
+    appImageDigest: sha256:f2cb39ad1e8da6a8e2f78cd83608f9cb0abedc21b9d21d012d0d1fd9b6012464
   author: nokia
   dependencies:
     - file:
-        path: utils
+        path: utils/
     - file:
-        path: common
-    - file:
-        path: routing/api/v1alpha1/pysrc
+        path: common/
     - file:
         path: routing/api/v1/pysrc
     - file:
@@ -30,9 +29,9 @@ spec:
         path: mpls/api/v1alpha1/pysrc
   description: MPLS
   group: mpls.eda.nokia.com
-  image: ghcr.io/nokia-eda/apps/mpls:v6.0.2
+  image: ghcr.io/nokia-eda/apps/mpls:v7.0.0
   supportedCoreVersions:
-    - "v5.0"
+    - "v6.0"
   title: MPLS
   version: v1alpha1
   components:
@@ -46,30 +45,30 @@ spec:
           name: Default LDP Routers
           icon: Router
         names:
+          kind: DefaultLDPRouter
           listKind: DefaultLDPRouterList
           plural: defaultldprouters
           singular: defaultldprouter
-          kind: DefaultLDPRouter
     - crd:
         path: mpls/crds/mpls.eda.nokia.com_ldprouterstates.yaml
         schema: mpls/openapiv3/eda_oas_mpls.eda.nokia.com_ldprouterstates.json
         api:
           expose: none
         names:
-          plural: ldprouterstates
-          singular: ldprouterstate
           kind: LDPRouterState
           listKind: LDPRouterStateList
+          plural: ldprouterstates
+          singular: ldprouterstate
     - crd:
         api:
           expose: none
         path: mpls/crds/mpls.eda.nokia.com_defaultldprouterdeployments.yaml
         schema: mpls/openapiv3/eda_oas_mpls.eda.nokia.com_defaultldprouterdeployments.json
         names:
-          singular: defaultldprouterdeployment
           kind: DefaultLDPRouterDeployment
           listKind: DefaultLDPRouterDeploymentList
           plural: defaultldprouterdeployments
+          singular: defaultldprouterdeployment
     - crd:
         api:
           expose: readWrite
@@ -80,20 +79,20 @@ spec:
           name: Default LDP Interfaces
           icon: Interface
         names:
-          plural: defaultldpinterfaces
-          singular: defaultldpinterface
           kind: DefaultLDPInterface
           listKind: DefaultLDPInterfaceList
+          plural: defaultldpinterfaces
+          singular: defaultldpinterface
     - crd:
         path: mpls/crds/mpls.eda.nokia.com_ldpinterfacestates.yaml
         schema: mpls/openapiv3/eda_oas_mpls.eda.nokia.com_ldpinterfacestates.json
         api:
           expose: none
         names:
+          kind: LDPInterfaceState
           listKind: LDPInterfaceStateList
           plural: ldpinterfacestates
           singular: ldpinterfacestate
-          kind: LDPInterfaceState
     - crd:
         api:
           expose: readWrite
@@ -104,20 +103,20 @@ spec:
           name: Label Blocks
           icon: Label
         names:
-          plural: labelblocks
-          singular: labelblock
           kind: LabelBlock
           listKind: LabelBlockList
+          plural: labelblocks
+          singular: labelblock
     - crd:
         api:
           expose: none
         path: mpls/crds/mpls.eda.nokia.com_labelblockdeployments.yaml
         schema: mpls/openapiv3/eda_oas_mpls.eda.nokia.com_labelblockdeployments.json
         names:
-          plural: labelblockdeployments
-          singular: labelblockdeployment
           kind: LabelBlockDeployment
           listKind: LabelBlockDeploymentList
+          plural: labelblockdeployments
+          singular: labelblockdeployment
     - cr:
         path: mpls/resources/edalabelblock.yaml
     - script:
