@@ -8,12 +8,13 @@ spec:
     categories:
       - networking
     ociSpecVersion: v1.0.0
+    appImageDigest: sha256:7598661f6d1535d260a147d94bedafed32b87b420295415e522c07819b1a3721
   author: nokia
   description: This application provides resources to various management plane entities, such as gRPC, HTTP, FTP and SSH servers.
   group: management.eda.nokia.com
-  image: ghcr.io/nokia-eda/apps/management:v6.0.2
+  image: ghcr.io/nokia-eda/apps/management:v7.0.0
   supportedCoreVersions:
-    - "v5.0"
+    - "v6.0"
   title: Management
   version: v1
   components:
@@ -28,10 +29,10 @@ spec:
           icon: FunctionControlPoint
         conversionScript: management/intents/grpcserver/conversion_v1.py
         names:
-          plural: grpcservers
-          singular: grpcserver
           kind: GRPCServer
           listKind: GRPCServerList
+          plural: grpcservers
+          singular: grpcserver
     - crd:
         api:
           expose: readWrite
@@ -58,10 +59,10 @@ spec:
           icon: FileCopy
         conversionScript: management/intents/ftpserver/conversion_v1.py
         names:
-          plural: ftpservers
-          singular: ftpserver
           kind: FTPServer
           listKind: FTPServerList
+          plural: ftpservers
+          singular: ftpserver
     - crd:
         api:
           expose: readWrite
@@ -73,10 +74,10 @@ spec:
           icon: TerminalAction
         conversionScript: management/intents/sshserver/conversion_v1.py
         names:
-          plural: sshservers
-          singular: sshserver
           kind: SSHServer
           listKind: SSHServerList
+          plural: sshservers
+          singular: sshserver
     - crd:
         path: management/crds/management.eda.nokia.com_ftpserverstates.yaml
         schema: management/openapiv3/eda_oas_management.eda.nokia.com_ftpserverstates.json
@@ -85,10 +86,10 @@ spec:
           # no ui section means do not present in the UI
         conversionScript: management/intents/ftpserverstate/conversion_v1.py
         names:
-          plural: ftpserverstates
-          singular: ftpserverstate
           kind: FTPServerState
           listKind: FTPServerStateList
+          plural: ftpserverstates
+          singular: ftpserverstate
     - script:
         path: management/intents/ftpserver/ftpserver_intent.py
         trigger:
@@ -121,10 +122,10 @@ spec:
         schema: management/openapiv3/eda_oas_management.eda.nokia.com_sshserverstates.json
         conversionScript: management/intents/sshserverstate/conversion_v1.py
         names:
-          plural: sshserverstates
-          singular: sshserverstate
           kind: SSHServerState
           listKind: SSHServerStateList
+          plural: sshserverstates
+          singular: sshserverstate
     - script:
         path: management/intents/sshserverstate/sshserverstate_intent.py
         trigger:
@@ -137,10 +138,10 @@ spec:
         schema: management/openapiv3/eda_oas_management.eda.nokia.com_httpserverstates.json
         conversionScript: management/intents/httpserverstate/conversion_v1.py
         names:
-          plural: httpserverstates
-          singular: httpserverstate
           kind: HTTPServerState
           listKind: HTTPServerStateList
+          plural: httpserverstates
+          singular: httpserverstate
     - script:
         path: management/intents/httpserverstate/httpserverstate_intent.py
         trigger:
@@ -162,30 +163,70 @@ spec:
         trigger:
           kind: GRPCServerState
         type: state
+    - crd:
+        api:
+          expose: readWrite
+        path: management/crds/management.eda.nokia.com_snmpservers.yaml
+        schema: management/openapiv3/eda_oas_management.eda.nokia.com_snmpservers.json
+        ui:
+          category: Management
+          name: SNMP Servers
+          icon: Protocol
+        names:
+          kind: SNMPServer
+          listKind: SNMPServerList
+          plural: snmpservers
+          singular: snmpserver
+    - script:
+        path: management/intents/snmpserver/snmpserver_intent.py
+        trigger:
+          kind: SNMPServer
+        type: config
+    - crd:
+        api:
+          expose: readWrite
+        path: management/crds/management.eda.nokia.com_snmpserverstates.yaml
+        schema: management/openapiv3/eda_oas_management.eda.nokia.com_snmpserverstates.json
+        names:
+          kind: SNMPServerState
+          listKind: SNMPServerStateList
+          plural: snmpserverstates
+          singular: snmpserverstate
+    - script:
+        path: management/intents/snmpserverstate/snmpserverstate_intent.py
+        trigger:
+          kind: SNMPServerState
+        type: state
   requirements:
     - appId: routing.eda.nokia.com
-      version: v6.0.2
+      version: v7.0.0
     - appId: services.eda.nokia.com
-      version: v6.0.2
+      version: v7.0.0
     - appId: bootstrap.eda.nokia.com
-      version: v6.0.2
+      version: v7.0.0
   dependencies:
     - file:
         path: management/intents
+    - file:
+        path: management/utils
     - file:
         path: common/
     - file:
         path: utils/
     - file:
-        path: routing/
+        path: routing/api/v1/pysrc
     - file:
-        path: services/
+        path: services/api/v2/pysrc
     - file:
-        path: bootstrap/
-    - file:
-        path: management/api
+        path: bootstrap/api/v1/pysrc
     - file:
         path: management/api/v1/pysrc
+    - file:
+        path: core/pysrc
+    - file:
+        path: aaa/api/v1/pysrc
+    - file:
+        path: management/api
   supportedEndpoints:
     - "srl:24.10.*"
     - "srl:25.3.*"
