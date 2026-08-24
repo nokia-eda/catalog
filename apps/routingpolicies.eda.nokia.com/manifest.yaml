@@ -8,7 +8,7 @@ spec:
   title: Routing Policies
   description: |
     This application provides routing policies for various Network Operating Systems.
-  image: ghcr.io/nokia-eda/apps/routingpolicies:v6.0.2
+  image: ghcr.io/nokia-eda/apps/routingpolicies:v7.0.0
   gitReference: 1da44402c90fbeba1161ccb8ea3350ef0353843d
   gitPathPrefix: /
   author: Nokia
@@ -17,6 +17,7 @@ spec:
     categories:
       - "networking"
     ociSpecVersion: v1.0.0
+    appImageDigest: sha256:5e74f1cffab1d3b5717cf6eed359c7f64e5a6efcb57e36790bbb216e0797ae9d
   supportedEndpoints:
     - "srl:24.10.*"
     - "srl:25.3.*"
@@ -28,10 +29,11 @@ spec:
     - "sros:25.7.*"
     - "sros:25.10.*"
     - "sros:26.3.*"
+    - "junos:26.2.*"
     - "eos:4.33.2f:beta"
     - "nxos:10.5.2:alpha"
   supportedCoreVersions:
-    - "v5.0"
+    - "v6.0"
   components:
     - crd:
         path: routingpolicies/crds/routingpolicies.eda.nokia.com_policys.yaml
@@ -44,10 +46,10 @@ spec:
           expose: readWrite
         conversionScript: routingpolicies/intents/policy/conversion_v1.py
         names:
-          plural: policys
-          singular: policy
           kind: Policy
           listKind: PolicyList
+          plural: policys
+          singular: policy
     - crd:
         path: routingpolicies/crds/routingpolicies.eda.nokia.com_policydeployments.yaml
         schema: routingpolicies/openapiv3/eda_oas_routingpolicies.eda.nokia.com_policydeployments.json
@@ -55,10 +57,10 @@ spec:
           expose: none
         conversionScript: routingpolicies/intents/policydeployment/conversion_v1.py
         names:
-          plural: policydeployments
-          singular: policydeployment
           kind: PolicyDeployment
           listKind: PolicyDeploymentList
+          plural: policydeployments
+          singular: policydeployment
     - crd:
         path: routingpolicies/crds/routingpolicies.eda.nokia.com_prefixsets.yaml
         schema: routingpolicies/openapiv3/eda_oas_routingpolicies.eda.nokia.com_prefixsets.json
@@ -70,10 +72,10 @@ spec:
           expose: readWrite
         conversionScript: routingpolicies/intents/prefixset/conversion_v1.py
         names:
-          plural: prefixsets
-          singular: prefixset
           kind: PrefixSet
           listKind: PrefixSetList
+          plural: prefixsets
+          singular: prefixset
     - crd:
         path: routingpolicies/crds/routingpolicies.eda.nokia.com_prefixsetdeployments.yaml
         schema: routingpolicies/openapiv3/eda_oas_routingpolicies.eda.nokia.com_prefixsetdeployments.json
@@ -81,10 +83,10 @@ spec:
           expose: none
         conversionScript: routingpolicies/intents/prefixsetdeployment/conversion_v1.py
         names:
-          plural: prefixsetdeployments
-          singular: prefixsetdeployment
           kind: PrefixSetDeployment
           listKind: PrefixSetDeploymentList
+          plural: prefixsetdeployments
+          singular: prefixsetdeployment
     - crd:
         path: routingpolicies/crds/routingpolicies.eda.nokia.com_communitysets.yaml
         schema: routingpolicies/openapiv3/eda_oas_routingpolicies.eda.nokia.com_communitysets.json
@@ -96,10 +98,10 @@ spec:
           expose: readWrite
         conversionScript: routingpolicies/intents/communityset/conversion_v1.py
         names:
-          plural: communitysets
-          singular: communityset
           kind: CommunitySet
           listKind: CommunitySetList
+          plural: communitysets
+          singular: communityset
     - crd:
         path: routingpolicies/crds/routingpolicies.eda.nokia.com_communitysetdeployments.yaml
         schema: routingpolicies/openapiv3/eda_oas_routingpolicies.eda.nokia.com_communitysetdeployments.json
@@ -107,10 +109,10 @@ spec:
           expose: none
         conversionScript: routingpolicies/intents/communitysetdeployment/conversion_v1.py
         names:
-          plural: communitysetdeployments
-          singular: communitysetdeployment
           kind: CommunitySetDeployment
           listKind: CommunitySetDeploymentList
+          plural: communitysetdeployments
+          singular: communitysetdeployment
     - script:
         path: routingpolicies/intents/policy/policy_intent.py
         type: config
@@ -172,10 +174,10 @@ spec:
           icon: Path
         conversionScript: routingpolicies/intents/aspathset/conversion_v1.py
         names:
-          plural: aspathsets
-          singular: aspathset
           kind: ASPathSet
           listKind: ASPathSetList
+          plural: aspathsets
+          singular: aspathset
     - crd:
         path: routingpolicies/crds/routingpolicies.eda.nokia.com_aspathsetdeployments.yaml
         schema: routingpolicies/openapiv3/eda_oas_routingpolicies.eda.nokia.com_aspathsetdeployments.json
@@ -183,10 +185,10 @@ spec:
           expose: none
         conversionScript: routingpolicies/intents/aspathsetdeployment/conversion_v1.py
         names:
-          plural: aspathsetdeployments
-          singular: aspathsetdeployment
           kind: ASPathSetDeployment
           listKind: ASPathSetDeploymentList
+          plural: aspathsetdeployments
+          singular: aspathsetdeployment
     - crd:
         api:
           expose: readWrite
@@ -198,21 +200,21 @@ spec:
           icon: Tag
         conversionScript: routingpolicies/intents/tagset/conversion_v1.py
         names:
-          plural: tagsets
-          singular: tagset
           kind: TagSet
           listKind: TagSetList
+          plural: tagsets
+          singular: tagset
     - crd:
         api:
-          expose: readWrite
+          expose: none
         path: routingpolicies/crds/routingpolicies.eda.nokia.com_tagsetdeployments.yaml
         schema: routingpolicies/openapiv3/eda_oas_routingpolicies.eda.nokia.com_tagsetdeployments.json
         conversionScript: routingpolicies/intents/tagsetdeployment/conversion_v1.py
         names:
-          plural: tagsetdeployments
-          singular: tagsetdeployment
           kind: TagSetDeployment
           listKind: TagSetDeploymentList
+          plural: tagsetdeployments
+          singular: tagsetdeployment
   dependencies:
     - file:
         path: routingpolicies/intents
