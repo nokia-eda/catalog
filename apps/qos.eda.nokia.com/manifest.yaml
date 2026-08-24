@@ -8,6 +8,7 @@ spec:
       - networking
     documentation: qos/docs
     ociSpecVersion: v1.0.0
+    appImageDigest: sha256:4169d4848871fffc13062cec24c04d94fa69722e5a51090c230e55920e9be305
   author: nokia
   components:
     - crd:
@@ -22,10 +23,10 @@ spec:
           icon: TrafficQos
         conversionScript: qos/intents/ingresspolicy/conversion_v2.py
         names:
-          plural: ingresspolicys
-          singular: ingresspolicy
           kind: IngressPolicy
           listKind: IngressPolicyList
+          plural: ingresspolicys
+          singular: ingresspolicy
     - crd:
         api:
           expose: readWrite
@@ -38,10 +39,10 @@ spec:
           icon: TrafficQos
         conversionScript: qos/intents/egresspolicy/conversion_v2.py
         names:
-          plural: egresspolicys
-          singular: egresspolicy
           kind: EgressPolicy
           listKind: EgressPolicyList
+          plural: egresspolicys
+          singular: egresspolicy
     - crd:
         api:
           expose: readWrite
@@ -70,10 +71,10 @@ spec:
           icon: Attachment
         conversionScript: qos/intents/policyattachment/conversion_v2.py
         names:
-          plural: policyattachments
-          singular: policyattachment
           kind: PolicyAttachment
           listKind: PolicyAttachmentList
+          plural: policyattachments
+          singular: policyattachment
     - crd:
         api:
           expose: readWrite
@@ -88,10 +89,10 @@ spec:
           icon: TrafficCircle
         conversionScript: qos/intents/forwardingclass/conversion_v2.py
         names:
-          plural: forwardingclasss
-          singular: forwardingclass
           kind: ForwardingClass
           listKind: ForwardingClassList
+          plural: forwardingclasss
+          singular: forwardingclass
     - crd:
         api:
           expose: readWrite
@@ -106,10 +107,10 @@ spec:
           icon: Traffic
         conversionScript: qos/intents/queue/conversion_v2.py
         names:
-          plural: queues
-          singular: queue
           kind: Queue
           listKind: QueueList
+          plural: queues
+          singular: queue
     - cr:
         path: qos/resources/fc/af.yaml
     - cr:
@@ -208,26 +209,34 @@ spec:
     - file:
         path: utils/
     - file:
-        path: filters/
+        path: filters/api/v1/pysrc
     - file:
-        path: interfaces/
+        path: filters/intents/common/filterqoscommon.py
+    - file:
+        path: filters/intents/common/imports.py
+    - file:
+        path: interfaces/api/v1/pysrc
+    - file:
+        path: interfaces/intents/common/imports.py
+    - file:
+        path: interfaces/intents/common/utils.py
     - file:
         path: qos/api/v2/pysrc
   description: |
     This application provides resources relating to QOS for various Network Operating Systems.
-  image: ghcr.io/nokia-eda/apps/qos:v6.0.2
+  image: ghcr.io/nokia-eda/apps/qos:v7.0.0
   gitReference: 1da44402c90fbeba1161ccb8ea3350ef0353843d
   gitPathPrefix: /
   group: qos.eda.nokia.com
   supportedCoreVersions:
-    - "v5.0"
+    - "v6.0"
   title: QoS
   version: v2
   requirements:
     - appId: interfaces.eda.nokia.com
-      version: v6.0.2
+      version: v7.0.0
     - appId: filters.eda.nokia.com
-      version: v6.0.2
+      version: v7.0.0
   supportedEndpoints:
     - "srl:24.10.*"
     - "srl:25.3.*"
