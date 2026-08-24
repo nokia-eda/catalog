@@ -8,21 +8,21 @@ spec:
       - uncategorised
     documentation: coreext/docs
     ociSpecVersion: v1.0.0
+    appImageDigest: sha256:651c9f144528f635c557bcd7f622da94175ae3fd6974ca43aa3a4e47417ca58d
   author: nokia
   dependencies:
-    - file:
-        path: utils
-    - file:
-        path: common
     - file:
         path: coreext/api
     - file:
         path: coreext/api/v1alpha1/pysrc
+    - container:
+        image: image/platformbackup
+        name: platformbackup
   description: This application contains extensions to EDA core
   group: coreext.eda.nokia.com
-  image: ghcr.io/nokia-eda/apps/coreext:v6.0.2
+  image: ghcr.io/nokia-eda/apps/coreext:v7.0.0
   supportedCoreVersions:
-    - "v5.0"
+    - "v6.0"
   title: Core Extensions
   version: v1alpha1
   components:
@@ -34,12 +34,13 @@ spec:
         schema: coreext/openapiv3/eda_oas_coreext.eda.nokia.com_platformbackups.json
         ui:
           name: Platform Backups
+          category: Platform
         workflow: true
         names:
-          plural: platformbackups
-          singular: platformbackup
           kind: PlatformBackup
           listKind: PlatformBackupList
+          plural: platformbackups
+          singular: platformbackup
     - cr:
         path: coreext/workflows/platformbackup/core_v1_flowdefinition.yaml
   supportedEndpoints:
