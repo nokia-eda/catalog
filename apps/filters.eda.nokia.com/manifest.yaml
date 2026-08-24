@@ -8,7 +8,7 @@ spec:
   title: Filters
   description: |
     This application provides resources relating to filtering for various Network Operating Systems.
-  image: ghcr.io/nokia-eda/apps/filters:v6.0.2
+  image: ghcr.io/nokia-eda/apps/filters:v7.0.0
   gitReference: 1da44402c90fbeba1161ccb8ea3350ef0353843d
   gitPathPrefix: /
   author: Nokia
@@ -17,6 +17,7 @@ spec:
       - "networking"
     documentation: filters/docs
     ociSpecVersion: v1.0.0
+    appImageDigest: sha256:d3306afb6796e9b6ea14ec47bdb618a15510cc1bcad42b1580c7d5370cb29c31
   supportedEndpoints:
     - "srl:24.10.*"
     - "srl:25.3.*"
@@ -31,7 +32,7 @@ spec:
     - "eos:4.33.2f:beta"
     - "nxos:10.5.2:alpha"
   supportedCoreVersions:
-    - "v5.0"
+    - "v6.0"
   components:
     - crd:
         path: filters/crds/filters.eda.nokia.com_filters.yaml
@@ -44,10 +45,10 @@ spec:
           expose: readWrite
         conversionScript: filters/intents/filter/conversion_v1.py
         names:
-          plural: filters
-          singular: filter
           kind: Filter
           listKind: FilterList
+          plural: filters
+          singular: filter
     - crd:
         path: filters/crds/filters.eda.nokia.com_controlplanefilters.yaml
         schema: filters/openapiv3/eda_oas_filters.eda.nokia.com_controlplanefilters.json
@@ -59,10 +60,10 @@ spec:
           expose: readWrite
         conversionScript: filters/intents/controlplanefilter/conversion_v1.py
         names:
-          plural: controlplanefilters
-          singular: controlplanefilter
           kind: ControlPlaneFilter
           listKind: ControlPlaneFilterList
+          plural: controlplanefilters
+          singular: controlplanefilter
     # - crd:
     #     path: filters/crds/filters.eda.nokia.com_ipfilterstates.yaml
     #     schema: filters/openapiv3/eda_oas_filters.eda.nokia.com_ipfilterstates.json
@@ -96,10 +97,10 @@ spec:
           expose: none
         conversionScript: filters/intents/mirrorfilter/conversion_v1.py
         names:
+          kind: MirrorFilter
           listKind: MirrorFilterList
           plural: mirrorfilters
           singular: mirrorfilter
-          kind: MirrorFilter
     - script:
         path: filters/intents/filterdeployment/filterdeployment_intent.py
         type: config
@@ -137,18 +138,18 @@ spec:
           name: Prefix Sets
           icon: Ipoe
         names:
-          plural: prefixsets
-          singular: prefixset
           kind: PrefixSet
           listKind: PrefixSetList
+          plural: prefixsets
+          singular: prefixset
     - crd:
         path: filters/crds/filters.eda.nokia.com_prefixsetdeployments.yaml
         schema: filters/openapiv3/eda_oas_filters.eda.nokia.com_prefixsetdeployments.json
         names:
-          plural: prefixsetdeployments
-          singular: prefixsetdeployment
           kind: PrefixSetDeployment
           listKind: PrefixSetDeploymentList
+          plural: prefixsetdeployments
+          singular: prefixsetdeployment
     - script:
         path: filters/intents/prefixset/config_intent.py
         trigger:
