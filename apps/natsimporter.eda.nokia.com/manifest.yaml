@@ -8,23 +8,31 @@ spec:
   title: NATS Importer
   author: Nokia
   description: Import data into EDB from NATS servers
-  image: ghcr.io/nokia-eda/apps/nats-importer:v1.0.0
+  image: ghcr.io/nokia-eda/apps/natsimporter:v7.0.0
   gitPathPrefix: /
+  supportedEndpoints:
+    - "srl:0.0.0"
+    - "srl:23.7.1"
+    - "srl:23.10.*"
+    - "srl:24.*"
+    - "sros:23.7.r1"
   supportedCoreVersions:
-    - "v5.0"
+    - "v6.0"
   appInfo:
-    readme: README.md
-    documentation: DOCUMENTATION.md
+    readme: natsimporter/README.md
+    documentation: natsimporter/docs
     license: LICENSE
     screenshots:
-      - ni/assets/logo.png
+      - natsimporter/assets/logo.png
     categories:
       - "integrations"
+    settings: natsimporter/settings/openapi/eda_oas_natsimporter.eda.nokia.com_appsettings.json
     ociSpecVersion: v1.0.0
+    appImageDigest: sha256:f76b63718863696d60d6b68f65371188d3c907f4938b66d34b138561c3188eca
   components:
     - crd:
-        path: ni/config/crd/bases/natsimporter.eda.nokia.com_subscribers.yaml
-        schema: ni/docs/openapiv3/eda_oas_natsimporter.eda.nokia.com_subscribers.json
+        path: natsimporter/crds/natsimporter.eda.nokia.com_subscribers.yaml
+        schema: natsimporter/openapiv3/eda_oas_natsimporter.eda.nokia.com_subscribers.json
         namespaced: true
         api:
           expose: readWrite
@@ -35,13 +43,13 @@ spec:
           exportPolicy: all
           importPolicy: all
         names:
-          plural: subscribers
-          singular: subscriber
           kind: Subscriber
           listKind: SubscriberList
+          plural: subscribers
+          singular: subscriber
     - crd:
-        path: ni/config/crd/bases/natsimporter.eda.nokia.com_clustersubscribers.yaml
-        schema: ni/docs/openapiv3/eda_oas_natsimporter.eda.nokia.com_clustersubscribers.json
+        path: natsimporter/crds/natsimporter.eda.nokia.com_clustersubscribers.yaml
+        schema: natsimporter/openapiv3/eda_oas_natsimporter.eda.nokia.com_clustersubscribers.json
         namespaced: false
         api:
           expose: readWrite
@@ -52,15 +60,17 @@ spec:
           exportPolicy: all
           importPolicy: all
         names:
-          plural: clustersubscribers
-          singular: clustersubscriber
           kind: ClusterSubscriber
           listKind: ClusterSubscriberList
+          plural: clustersubscribers
+          singular: clustersubscriber
     - cr:
-        path: ni/manifests/webhook.yaml
+        path: natsimporter/manifests/webhook.yaml
     - cr:
-        path: ni/manifests/deployment.yaml
+        path: natsimporter/manifests/deployment.yaml
   dependencies:
     - container:
-        name: nats-importer-controller
-        image: ghcr.io/nokia-eda/apps/nats-importer-controller:v1.0.0
+        name: natsimportercontroller
+        image: image/natsimportercontroller
+    - file:
+        path: natsimporter/api
