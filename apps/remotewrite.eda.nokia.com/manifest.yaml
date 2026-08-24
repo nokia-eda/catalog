@@ -7,25 +7,26 @@ spec:
   version: v1
   title: Remote Write
   description: This application exports metrics to Remote Server adhering to Prometheus Remote-Write Specifications v1.0.
-  image: ghcr.io/nokia-eda/apps/remote-write:v4.0.0
+  image: ghcr.io/nokia-eda/apps/remotewrite:v7.0.0
   author: Nokia
   supportedCoreVersions:
-    - "v5.0"
+    - "v6.0"
   appInfo:
-    readme: README.md
-    documentation: DOCUMENTATION.md
+    readme: remote_write/README.md
+    documentation: remote_write/docs
     license: LICENSE
     screenshots:
-      - prw/assets/screenshot1.png
-      - prw/assets/screenshot2.png
+      - remote_write/assets/screenshot1.png
+      - remote_write/assets/screenshot2.png
     categories:
       - "integrations"
-    settings: settings-openapi/eda_oas_remotewrite.eda.nokia.com_appsettings.json
+    settings: remote_write/settings/openapi/eda_oas_remotewrite.eda.nokia.com_appsettings.json
     ociSpecVersion: v1.0.0
+    appImageDigest: sha256:163068e6edb7cd71427c5eea413a9ba957f53fb670d0808708e66247e146e7b2
   components:
     - crd:
-        path: prw/config/crd/bases/remotewrite.eda.nokia.com_destinations.yaml
-        schema: prw/docs/openapiv3/eda_oas_remotewrite.eda.nokia.com_destinations.json
+        path: remote_write/crds/remotewrite.eda.nokia.com_destinations.yaml
+        schema: remote_write/openapiv3/eda_oas_remotewrite.eda.nokia.com_destinations.json
         namespaced: true
         api:
           expose: readWrite
@@ -35,15 +36,15 @@ spec:
         kubernetes:
           exportPolicy: all
           importPolicy: all
-        conversionScript: prw/intents/destination/conversion_v1.py
+        conversionScript: remote_write/api/v1alpha1/pysrc/conversion_v1.py
         names:
-          plural: destinations
-          singular: destination
           kind: Destination
           listKind: DestinationList
+          plural: destinations
+          singular: destination
     - crd:
-        path: prw/config/crd/bases/remotewrite.eda.nokia.com_clusterdestinations.yaml
-        schema: prw/docs/openapiv3/eda_oas_remotewrite.eda.nokia.com_clusterdestinations.json
+        path: remote_write/crds/remotewrite.eda.nokia.com_clusterdestinations.yaml
+        schema: remote_write/openapiv3/eda_oas_remotewrite.eda.nokia.com_clusterdestinations.json
         namespaced: false
         api:
           expose: readWrite
@@ -53,15 +54,15 @@ spec:
         kubernetes:
           exportPolicy: all
           importPolicy: all
-        conversionScript: prw/intents/clusterdestination/conversion_v1.py
+        conversionScript: remote_write/api/v1alpha1/pysrc/conversion_v1.py
         names:
-          plural: clusterdestinations
-          singular: clusterdestination
           kind: ClusterDestination
           listKind: ClusterDestinationList
+          plural: clusterdestinations
+          singular: clusterdestination
     - crd:
-        path: prw/config/crd/bases/remotewrite.eda.nokia.com_exports.yaml
-        schema: prw/docs/openapiv3/eda_oas_remotewrite.eda.nokia.com_exports.json
+        path: remote_write/crds/remotewrite.eda.nokia.com_exports.yaml
+        schema: remote_write/openapiv3/eda_oas_remotewrite.eda.nokia.com_exports.json
         namespaced: true
         api:
           expose: readWrite
@@ -71,15 +72,15 @@ spec:
         kubernetes:
           exportPolicy: all
           importPolicy: all
-        conversionScript: prw/intents/export/conversion_v1.py
+        conversionScript: remote_write/api/v1alpha1/pysrc/conversion_v1.py
         names:
-          plural: exports
-          singular: export
           kind: Export
           listKind: ExportList
+          plural: exports
+          singular: export
     - crd:
-        path: prw/config/crd/bases/remotewrite.eda.nokia.com_clusterexports.yaml
-        schema: prw/docs/openapiv3/eda_oas_remotewrite.eda.nokia.com_clusterexports.json
+        path: remote_write/crds/remotewrite.eda.nokia.com_clusterexports.yaml
+        schema: remote_write/openapiv3/eda_oas_remotewrite.eda.nokia.com_clusterexports.json
         namespaced: false
         api:
           expose: readWrite
@@ -89,25 +90,23 @@ spec:
         kubernetes:
           exportPolicy: all
           importPolicy: all
-        conversionScript: prw/intents/clusterexport/conversion_v1.py
+        conversionScript: remote_write/api/v1alpha1/pysrc/conversion_v1.py
         names:
+          kind: ClusterExport
           listKind: ClusterExportList
           plural: clusterexports
           singular: clusterexport
-          kind: ClusterExport
     - cr:
-        path: prw/manifests/app_deployment.yaml
+        path: remote_write/manifests/deployment.yaml
     - cr:
-        path: prw/manifests/webhooks.yaml
+        path: remote_write/manifests/webhooks.yaml
     - cr:
-        path: alarms/alarms.yaml
+        path: remote_write/alarms/alarms.yaml
   dependencies:
     - container:
         name: remote-write-controller
         image: image/remote-write-controller
     - file:
-        path: utils
+        path: remote_write/api/v1alpha1/pysrc
     - file:
-        path: prw/api/v1alpha1/pysrc
-    - file:
-        path: prw/api/v1/pysrc
+        path: remote_write/api
