@@ -1,21 +1,23 @@
 ---
-resource_name: MemoryOverlay
-resource_name_plural: memoryoverlays
-resource_name_plural_title: Memory Overlays
-resource_name_acronym: MO
-crd_path: docs/components.eda.nokia.com/crds/components.eda.nokia.com_memoryoverlays.yaml
+resource_name: Reboot
+resource_name_plural: reboots
+resource_name_plural_title: Reboots
+resource_name_acronym: R
+crd_path: docs/components.eda.nokia.com/crds/components.eda.nokia.com_reboots.yaml
 # 'auto-crd' will automatically select between the normal resource and workflow icon
 icon: auto-crd
 ---
 
-# Memory Overlay
+# Reboot
 
 -{{% import 'icons.html' as icons %}}-
 
 -{{ category(resource_name_plural) }}- → -{{ icons.circle(letter=resource_name_acronym, text=resource_name_plural_title) }}-
 
-!!! info "Documentation coming soon!"
+/// admonition | Documentation coming soon!
+    type: info
 
+///
 <!-- ## Dependencies
 
 ..
