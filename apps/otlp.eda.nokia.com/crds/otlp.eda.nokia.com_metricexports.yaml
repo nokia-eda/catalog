@@ -3,7 +3,7 @@ apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
   annotations:
-    controller-gen.kubebuilder.io/version: v0.15.0
+    controller-gen.kubebuilder.io/version: v0.21.0
   name: metricexports.otlp.eda.nokia.com
 spec:
   group: otlp.eda.nokia.com
@@ -69,6 +69,9 @@ spec:
                                 description: A regular expression replacement to be
                                   applied to the field value.
                                 type: string
+                            required:
+                            - field
+                            - path
                             type: object
                           type: array
                         static:
@@ -188,6 +191,7 @@ spec:
                 type: array
             required:
             - exports
+            - receivers
             type: object
           status:
             description: MetricExportStatus defines the observed state of MetricExport

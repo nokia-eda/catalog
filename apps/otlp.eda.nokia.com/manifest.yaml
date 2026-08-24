@@ -7,25 +7,26 @@ spec:
   version: v1alpha1
   title: OTLP Exporter
   description: Publish EDA metrics to an OpenTelemetry receiver.
-  image: ghcr.io/nokia-eda/apps/otlp-exporter:v3.0.0
+  image: ghcr.io/nokia-eda/apps/otlp:v7.0.0
   author: Nokia
   gitPathPrefix: /
   supportedCoreVersions:
-    - "v5.0"
+    - "v6.0"
   appInfo:
-    readme: README.md
-    documentation: DOCUMENTATION.md
+    readme: otlp-exporter/README.md
+    documentation: otlp-exporter/docs
     license: LICENSE
     screenshots:
-      - ote/assets/logo.png
+      - otlp-exporter/assets/logo.png
     categories:
       - "integrations"
-    settings: settings/openapi/eda_oas_otlp.eda.nokia.com_appsettings.json
+    settings: otlp-exporter/settings/openapi/eda_oas_otlp.eda.nokia.com_appsettings.json
     ociSpecVersion: v1.0.0
+    appImageDigest: sha256:0a1be64bb12c8f89ccaf511d7d4b5b66ecc7f23952fcfcf4536f39210a5f99e9
   components:
     - crd:
-        path: ote/config/crd/bases/otlp.eda.nokia.com_metricexports.yaml
-        schema: ote/docs/openapiv3/eda_oas_otlp.eda.nokia.com_metricexports.json
+        path: otlp-exporter/crds/otlp.eda.nokia.com_metricexports.yaml
+        schema: otlp-exporter/openapiv3/eda_oas_otlp.eda.nokia.com_metricexports.json
         namespaced: true
         api:
           expose: readWrite
@@ -36,13 +37,13 @@ spec:
           exportPolicy: all
           importPolicy: all
         names:
-          plural: metricexports
-          singular: metricexport
           kind: MetricExport
           listKind: MetricExportList
+          plural: metricexports
+          singular: metricexport
     - crd:
-        path: ote/config/crd/bases/otlp.eda.nokia.com_clustermetricexports.yaml
-        schema: ote/docs/openapiv3/eda_oas_otlp.eda.nokia.com_clustermetricexports.json
+        path: otlp-exporter/crds/otlp.eda.nokia.com_clustermetricexports.yaml
+        schema: otlp-exporter/openapiv3/eda_oas_otlp.eda.nokia.com_clustermetricexports.json
         namespaced: false
         api:
           expose: readWrite
@@ -53,13 +54,13 @@ spec:
           exportPolicy: all
           importPolicy: all
         names:
-          plural: clustermetricexports
-          singular: clustermetricexport
           kind: ClusterMetricExport
           listKind: ClusterMetricExportList
+          plural: clustermetricexports
+          singular: clustermetricexport
     - crd:
-        path: ote/config/crd/bases/otlp.eda.nokia.com_receivers.yaml
-        schema: ote/docs/openapiv3/eda_oas_otlp.eda.nokia.com_receivers.json
+        path: otlp-exporter/crds/otlp.eda.nokia.com_receivers.yaml
+        schema: otlp-exporter/openapiv3/eda_oas_otlp.eda.nokia.com_receivers.json
         namespaced: true
         api:
           expose: readWrite
@@ -70,13 +71,13 @@ spec:
           exportPolicy: all
           importPolicy: all
         names:
+          kind: Receiver
           listKind: ReceiverList
           plural: receivers
           singular: receiver
-          kind: Receiver
     - crd:
-        path: ote/config/crd/bases/otlp.eda.nokia.com_clusterreceivers.yaml
-        schema: ote/docs/openapiv3/eda_oas_otlp.eda.nokia.com_clusterreceivers.json
+        path: otlp-exporter/crds/otlp.eda.nokia.com_clusterreceivers.yaml
+        schema: otlp-exporter/openapiv3/eda_oas_otlp.eda.nokia.com_clusterreceivers.json
         namespaced: false
         api:
           expose: readWrite
@@ -87,17 +88,19 @@ spec:
           exportPolicy: all
           importPolicy: all
         names:
-          plural: clusterreceivers
-          singular: clusterreceiver
           kind: ClusterReceiver
           listKind: ClusterReceiverList
+          plural: clusterreceivers
+          singular: clusterreceiver
     - cr:
-        path: ote/manifests/webhooks.yaml
+        path: otlp-exporter/manifests/webhooks.yaml
     - cr:
-        path: ote/manifests/app_deployment.yaml
+        path: otlp-exporter/manifests/deployment.yaml
     - cr:
-        path: alarms/alarms.yaml
+        path: otlp-exporter/alarms/alarms.yaml
   dependencies:
     - container:
         name: otlp-exporter-controller
         image: image/otlp-exporter-controller
+    - file:
+        path: otlp-exporter/api
