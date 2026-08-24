@@ -7,23 +7,24 @@ spec:
   version: v1alpha1
   title: Standard Out Exporter
   description: EDA APP that writes network and EDA data to stdout.
-  image: ghcr.io/nokia-eda/apps/soe-exporter:v2.0.0
+  image: ghcr.io/nokia-eda/apps/stdout:v7.0.0
   author: Nokia
   gitPathPrefix: /
   supportedCoreVersions:
-    - "v5.0"
+    - "v6.0"
   appInfo:
-    readme: README.md
-    documentation: DOCUMENTATION.md
+    readme: stdout-exporter/README.md
+    documentation: stdout-exporter/docs
     license: LICENSE
     categories:
       - "integrations"
-    settings: settings/openapi/eda_oas_stdout.eda.nokia.com_appsettings.json
+    settings: stdout-exporter/settings/openapi/eda_oas_stdout.eda.nokia.com_appsettings.json
     ociSpecVersion: v1.0.0
+    appImageDigest: sha256:baedc30a4c23a1fac5ae30967609b0a0e80147b9929c7c41913466821783b7d2
   components:
     - crd:
-        path: soe/config/crd/bases/stdout.eda.nokia.com_standardouts.yaml
-        schema: soe/docs/openapiv3/eda_oas_stdout.eda.nokia.com_standardouts.json
+        path: stdout-exporter/crds/stdout.eda.nokia.com_standardouts.yaml
+        schema: stdout-exporter/openapiv3/eda_oas_stdout.eda.nokia.com_standardouts.json
         namespaced: true
         api:
           expose: readWrite
@@ -34,13 +35,13 @@ spec:
           exportPolicy: all
           importPolicy: all
         names:
-          plural: standardouts
-          singular: standardout
           kind: StandardOut
           listKind: StandardOutList
+          plural: standardouts
+          singular: standardout
     - crd:
-        path: soe/config/crd/bases/stdout.eda.nokia.com_clusterstandardouts.yaml
-        schema: soe/docs/openapiv3/eda_oas_stdout.eda.nokia.com_clusterstandardouts.json
+        path: stdout-exporter/crds/stdout.eda.nokia.com_clusterstandardouts.yaml
+        schema: stdout-exporter/openapiv3/eda_oas_stdout.eda.nokia.com_clusterstandardouts.json
         namespaced: false
         api:
           expose: readWrite
@@ -51,15 +52,17 @@ spec:
           exportPolicy: all
           importPolicy: all
         names:
-          plural: clusterstandardouts
-          singular: clusterstandardout
           kind: ClusterStandardOut
           listKind: ClusterStandardOutList
+          plural: clusterstandardouts
+          singular: clusterstandardout
     - cr:
-        path: soe/manifests/webhooks.yaml
+        path: stdout-exporter/manifests/webhooks.yaml
     - cr:
-        path: soe/manifests/app_deployment.yaml
+        path: stdout-exporter/manifests/deployment.yaml
   dependencies:
     - container:
         name: stdout-exporter-controller
         image: image/stdout-exporter-controller
+    - file:
+        path: stdout-exporter/api
