@@ -37,6 +37,14 @@ The Interfaces application models physical ports on equipment, and is therefore 
 </div>
 ///
 
+## [`Interface`](./resources/interface.md) types
+
+The [`Interface`](./resources/interface.md) resource declaratively defines abstracted network interfaces for the range of supported network operating systems and supports three primary interface types:
+
+- [**Standard Interface:**](./resources/interface.md#interface) Individual physical interfaces
+- [**LAG (Link Aggregation Group):**](./resources/interface.md#lag) Bundled interfaces operating as a single logical link
+- [**Loopback:**](./resources/interface.md#loopback) Virtual interfaces for management and routing purposes
+
 ## Breakout ports
 
 On networking equipment especially, physical ports can "break out" into multiple interfaces, through a breakout cable. This special cable splits a physical port with a higher capacity (e.g. 100G) into multiple lower capacity endpoints (e.g. 4 x 25G). Since this breakout cable has one "head" on one end and multiple "arms" on the other end, this cable is also known as an octopus cable.
@@ -57,6 +65,8 @@ flowchart LR
     I4[Interface CR 4] --> C4((Compute 4))
 ```
 
-!!! note "Resource creation"
+/// admonition | Resource creation
+    type: note
 
-    [`Breakout`](resources/breakout.md) resources do not create derived [`Interface`](resources/interface.md) resources. The [`Interfaces`](resources/interface.md) must be created manually if they are connected to endpoints.
+[`Breakout`](resources/breakout.md) resources do not create derived [`Interface`](resources/interface.md) resources. The [`Interfaces`](resources/interface.md) must be created manually if they are connected to endpoints.
+///

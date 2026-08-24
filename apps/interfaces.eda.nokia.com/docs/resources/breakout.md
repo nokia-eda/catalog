@@ -12,11 +12,11 @@ icon: auto-crd
 
 -{{% import 'icons.html' as icons %}}-
 
--{{ category(resource_name_plural ) }}- → -{{ icons.circle(letter=resource_name_acronym, text=resource_name_plural_title) }}-
+-{{ category(resource_name_plural) }}- → -{{ icons.circle(letter=resource_name_acronym, text=resource_name_plural_title) }}-
 
 A `Breakout` resource splits a physical port into multiple logical sub-ports, for scenarios where a single fiber on one end is split into multiple fibers (using an "octopus cable"). This is required for the node to understand the right **lane mapping** in the optical module and to provision multiple MAC addresses.
 
-Typically, these breakout cables are used in top-of-rack switches where 100G ports are overkill for compute connectivity: 32x100G ports can be split out into 128x25G ports, optimizing space by only requiring 32 optical cages instead of 128. The signalling is frequently done over DAC (direct-attach copper) cables, but can also be done using fibers.
+Typically, these breakout cables are used in top-of-rack switches where 100G ports are overkill for compute connectivity: 32x100G ports can be split out into 128x25G ports, optimizing space by only requiring 32 optical cages instead of 128. The signaling is frequently done over DAC (direct-attach copper) cables, but can also be done using fibers.
 
 ## Dependencies
 

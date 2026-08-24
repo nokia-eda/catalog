@@ -12,7 +12,7 @@ icon: auto-crd
 
 -{{% import 'icons.html' as icons %}}-
 
--{{ category(resource_name_plural ) }}- → -{{ icons.circle(letter=resource_name_acronym, text=resource_name_plural_title) }}-
+-{{ category(resource_name_plural) }}- → -{{ icons.circle(letter=resource_name_acronym, text=resource_name_plural_title) }}-
 
 The `CheckInterfaces` workflow is used to check the health of [`Interfaces`](interface.md). It loops over all nodes selected by the `nodeSelectors` and `nodes` properties, and checks every interface that matches the label(s) specified in the `interfaceSelectors` property.
 
@@ -41,9 +41,11 @@ The `CheckInterfaces` workflow does not depend on any other resources.
 
 The workflow selects nodes that it will check interfaces on through the `nodeSelectors` and `nodes` properties. 
 
-!!! note
+/// admonition
+    type: note
 
-    Only interfaces that have a matching [`Interface`](interface.md) will be checked.
+Only interfaces that have a matching [`Interface`](interface.md) will be checked.
+///
 
 ## Examples
 

@@ -12,7 +12,7 @@ icon: auto-crd
 
 -{{% import 'icons.html' as icons %}}-
 
--{{ category(resource_name_plural ) }}- → -{{ icons.circle(letter=resource_name_acronym, text=resource_name_plural_title) }}-
+-{{ category(resource_name_plural) }}- → -{{ icons.circle(letter=resource_name_acronym, text=resource_name_plural_title) }}-
 
 This workflow is used for AIOps purposes, and provides a tool for the AI to diagnose interface alarms. The workflow takes as input the name of an alarm, and looks for the [`Interface`](interface.md) that is linked to it. When found, the workflow looks for any `TopoLink` resources that include this `Interface`, and checks for any alarm on the other end of the `TopoLink`. 
 

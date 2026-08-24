@@ -10,7 +10,7 @@ spec:
     This application provides interface configuration and state for various Network Operating Systems.
 
     It also supports alarming driven by interface operational state and the population of a normalized table to support queries across supported endpoints.
-  image: ghcr.io/nokia-eda/apps/interfaces:v6.0.2
+  image: ghcr.io/nokia-eda/apps/interfaces:v7.0.0
   author: Nokia
   gitReference: 1da44402c90fbeba1161ccb8ea3350ef0353843d
   gitPathPrefix: /
@@ -28,13 +28,14 @@ spec:
     - "eos:4.33.2f:beta"
     - "nxos:10.5.2:alpha"
   supportedCoreVersions:
-    - "v5.0"
+    - "v6.0"
   appInfo:
     categories:
       - "networking"
       - "monitoring"
     documentation: interfaces/docs
     ociSpecVersion: v1.0.0
+    appImageDigest: sha256:bc20faa5560afee17b7cb8ed56b383c84e287790b987e96227504a1363ed4f73
   components:
     - crd:
         path: interfaces/crds/interfaces.eda.nokia.com_interfaces.yaml
@@ -49,10 +50,10 @@ spec:
           exportPolicy: all # needed for connect controllers
         conversionScript: interfaces/intents/interface/conversion_v1.py
         names:
-          plural: interfaces
-          singular: interface
           kind: Interface
           listKind: InterfaceList
+          plural: interfaces
+          singular: interface
     - crd:
         path: interfaces/crds/interfaces.eda.nokia.com_breakouts.yaml
         schema: interfaces/openapiv3/eda_oas_interfaces.eda.nokia.com_breakouts.json
@@ -66,10 +67,10 @@ spec:
           exportPolicy: all # needed for connect controllers
         conversionScript: interfaces/intents/breakout/conversion_v1.py
         names:
-          plural: breakouts
-          singular: breakout
           kind: Breakout
           listKind: BreakoutList
+          plural: breakouts
+          singular: breakout
     - crd:
         path: interfaces/crds/interfaces.eda.nokia.com_interfacestates.yaml
         schema: interfaces/openapiv3/eda_oas_interfaces.eda.nokia.com_interfacestates.json
@@ -77,10 +78,10 @@ spec:
           expose: none
           # no ui section means do not present in the UI
         names:
-          plural: interfacestates
-          singular: interfacestate
           kind: InterfaceState
           listKind: InterfaceStateList
+          plural: interfacestates
+          singular: interfacestate
     - script:
         path: interfaces/intents/breakout/breakout_intent.py
         type: config
@@ -105,12 +106,13 @@ spec:
         workflow: true
         ui:
           name: Check Interfaces
+          category: Troubleshooting
         conversionScript: interfaces/intents/checkinterfaces/conversion_v1.py
         names:
-          plural: checkinterfacess
-          singular: checkinterfaces
           kind: CheckInterfaces
           listKind: CheckInterfacesList
+          plural: checkinterfacess
+          singular: checkinterfaces
     - cr:
         path: interfaces/workflows/checkinterfaces/core_v1_flowdefinition.yaml
     - cr:
@@ -123,10 +125,10 @@ spec:
         schema: interfaces/openapiv3/eda_oas_interfaces.eda.nokia.com_analyzealarms.json
         workflow: true
         names:
-          plural: analyzealarms
-          singular: analyzealarm
           kind: AnalyzeAlarm
           listKind: AnalyzeAlarmList
+          plural: analyzealarms
+          singular: analyzealarm
   dependencies:
     - file:
         path: interfaces/intents
@@ -140,3 +142,11 @@ spec:
         path: interfaces/api
     - file:
         path: interfaces/api/v1/pysrc
+    - file:
+        path: core/pysrc
+    - container:
+        image: image/analyzealarm
+        name: analyzealarm
+    - container:
+        image: image/checkinterfaces
+        name: checkinterfaces
