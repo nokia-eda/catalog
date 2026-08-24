@@ -8,7 +8,7 @@ spec:
   title: Topologies
   description: |
     This application provides physical topology support
-  image: ghcr.io/nokia-eda/apps/topologies:v6.0.2
+  image: ghcr.io/nokia-eda/apps/topologies:v7.0.0
   gitReference: 1da44402c90fbeba1161ccb8ea3350ef0353843d
   gitPathPrefix: /
   author: Nokia
@@ -17,6 +17,7 @@ spec:
     categories:
       - "networking"
     ociSpecVersion: v1.0.0
+    appImageDigest: sha256:97748fdbdae91e0c87e0600fb003aaf40cdd59b1783ff48e8c541f6d697636ff
   supportedEndpoints:
     - "srl:24.10.*"
     - "srl:25.3.*"
@@ -31,7 +32,7 @@ spec:
     - "eos:4.33.2f:beta"
     - "nxos:10.5.2:alpha"
   supportedCoreVersions:
-    - "v5.0"
+    - "v6.0"
   components:
     - crd:
         path: topologies/crds/topologies.eda.nokia.com_topolinkmonitors.yaml
@@ -41,10 +42,10 @@ spec:
           expose: none
         conversionScript: topologies/intents/topolinkmonitor/conversion_v1.py
         names:
-          plural: topolinkmonitors
-          singular: topolinkmonitor
           kind: TopoLinkMonitor
           listKind: TopoLinkMonitorList
+          plural: topolinkmonitors
+          singular: topolinkmonitor
     - crd:
         path: topologies/crds/topologies.eda.nokia.com_topolinkstates.yaml
         schema: topologies/openapiv3/eda_oas_topologies.eda.nokia.com_topolinkstates.json
@@ -52,10 +53,21 @@ spec:
           expose: none
         conversionScript: topologies/intents/topolinkstate/conversion_v1.py
         names:
+          kind: TopoLinkState
           listKind: TopoLinkStateList
           plural: topolinkstates
           singular: topolinkstate
-          kind: TopoLinkState
+    - crd:
+        path: topologies/crds/topologies.eda.nokia.com_clustertopolinkstates.yaml
+        schema: topologies/openapiv3/eda_oas_topologies.eda.nokia.com_clustertopolinkstates.json
+        namespaced: false
+        api:
+          expose: none
+        names:
+          kind: ClusterTopoLinkState
+          listKind: ClusterTopoLinkStateList
+          plural: clustertopolinkstates
+          singular: clustertopolinkstate
     - crd:
         path: topologies/crds/topologies.eda.nokia.com_topologies.yaml
         schema: topologies/openapiv3/eda_oas_topologies.eda.nokia.com_topologies.json
@@ -66,10 +78,10 @@ spec:
           exportPolicy: all
         conversionScript: topologies/intents/topology/conversion_v1.py
         names:
-          plural: topologies
-          singular: topology
           kind: Topology
           listKind: TopologyList
+          plural: topologies
+          singular: topology
     - crd:
         path: topologies/crds/topologies.eda.nokia.com_topologygroupings.yaml
         schema: topologies/openapiv3/eda_oas_topologies.eda.nokia.com_topologygroupings.json
@@ -80,10 +92,10 @@ spec:
           exportPolicy: all
         conversionScript: topologies/intents/topologygrouping/conversion_v1.py
         names:
-          plural: topologygroupings
-          singular: topologygrouping
           kind: TopologyGrouping
           listKind: TopologyGroupingList
+          plural: topologygroupings
+          singular: topologygrouping
     - crd:
         path: topologies/crds/topologies.eda.nokia.com_deviationoverlays.yaml
         schema: topologies/openapiv3/eda_oas_topologies.eda.nokia.com_deviationoverlays.json
@@ -92,10 +104,10 @@ spec:
           expose: readWrite
         conversionScript: topologies/intents/deviationoverlay/conversion_v1.py
         names:
-          plural: deviationoverlays
-          singular: deviationoverlay
           kind: DeviationOverlay
           listKind: DeviationOverlayList
+          plural: deviationoverlays
+          singular: deviationoverlay
     - crd:
         path: topologies/crds/topologies.eda.nokia.com_trafficrateoverlays.yaml
         schema: topologies/openapiv3/eda_oas_topologies.eda.nokia.com_trafficrateoverlays.json
@@ -104,10 +116,10 @@ spec:
           expose: readWrite
         conversionScript: topologies/intents/trafficrateoverlay/conversion_v1.py
         names:
-          plural: trafficrateoverlays
-          singular: trafficrateoverlay
           kind: TrafficRateOverlay
           listKind: TrafficRateOverlayList
+          plural: trafficrateoverlays
+          singular: trafficrateoverlay
     - crd:
         path: topologies/crds/topologies.eda.nokia.com_lldpoverlays.yaml
         schema: topologies/openapiv3/eda_oas_topologies.eda.nokia.com_lldpoverlays.json
@@ -116,10 +128,10 @@ spec:
           expose: readWrite
         conversionScript: topologies/intents/lldpoverlay/conversion_v1.py
         names:
-          singular: lldpoverlay
           kind: LldpOverlay
           listKind: LldpOverlayList
           plural: lldpoverlays
+          singular: lldpoverlay
     - crd:
         path: topologies/crds/topologies.eda.nokia.com_alarmoverlays.yaml
         schema: topologies/openapiv3/eda_oas_topologies.eda.nokia.com_alarmoverlays.json
@@ -128,10 +140,10 @@ spec:
           expose: readWrite
         conversionScript: topologies/intents/alarmoverlay/conversion_v1.py
         names:
-          plural: alarmoverlays
-          singular: alarmoverlay
           kind: AlarmOverlay
           listKind: AlarmOverlayList
+          plural: alarmoverlays
+          singular: alarmoverlay
     - script:
         path: topologies/intents/topolinkmonitor/topolinkmonitor_intent.py
         type: config
@@ -142,6 +154,11 @@ spec:
         type: state
         trigger:
           kind: TopoLinkState
+    - script:
+        path: topologies/intents/clustertopolinkstate/clustertopolinkstate_intent.py
+        type: state
+        trigger:
+          kind: ClusterTopoLinkState
     - script:
         path: topologies/intents/topology/topology_intent.py
         type: state
@@ -195,12 +212,13 @@ spec:
         workflow: true
         ui:
           name: Network Topology
+          category: Topology
         conversionScript: topologies/intents/networktopology/conversion_v1.py
         names:
-          plural: networktopologies
-          singular: networktopology
           kind: NetworkTopology
           listKind: NetworkTopologyList
+          plural: networktopologies
+          singular: networktopology
     - cr:
         path: topologies/alarms/alarms.yaml
   dependencies:
@@ -213,13 +231,23 @@ spec:
     - file:
         path: utils/
     - file:
-        path: core/pysrc/
+        path: core/pysrc
     - file:
-        path: interfaces/
+        path: interfaces/api/v1/pysrc
+    - file:
+        path: interfaces/intents/common/imports.py
+    - file:
+        path: interfaces/intents/common/utils.py
     - file:
         path: topologies/alarms/pysrc
     - file:
         path: topologies/api/v1/pysrc
+    - container:
+        image: image/generator
+        name: generator
+    - container:
+        image: image/topology
+        name: topology
   requirements:
     - appId: interfaces.eda.nokia.com
-      version: v6.0.2
+      version: v7.0.0
