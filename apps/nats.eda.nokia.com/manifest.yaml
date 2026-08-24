@@ -1,30 +1,32 @@
 apiVersion: core.eda.nokia.com/v1
 kind: Manifest
 metadata:
-  name: nats-exporter
+  name: natsexporter
 spec:
   group: nats.eda.nokia.com
   version: v1
   title: NATS Exporter
   description: Publish EDA alarms or any EDB object to a NATS cluster.
-  image: ghcr.io/nokia-eda/apps/nats-exporter:v4.0.0
+  image: ghcr.io/nokia-eda/apps/nats:v7.0.0
   author: Nokia
   gitPathPrefix: /
   supportedCoreVersions:
-    - "v5.0"
+    - "v6.0"
   appInfo:
-    readme: README.md
-    documentation: DOCUMENTATION.md
-    license: LICENSE
+    readme: natsexporter/README.md
+    documentation: natsexporter/docs/
+    license: natsexporter/LICENSE
     screenshots:
-      - ne/assets/logo.png
+      - natsexporter/assets/logo.png
     categories:
       - "integrations"
+    settings: natsexporter/settings/openapi/eda_oas_nats.eda.nokia.com_appsettings.json
     ociSpecVersion: v1.0.0
+    appImageDigest: sha256:68f1aa00d442f7ce18400d9e2bd7471049da6301067d55d656e1ed7ba64cda67
   components:
     - crd:
-        path: ne/config/crd/bases/nats.eda.nokia.com_exports.yaml
-        schema: ne/docs/openapiv3/eda_oas_nats.eda.nokia.com_exports.json
+        path: natsexporter/crds/nats.eda.nokia.com_exports.yaml
+        schema: natsexporter/openapiv3/eda_oas_nats.eda.nokia.com_exports.json
         namespaced: true
         api:
           expose: readWrite
@@ -34,15 +36,15 @@ spec:
         kubernetes:
           exportPolicy: all
           importPolicy: all
-        conversionScript: ne/api/v1alpha1/pysrc/conversion_v1.py
+        conversionScript: natsexporter/api/v1alpha1/pysrc/conversion_v1.py
         names:
+          kind: Export
           listKind: ExportList
           plural: exports
           singular: export
-          kind: Export
     - crd:
-        path: ne/config/crd/bases/nats.eda.nokia.com_clusterexports.yaml
-        schema: ne/docs/openapiv3/eda_oas_nats.eda.nokia.com_clusterexports.json
+        path: natsexporter/crds/nats.eda.nokia.com_clusterexports.yaml
+        schema: natsexporter/openapiv3/eda_oas_nats.eda.nokia.com_clusterexports.json
         namespaced: false
         api:
           expose: readWrite
@@ -52,15 +54,15 @@ spec:
         kubernetes:
           exportPolicy: all
           importPolicy: all
-        conversionScript: ne/api/v1alpha1/pysrc/conversion_v1.py
+        conversionScript: natsexporter/api/v1alpha1/pysrc/conversion_v1.py
         names:
-          plural: clusterexports
-          singular: clusterexport
           kind: ClusterExport
           listKind: ClusterExportList
+          plural: clusterexports
+          singular: clusterexport
     - crd:
-        path: ne/config/crd/bases/nats.eda.nokia.com_publishers.yaml
-        schema: ne/docs/openapiv3/eda_oas_nats.eda.nokia.com_publishers.json
+        path: natsexporter/crds/nats.eda.nokia.com_publishers.yaml
+        schema: natsexporter/openapiv3/eda_oas_nats.eda.nokia.com_publishers.json
         namespaced: true
         api:
           expose: readWrite
@@ -70,15 +72,15 @@ spec:
         kubernetes:
           exportPolicy: all
           importPolicy: all
-        conversionScript: ne/api/v1alpha1/pysrc/conversion_v1.py
+        conversionScript: natsexporter/api/v1alpha1/pysrc/conversion_v1.py
         names:
           kind: Publisher
           listKind: PublisherList
           plural: publishers
           singular: publisher
     - crd:
-        path: ne/config/crd/bases/nats.eda.nokia.com_clusterpublishers.yaml
-        schema: ne/docs/openapiv3/eda_oas_nats.eda.nokia.com_clusterpublishers.json
+        path: natsexporter/crds/nats.eda.nokia.com_clusterpublishers.yaml
+        schema: natsexporter/openapiv3/eda_oas_nats.eda.nokia.com_clusterpublishers.json
         namespaced: false
         api:
           expose: readWrite
@@ -88,21 +90,23 @@ spec:
         kubernetes:
           exportPolicy: all
           importPolicy: all
-        conversionScript: ne/api/v1alpha1/pysrc/conversion_v1.py
+        conversionScript: natsexporter/api/v1alpha1/pysrc/conversion_v1.py
         names:
+          kind: ClusterPublisher
           listKind: ClusterPublisherList
           plural: clusterpublishers
           singular: clusterpublisher
-          kind: ClusterPublisher
     - cr:
-        path: ne/manifests/webhook.yaml
+        path: natsexporter/manifests/webhook.yaml
     - cr:
-        path: ne/manifests/deployment.yaml
+        path: natsexporter/manifests/deployment.yaml
     - cr:
-        path: alarms/alarms.yaml
+        path: natsexporter/alarms/alarms.yaml
   dependencies:
     - container:
-        name: nats-exporter-controller
-        image: image/nats-exporter-controller
+        name: natsexporter-controller
+        image: image/natsexporter-controller
     - file:
-        path: ne/api/v1alpha1/pysrc
+        path: natsexporter/api/v1alpha1/pysrc
+    - file:
+        path: natsexporter/api
