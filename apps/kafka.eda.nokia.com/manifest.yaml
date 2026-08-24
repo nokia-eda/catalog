@@ -3,28 +3,29 @@ kind: Manifest
 metadata:
   name: kafka-exporter
 spec:
-  image: ghcr.io/nokia-eda/apps/kafka-exporter:v6.0.0
+  image: ghcr.io/nokia-eda/apps/kafka:v7.0.0
   group: kafka.eda.nokia.com
   version: v1
   title: Kafka Exporter
   description: This application publishes alarms and state information from the network to a kafka cluster.
   author: Nokia
   supportedCoreVersions:
-    - "v5.0"
+    - "v6.0"
   appInfo:
-    readme: README.md
-    documentation: DOCUMENTATION.md
-    license: LICENSE
+    readme: kafka-exporter/docs/README.md
+    documentation: kafka-exporter/docs
+    license: kafka-exporter/docs/LICENSE.md
     screenshots:
-      - kx/assets/screenshot1.png
+      - kafka-exporter/assets/screenshot1.png
     categories:
       - "integrations"
-    settings: settings-openapi/eda_oas_kafka.eda.nokia.com_appsettings.json
+    settings: kafka-exporter/settings/openapi/eda_oas_kafka.eda.nokia.com_appsettings.json
     ociSpecVersion: v1.0.0
+    appImageDigest: sha256:9b14401165912c2a9992b7e86143e4a806de31c626e7fc482c5141dec42e0dc4
   components:
     - crd:
-        path: kx/config/crd/bases/kafka.eda.nokia.com_producers.yaml
-        schema: kx/docs/openapiv3/eda_oas_kafka.eda.nokia.com_producers.json
+        path: kafka-exporter/crds/kafka.eda.nokia.com_producers.yaml
+        schema: kafka-exporter/openapiv3/eda_oas_kafka.eda.nokia.com_producers.json
         api:
           expose: readWrite
         ui:
@@ -33,15 +34,15 @@ spec:
         kubernetes:
           exportPolicy: all
           importPolicy: all
-        conversionScript: kx/api/v1alpha1/pysrc/conversion_v1.py
+        conversionScript: kafka-exporter/api/v1alpha1/pysrc/conversion_v1.py
         names:
+          kind: Producer
           listKind: ProducerList
           plural: producers
           singular: producer
-          kind: Producer
     - crd:
-        path: kx/config/crd/bases/kafka.eda.nokia.com_clusterproducers.yaml
-        schema: kx/docs/openapiv3/eda_oas_kafka.eda.nokia.com_clusterproducers.json
+        path: kafka-exporter/crds/kafka.eda.nokia.com_clusterproducers.yaml
+        schema: kafka-exporter/openapiv3/eda_oas_kafka.eda.nokia.com_clusterproducers.json
         namespaced: false
         api:
           expose: readWrite
@@ -51,21 +52,23 @@ spec:
         kubernetes:
           exportPolicy: all
           importPolicy: all
-        conversionScript: kx/api/v1alpha1/pysrc/conversion_v1.py
+        conversionScript: kafka-exporter/api/v1alpha1/pysrc/conversion_v1.py
         names:
-          plural: clusterproducers
-          singular: clusterproducer
           kind: ClusterProducer
           listKind: ClusterProducerList
+          plural: clusterproducers
+          singular: clusterproducer
     - cr:
-        path: kx/manifests/webhooks.yaml
+        path: kafka-exporter/manifests/webhooks.yaml
     - cr:
-        path: kx/manifests/app_deployment.yaml
+        path: kafka-exporter/manifests/deployment.yaml
     - cr:
-        path: alarms/alarms.yaml
+        path: kafka-exporter/alarms/alarms.yaml
   dependencies:
     - container:
         name: kafka-exporter-controller
         image: image/kafka-exporter-controller
     - file:
-        path: kx/api/v1alpha1/pysrc
+        path: kafka-exporter/api/v1alpha1/pysrc
+    - file:
+        path: kafka-exporter/api
