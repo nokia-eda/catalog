@@ -8,24 +8,31 @@ spec:
   title: Kafka Importer
   author: Nokia
   description: Import data into EDB from Kafka brokers
-  image: ghcr.io/nokia-eda/apps/kafka-importer:v2.0.0
+  image: ghcr.io/nokia-eda/apps/kafkaimporter:v7.0.0
   gitPathPrefix: /
+  supportedEndpoints:
+    - "srl:0.0.0"
+    - "srl:23.7.1"
+    - "srl:23.10.*"
+    - "srl:24.*"
+    - "sros:23.7.r1"
   supportedCoreVersions:
-    - "v5.0"
+    - "v6.0"
   appInfo:
-    readme: README.md
-    documentation: DOCUMENTATION.md
+    readme: kafkaimporter/README.md
+    documentation: kafkaimporter/docs
     license: LICENSE
     screenshots:
-      - ki/assets/screenshot1.png
+      - kafkaimporter/assets/screenshot1.png
     categories:
       - "integrations"
-    settings: settings/openapi/eda_oas_kafkaimporter.eda.nokia.com_appsettings.json
+    settings: kafkaimporter/settings/openapi/eda_oas_kafkaimporter.eda.nokia.com_appsettings.json
     ociSpecVersion: v1.0.0
+    appImageDigest: sha256:d3529b58cb2b559d3399b10d1dc7aca7e09ffc8afc62a2edd0be6c02a0d110e6
   components:
     - crd:
-        path: ki/config/crd/bases/kafkaimporter.eda.nokia.com_consumers.yaml
-        schema: ki/docs/openapiv3/eda_oas_kafkaimporter.eda.nokia.com_consumers.json
+        path: kafkaimporter/crds/kafkaimporter.eda.nokia.com_consumers.yaml
+        schema: kafkaimporter/openapiv3/eda_oas_kafkaimporter.eda.nokia.com_consumers.json
         namespaced: true
         api:
           expose: readWrite
@@ -36,13 +43,13 @@ spec:
           exportPolicy: all
           importPolicy: all
         names:
-          plural: consumers
-          singular: consumer
           kind: Consumer
           listKind: ConsumerList
+          plural: consumers
+          singular: consumer
     - crd:
-        path: ki/config/crd/bases/kafkaimporter.eda.nokia.com_clusterconsumers.yaml
-        schema: ki/docs/openapiv3/eda_oas_kafkaimporter.eda.nokia.com_clusterconsumers.json
+        path: kafkaimporter/crds/kafkaimporter.eda.nokia.com_clusterconsumers.yaml
+        schema: kafkaimporter/openapiv3/eda_oas_kafkaimporter.eda.nokia.com_clusterconsumers.json
         namespaced: false
         api:
           expose: readWrite
@@ -53,15 +60,17 @@ spec:
           exportPolicy: all
           importPolicy: all
         names:
-          plural: clusterconsumers
-          singular: clusterconsumer
           kind: ClusterConsumer
           listKind: ClusterConsumerList
+          plural: clusterconsumers
+          singular: clusterconsumer
     - cr:
-        path: ki/manifests/webhook.yaml
+        path: kafkaimporter/manifests/webhook.yaml
     - cr:
-        path: ki/manifests/deployment.yaml
+        path: kafkaimporter/manifests/deployment.yaml
   dependencies:
     - container:
-        name: kafka-importer-controller
-        image: image/kafka-importer-controller
+        name: kafkaimportercontroller
+        image: image/kafkaimportercontroller
+    - file:
+        path: kafkaimporter/api

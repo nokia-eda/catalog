@@ -18,17 +18,32 @@
       "type": "object",
       "title": "Specification",
       "properties": {
-        "cpuLimit": {
-          "description": "The application CPU limit.",
+        "kafkaimporterCpuLimit": {
+          "description": "Set the maximum CPU limit for the Kafka Importer application.",
           "type": "string",
-          "title": "CpuLimit",
-          "default": "1"
+          "title": "Cpu Limit",
+          "default": "1",
+          "x-eda-nokia-com": {
+            "ui-order-priority": 100
+          }
         },
-        "memoryLimit": {
-          "description": "The application memory limit.",
+        "kafkaimporterMemoryLimit": {
+          "description": "Set the maximum memory limit for the Kafka Importer application.",
           "type": "string",
-          "title": "MemoryLimit",
-          "default": "1Gi"
+          "title": "Memory Limit",
+          "default": "1Gi",
+          "x-eda-nokia-com": {
+            "ui-order-priority": 200
+          }
+        },
+        "kafkaimporterProxyConfig": {
+          "description": "A configMap with the proxy configuration for the Kafka Importer application.\nExpected to include the keys HTTP_PROXY, HTTPS_PROXY and NO_PROXY.",
+          "type": "string",
+          "title": "Proxy Config",
+          "default": "proxy-config",
+          "x-eda-nokia-com": {
+            "ui-order-priority": 300
+          }
         }
       },
       "x-eda-nokia-com": {
