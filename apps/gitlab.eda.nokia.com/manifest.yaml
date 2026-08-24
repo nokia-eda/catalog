@@ -7,24 +7,26 @@ spec:
   version: v1alpha1
   title: Gitlab
   description: Creates Gitlab pipelines and issues.
-  image: ghcr.io/nokia-eda/apps/gitlab:v2.0.1
+  image: ghcr.io/nokia-eda/apps/gitlab:v7.0.0
   author: Nokia
   gitPathPrefix: /
   supportedCoreVersions:
-    - "v5.0"
+    - "v6.0"
   appInfo:
-    readme: README.md
-    documentation: DOCUMENTATION.md
-    license: LICENSE
+    readme: gitlab/README.md
+    documentation: gitlab/docs/
+    license: gitlab/LICENSE
     screenshots:
-      - gl/assets/gitlab-logo.png
+      - gitlab/assets/gitlab-logo.png
     categories:
       - "integrations"
+    settings: gitlab/settings/openapi/eda_oas_gitlab.eda.nokia.com_appsettings.json
     ociSpecVersion: v1.0.0
+    appImageDigest: sha256:bbff67c1db1abec25707e3f2800f603ee8314f38122280b7537a7b6bfb1168b8
   components:
     - crd:
-        path: gl/config/crd/bases/gitlab.eda.nokia.com_gitlabinstances.yaml
-        schema: gl/docs/openapiv3/eda_oas_gitlab.eda.nokia.com_gitlabinstances.json
+        path: gitlab/crds/gitlab.eda.nokia.com_gitlabinstances.yaml
+        schema: gitlab/openapiv3/eda_oas_gitlab.eda.nokia.com_gitlabinstances.json
         namespaced: true
         api:
           expose: readWrite
@@ -35,13 +37,13 @@ spec:
           exportPolicy: all
           importPolicy: all
         names:
-          plural: gitlabinstances
-          singular: gitlabinstance
           kind: GitlabInstance
           listKind: GitlabInstanceList
+          plural: gitlabinstances
+          singular: gitlabinstance
     - crd:
-        path: gl/config/crd/bases/gitlab.eda.nokia.com_clustergitlabinstances.yaml
-        schema: gl/docs/openapiv3/eda_oas_gitlab.eda.nokia.com_clustergitlabinstances.json
+        path: gitlab/crds/gitlab.eda.nokia.com_clustergitlabinstances.yaml
+        schema: gitlab/openapiv3/eda_oas_gitlab.eda.nokia.com_clustergitlabinstances.json
         namespaced: false
         api:
           expose: readWrite
@@ -52,13 +54,13 @@ spec:
           exportPolicy: all
           importPolicy: all
         names:
-          plural: clustergitlabinstances
-          singular: clustergitlabinstance
           kind: ClusterGitlabInstance
           listKind: ClusterGitlabInstanceList
+          plural: clustergitlabinstances
+          singular: clustergitlabinstance
     - crd:
-        path: gl/config/crd/bases/gitlab.eda.nokia.com_gitlabpipelines.yaml
-        schema: gl/docs/openapiv3/eda_oas_gitlab.eda.nokia.com_gitlabpipelines.json
+        path: gitlab/crds/gitlab.eda.nokia.com_gitlabpipelines.yaml
+        schema: gitlab/openapiv3/eda_oas_gitlab.eda.nokia.com_gitlabpipelines.json
         namespaced: true
         api:
           expose: readWrite
@@ -69,13 +71,13 @@ spec:
           exportPolicy: all
           importPolicy: all
         names:
-          singular: gitlabpipeline
           kind: GitlabPipeline
           listKind: GitlabPipelineList
           plural: gitlabpipelines
+          singular: gitlabpipeline
     - crd:
-        path: gl/config/crd/bases/gitlab.eda.nokia.com_clustergitlabpipelines.yaml
-        schema: gl/docs/openapiv3/eda_oas_gitlab.eda.nokia.com_clustergitlabpipelines.json
+        path: gitlab/crds/gitlab.eda.nokia.com_clustergitlabpipelines.yaml
+        schema: gitlab/openapiv3/eda_oas_gitlab.eda.nokia.com_clustergitlabpipelines.json
         namespaced: false
         api:
           expose: readWrite
@@ -86,13 +88,13 @@ spec:
           exportPolicy: all
           importPolicy: all
         names:
-          plural: clustergitlabpipelines
-          singular: clustergitlabpipeline
           kind: ClusterGitlabPipeline
           listKind: ClusterGitlabPipelineList
+          plural: clustergitlabpipelines
+          singular: clustergitlabpipeline
     - crd:
-        path: gl/config/crd/bases/gitlab.eda.nokia.com_gitlabissues.yaml
-        schema: gl/docs/openapiv3/eda_oas_gitlab.eda.nokia.com_gitlabissues.json
+        path: gitlab/crds/gitlab.eda.nokia.com_gitlabissues.yaml
+        schema: gitlab/openapiv3/eda_oas_gitlab.eda.nokia.com_gitlabissues.json
         namespaced: true
         api:
           expose: readWrite
@@ -103,13 +105,13 @@ spec:
           exportPolicy: all
           importPolicy: all
         names:
+          kind: GitlabIssue
           listKind: GitlabIssueList
           plural: gitlabissues
           singular: gitlabissue
-          kind: GitlabIssue
     - crd:
-        path: gl/config/crd/bases/gitlab.eda.nokia.com_clustergitlabissues.yaml
-        schema: gl/docs/openapiv3/eda_oas_gitlab.eda.nokia.com_clustergitlabissues.json
+        path: gitlab/crds/gitlab.eda.nokia.com_clustergitlabissues.yaml
+        schema: gitlab/openapiv3/eda_oas_gitlab.eda.nokia.com_clustergitlabissues.json
         namespaced: false
         api:
           expose: readWrite
@@ -120,13 +122,13 @@ spec:
           exportPolicy: all
           importPolicy: all
         names:
-          plural: clustergitlabissues
-          singular: clustergitlabissue
           kind: ClusterGitlabIssue
           listKind: ClusterGitlabIssueList
+          plural: clustergitlabissues
+          singular: clustergitlabissue
     - crd:
-        path: gl/config/crd/bases/gitlab.eda.nokia.com_creategitlabissues.yaml
-        schema: gl/docs/openapiv3/eda_oas_gitlab.eda.nokia.com_creategitlabissues.json
+        path: gitlab/crds/gitlab.eda.nokia.com_creategitlabissues.yaml
+        schema: gitlab/openapiv3/eda_oas_gitlab.eda.nokia.com_creategitlabissues.json
         namespaced: true
         workflow: true
         api:
@@ -134,13 +136,13 @@ spec:
         ui:
           name: Create Gitlab Issue
         names:
-          singular: creategitlabissue
           kind: CreateGitlabIssue
           listKind: CreateGitlabIssueList
           plural: creategitlabissues
+          singular: creategitlabissue
     - crd:
-        path: gl/config/crd/bases/gitlab.eda.nokia.com_rungitlabpipelines.yaml
-        schema: gl/docs/openapiv3/eda_oas_gitlab.eda.nokia.com_rungitlabpipelines.json
+        path: gitlab/crds/gitlab.eda.nokia.com_rungitlabpipelines.yaml
+        schema: gitlab/openapiv3/eda_oas_gitlab.eda.nokia.com_rungitlabpipelines.json
         namespaced: true
         workflow: true
         api:
@@ -153,14 +155,22 @@ spec:
           plural: rungitlabpipelines
           singular: rungitlabpipeline
     - cr:
-        path: gl/manifests/webhooks.yaml
+        path: gitlab/manifests/webhooks.yaml
     - cr:
-        path: gl/manifests/deployment.yaml
+        path: gitlab/manifests/deployment.yaml
     - cr:
-        path: workflows/v1alpha1/CreateGitlabIssue/flowdefinition.yaml
+        path: gitlab/workflows/create-gitlab-issue/core_v1_flowdefinition.yaml
     - cr:
-        path: workflows/v1alpha1/RunGitlabPipeline/flowdefinition.yaml
+        path: gitlab/workflows/run-gitlab-pipeline/core_v1_flowdefinition.yaml
   dependencies:
     - container:
         name: gitlab-controller
         image: image/gitlab-controller
+    - container:
+        name: create-gitlab-issue
+        image: image/create-gitlab-issue
+    - container:
+        name: run-gitlab-pipeline
+        image: image/run-gitlab-pipeline
+    - file:
+        path: gitlab/api
