@@ -8,7 +8,7 @@ spec:
   title: AIFabrics
   description: |
     This application provides automation resources relating to datacenter AI fabrics.
-  image: ghcr.io/nokia-eda/apps/aifabrics:v6.0.2
+  image: ghcr.io/nokia-eda/apps/aifabrics:v7.0.0
   gitReference: 1da44402c90fbeba1161ccb8ea3350ef0353843d
   gitPathPrefix: /
   author: Nokia
@@ -17,6 +17,7 @@ spec:
       - "networking"
     documentation: aifabrics/docs
     ociSpecVersion: v1.0.0
+    appImageDigest: sha256:35bedea5e6bd0e7bae7a103cf9507b395e9f26b0c10abec64e0fbd41bda485c8
   supportedEndpoints:
     - "srl:24.10.*"
     - "srl:25.3.*"
@@ -31,7 +32,7 @@ spec:
     - "eos:4.33.2f:beta"
     - "nxos:10.5.2:alpha"
   supportedCoreVersions:
-    - "v5.0"
+    - "v6.0"
   components:
     - crd:
         path: aifabrics/crds/aifabrics.eda.nokia.com_backends.yaml
@@ -44,10 +45,10 @@ spec:
           expose: readWrite
         conversionScript: aifabrics/intents/backend/conversion_v1.py
         names:
-          plural: backends
-          singular: backend
           kind: Backend
           listKind: BackendList
+          plural: backends
+          singular: backend
     - crd:
         path: aifabrics/crds/aifabrics.eda.nokia.com_backendstates.yaml
         schema: aifabrics/openapiv3/eda_oas_aifabrics.eda.nokia.com_backendstates.json
@@ -55,10 +56,10 @@ spec:
           expose: none
         conversionScript: aifabrics/intents/backendstate/conversion_v1.py
         names:
+          kind: BackendState
           listKind: BackendStateList
           plural: backendstates
           singular: backendstate
-          kind: BackendState
     - script:
         path: aifabrics/intents/backend/backend_intent.py
         type: config
@@ -80,35 +81,37 @@ spec:
     - file:
         path: aifabrics
     - file:
-        path: fabrics
+        path: fabrics/api/v1/pysrc
     - file:
         path: common/
     - file:
         path: utils/
     - file:
-        path: protocols/
+        path: protocols/api/v2/pysrc
     - file:
-        path: qos/
+        path: qos/api/v2/pysrc
     - file:
-        path: services/
+        path: services/api/v2/pysrc
     - file:
-        path: routingpolicies/
+        path: routingpolicies/api/v1/pysrc
     - file:
-        path: interfaces/
+        path: interfaces/api/v1/pysrc
+    - file:
+        path: siteinfo/api/v1/pysrc
     - file:
         path: aifabrics/api
     - file:
         path: aifabrics/api/v1/pysrc
   requirements:
     - appId: fabrics.eda.nokia.com
-      version: v6.0.2
+      version: v7.0.0
     - appId: protocols.eda.nokia.com
-      version: v6.0.2
+      version: v7.0.0
     - appId: qos.eda.nokia.com
-      version: v6.0.2
+      version: v7.0.0
     - appId: services.eda.nokia.com
-      version: v6.0.2
+      version: v7.0.0
     - appId: routingpolicies.eda.nokia.com
-      version: v6.0.2
+      version: v7.0.0
     - appId: interfaces.eda.nokia.com
-      version: v6.0.2
+      version: v7.0.0
