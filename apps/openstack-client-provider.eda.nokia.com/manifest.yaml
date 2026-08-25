@@ -1,0 +1,65 @@
+apiVersion: core.eda.nokia.com/v1
+kind: Manifest
+metadata:
+  name: openstack-client-provider
+spec:
+  appInfo:
+    categories:
+      - "integrations"
+    documentation: openstack_client_provider/docs
+    ociSpecVersion: v1.0.0
+    appImageDigest: sha256:d831edb9646281ee9f1232d8a0ab4896b9fdcd5a548416227dac6787ccd7bd6d
+  author: nokia
+  dependencies:
+    - file:
+        path: utils
+    - file:
+        path: common
+    - file:
+        path: core
+    - container:
+        image: image/openstack-client-provider-container
+        name: openstack-client-provider-container
+    - file:
+        path: openstack_client_provider/api
+    - file:
+        path: openstack_client_provider/intents
+  description: >-
+    The OpenStack Client Provider provides insights into the workloads running in OpenStack. It will poll the OpenStack services to enhance the "networks" Client Table with OpenStack information.
+  group: openstack-client-provider.eda.nokia.com
+  image: ghcr.io/nokia-eda/apps/openstack-client-provider:v0.0.1-beta
+  supportedCoreVersions:
+    - "v6.0.0"
+  title: Openstack Client Provider
+  version: v1alpha1
+  components:
+    - crd:
+        api:
+          expose: readWrite
+        path: openstack_client_provider/crds/openstack-client-provider.eda.nokia.com_openstackclientproviderinstances.yaml
+        namespaced: false
+        schema: openstack_client_provider/openapiv3/eda_oas_openstack-client-provider.eda.nokia.com_openstackclientproviderinstances.json
+        ui:
+          category: Client Providers
+          name: OpenStack Client Providers
+          panel: system_administration
+          icon: ConnectionInternal
+        names:
+          kind: OpenStackClientProviderInstance
+          listKind: OpenStackClientProviderInstanceList
+          plural: openstackclientproviderinstances
+          singular: openstackclientproviderinstance
+    - cr:
+        path: openstack_client_provider/operators/openstack/config/rbac/cluster_role.yaml
+    - cr:
+        path: openstack_client_provider/crs/openstack-vm-client-provider.yaml
+    - cr:
+        path: openstack_client_provider/crs/openstack-hypervisor-client-provider.yaml
+    - script:
+        path: openstack_client_provider/intents/openstackclientproviderinstance/config_intent.py
+        trigger:
+          kind: OpenStackClientProviderInstance
+        type: config
+  requirements:
+    - appId: services.eda.nokia.com
+      version: "v7.0.*"
