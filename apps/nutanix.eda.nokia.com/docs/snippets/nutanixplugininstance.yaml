@@ -12,3 +12,4 @@ spec:
   prismCentralTlsVerify: false
   pluginNamespace: "eda"
   prismCentralCertificate: ""
+  operationalMode: Unrestricted

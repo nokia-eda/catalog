@@ -3,7 +3,7 @@ apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
   annotations:
-    controller-gen.kubebuilder.io/version: v0.19.0
+    controller-gen.kubebuilder.io/version: v0.21.0
   name: nutanixplugininstances.nutanix.eda.nokia.com
 spec:
   group: nutanix.eda.nokia.com
@@ -123,6 +123,15 @@ spec:
                 default: 10
                 description: The time interval in seconds between successive heartbeats.
                 type: integer
+              operationalMode:
+                default: Unrestricted
+                description: Option to restrict the plugin to either Connect or EDA
+                  managed networking.
+                enum:
+                - ConnectManagedOnly
+                - EDAManagedOnly
+                - Unrestricted
+                type: string
               pluginNamespace:
                 description: The namespace for the Plugin resources.
                 type: string
@@ -145,6 +154,7 @@ spec:
             required:
             - authSecretRef
             - heartbeatIntervalSeconds
+            - operationalMode
             - pluginNamespace
             - prismCentralHost
             - prismCentralPollIntervalSeconds

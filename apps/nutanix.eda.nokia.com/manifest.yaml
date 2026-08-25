@@ -8,6 +8,7 @@ spec:
       - "integrations"
     documentation: nutanix/docs
     ociSpecVersion: v1.0.0
+    appImageDigest: sha256:21dbd52dbce2f2ac877eafd0675cfe84bf19773bb9cbaffe63fd6dfa6e6968ab
   author: nokia
   dependencies:
     - file:
@@ -27,12 +28,12 @@ spec:
         image: image/nutanix-plugin-container
   description: A plugin integrating Nutanix Prism Central with Cloud Connect
   group: nutanix.eda.nokia.com
-  image: ghcr.io/nokia-eda/apps/nutanix-plugin:v6.0.1
+  image: ghcr.io/nokia-eda/apps/nutanix-plugin:v7.0.0
   supportedCoreVersions:
-    - "v5.0.0"
+    - "v6.0.0"
   requirements:
     - appId: connect.eda.nokia.com
-      version: "v6.0.*"
+      version: "v7.0.*"
   title: Connect Nutanix Prism Operator
   version: v2
   components:
@@ -52,10 +53,10 @@ spec:
           importPolicy: all
         conversionScript: nutanix/intents/nutanixplugininstance/conversion_v2.py
         names:
-          plural: nutanixplugininstances
-          singular: nutanixplugininstance
           kind: NutanixPluginInstance
           listKind: NutanixPluginInstanceList
+          plural: nutanixplugininstances
+          singular: nutanixplugininstance
     - cr:
         path: nutanix/alarms/alarms.yaml
     - script:
@@ -63,3 +64,23 @@ spec:
         trigger:
           kind: NutanixPluginInstance
         type: config
+    - crd:
+        api:
+          expose: readWrite
+        path: nutanix/crds/nutanix.eda.nokia.com_nutanixedamanagedbridgedomains.yaml
+        schema: nutanix/openapiv3/eda_oas_nutanix.eda.nokia.com_nutanixedamanagedbridgedomains.json
+        ui:
+          category: Connect
+          name: Nutanix EDA Managed BridgeDomains
+          panel: system_administration
+          icon: ResyncAction
+        kubernetes:
+          exportPolicy: all
+          importPolicy: all
+        names:
+          kind: NutanixEDAManagedBridgeDomain
+          listKind: NutanixEDAManagedBridgeDomainList
+          plural: nutanixedamanagedbridgedomains
+          singular: nutanixedamanagedbridgedomain
+    - cr:
+        path: nutanix/crs/cluster-role.yaml
