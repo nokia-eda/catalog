@@ -1,0 +1,11 @@
+apiVersion: k8s-client-provider.eda.nokia.com/v1alpha1
+kind: K8sClientProviderInstance
+metadata:
+  name: test-k8scp
+  namespace: eda-system
+spec:
+  namespace: eda
+  k8sClusterURI: https://kubernetes.example:6443
+  authSecretRef: my-k8s-creds
+  k8sClusterTLSEnabled: true
+  k8sClusterSkipTLSVerify: false

@@ -1,0 +1,60 @@
+apiVersion: core.eda.nokia.com/v1
+kind: Manifest
+metadata:
+  name: k8s-client-provider
+spec:
+  appInfo:
+    categories:
+      - "integrations"
+    documentation: k8s_client_provider/docs
+    ociSpecVersion: v1.0.0
+    appImageDigest: sha256:8e20810561cfc9d78ad908b1439ab4505838d5dd0738b857658e942cc8b5b87f
+  author: nokia
+  dependencies:
+    - file:
+        path: utils
+    - file:
+        path: common
+    - container:
+        image: image/k8s-client-provider-container
+        name: k8s-client-provider-container
+    - file:
+        path: k8s_client_provider/api
+    - file:
+        path: k8s_client_provider/intents
+  description: Sample description
+  group: k8s-client-provider.eda.nokia.com
+  image: ghcr.io/nokia-eda/apps/k8s-client-provider:v0.0.1-beta
+  supportedCoreVersions:
+    - "v6.0.0"
+  title: K8s Client Provider
+  version: v1alpha1
+  components:
+    - cr:
+        path: k8s_client_provider/crs/k8s-pod-client-provider.yaml
+    - cr:
+        path: k8s_client_provider/crs/cluster-role.yaml
+    - crd:
+        api:
+          expose: readWrite
+        path: k8s_client_provider/crds/k8s-client-provider.eda.nokia.com_k8sclientproviderinstances.yaml
+        schema: k8s_client_provider/openapiv3/eda_oas_k8s-client-provider.eda.nokia.com_k8sclientproviderinstances.json
+        namespaced: false
+        ui:
+          category: Client Providers
+          name: K8s Client Providers
+          panel: system_administration
+          icon: ConnectionInternal
+        names:
+          kind: K8sClientProviderInstance
+          listKind: K8sClientProviderInstanceList
+          plural: k8sclientproviderinstances
+          singular: k8sclientproviderinstance
+    - script:
+        path: k8s_client_provider/intents/k8sclientproviderinstance/config_intent.py
+        trigger:
+          kind: K8sClientProviderInstance
+        type: config
+  requirements:
+    - appId: services.eda.nokia.com
+      version: "v7.0.*"
