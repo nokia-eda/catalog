@@ -8,7 +8,7 @@ spec:
   title: Services
   description: |
     This application provides EVPN services for various Network Operating Systems.
-  image: ghcr.io/nokia-eda/apps/services:v7.0.0
+  image: ghcr.io/nokia-eda/apps/services:v7.0.1
   gitReference: 1da44402c90fbeba1161ccb8ea3350ef0353843d
   gitPathPrefix: /
   author: Nokia
@@ -17,7 +17,7 @@ spec:
     categories:
       - "networking"
     ociSpecVersion: v1.0.0
-    appImageDigest: sha256:84f69f4920f37b4dc5ed289a7aa60bf0c9d9b52efc5e00c03e247d1d21d01364
+    appImageDigest: sha256:9302a38e118dd1b9c0c7bc1bf0c08d79f2575be96d2675469799493be088a94b
   supportedEndpoints:
     - "srl:24.10.*"
     - "srl:25.3.*"
@@ -581,14 +581,14 @@ spec:
         name: networksclientprovider
   requirements:
     - appId: protocols.eda.nokia.com
-      version: v7.0.0
+      version: v7.0.1
     - appId: routingpolicies.eda.nokia.com
-      version: v7.0.0
+      version: v7.0.1
     - appId: interfaces.eda.nokia.com
-      version: v7.0.0
+      version: v7.0.1
     - appId: qos.eda.nokia.com
-      version: v7.0.0
+      version: v7.0.1
     - appId: security.eda.nokia.com
-      version: v7.0.0
+      version: v7.0.1
     - appId: filters.eda.nokia.com
-      version: v7.0.0
+      version: v7.0.1
