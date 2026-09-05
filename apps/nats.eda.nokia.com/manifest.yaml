@@ -7,7 +7,7 @@ spec:
   version: v1
   title: NATS Exporter
   description: Publish EDA alarms or any EDB object to a NATS cluster.
-  image: ghcr.io/nokia-eda/apps/nats:v7.0.0
+  image: ghcr.io/nokia-eda/apps/nats:v7.0.1
   author: Nokia
   gitPathPrefix: /
   supportedCoreVersions:
@@ -22,7 +22,7 @@ spec:
       - "integrations"
     settings: natsexporter/settings/openapi/eda_oas_nats.eda.nokia.com_appsettings.json
     ociSpecVersion: v1.0.0
-    appImageDigest: sha256:68f1aa00d442f7ce18400d9e2bd7471049da6301067d55d656e1ed7ba64cda67
+    appImageDigest: sha256:3bac4ccdd128ef59ba113d5080038732f557f47c879dc793bd27060f2bd1e827
   components:
     - crd:
         path: natsexporter/crds/nats.eda.nokia.com_exports.yaml
