@@ -8,7 +8,7 @@ spec:
   title: Kafka Importer
   author: Nokia
   description: Import data into EDB from Kafka brokers
-  image: ghcr.io/nokia-eda/apps/kafkaimporter:v7.0.0
+  image: ghcr.io/nokia-eda/apps/kafkaimporter:v7.0.1
   gitPathPrefix: /
   supportedEndpoints:
     - "srl:0.0.0"
@@ -28,7 +28,7 @@ spec:
       - "integrations"
     settings: kafkaimporter/settings/openapi/eda_oas_kafkaimporter.eda.nokia.com_appsettings.json
     ociSpecVersion: v1.0.0
-    appImageDigest: sha256:d3529b58cb2b559d3399b10d1dc7aca7e09ffc8afc62a2edd0be6c02a0d110e6
+    appImageDigest: sha256:14215479cb90249d954da312bff5c5b7adbbe579ac3ef8c58fb0cbfb25ecc7fc
   components:
     - crd:
         path: kafkaimporter/crds/kafkaimporter.eda.nokia.com_consumers.yaml
