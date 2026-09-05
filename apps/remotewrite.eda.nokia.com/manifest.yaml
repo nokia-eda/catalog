@@ -7,7 +7,7 @@ spec:
   version: v1
   title: Remote Write
   description: This application exports metrics to Remote Server adhering to Prometheus Remote-Write Specifications v1.0.
-  image: ghcr.io/nokia-eda/apps/remotewrite:v7.0.0
+  image: ghcr.io/nokia-eda/apps/remotewrite:v7.0.1
   author: Nokia
   supportedCoreVersions:
     - "v6.0"
@@ -22,7 +22,7 @@ spec:
       - "integrations"
     settings: remote_write/settings/openapi/eda_oas_remotewrite.eda.nokia.com_appsettings.json
     ociSpecVersion: v1.0.0
-    appImageDigest: sha256:163068e6edb7cd71427c5eea413a9ba957f53fb670d0808708e66247e146e7b2
+    appImageDigest: sha256:6740a0949f7a36c1d58f8bdfe2f9c44d1867887fda071e3e07a78fec332f5b66
   components:
     - crd:
         path: remote_write/crds/remotewrite.eda.nokia.com_destinations.yaml
