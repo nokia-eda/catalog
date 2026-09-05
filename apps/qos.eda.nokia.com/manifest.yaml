@@ -8,7 +8,7 @@ spec:
       - networking
     documentation: qos/docs
     ociSpecVersion: v1.0.0
-    appImageDigest: sha256:4169d4848871fffc13062cec24c04d94fa69722e5a51090c230e55920e9be305
+    appImageDigest: sha256:3de5f39b6262c1bdd655c8937166caa493512b2cf8d7c6aebf7543ba26a12528
   author: nokia
   components:
     - crd:
@@ -224,7 +224,7 @@ spec:
         path: qos/api/v2/pysrc
   description: |
     This application provides resources relating to QOS for various Network Operating Systems.
-  image: ghcr.io/nokia-eda/apps/qos:v7.0.0
+  image: ghcr.io/nokia-eda/apps/qos:v7.0.1
   gitReference: 1da44402c90fbeba1161ccb8ea3350ef0353843d
   gitPathPrefix: /
   group: qos.eda.nokia.com
@@ -234,9 +234,9 @@ spec:
   version: v2
   requirements:
     - appId: interfaces.eda.nokia.com
-      version: v7.0.0
+      version: v7.0.1
     - appId: filters.eda.nokia.com
-      version: v7.0.0
+      version: v7.0.1
   supportedEndpoints:
     - "srl:24.10.*"
     - "srl:25.3.*"
