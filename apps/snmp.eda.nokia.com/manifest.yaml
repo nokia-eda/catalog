@@ -8,7 +8,7 @@ spec:
   title: SNMP Traps
   author: Nokia
   description: Sends traps to external destinations
-  image: ghcr.io/nokia-eda/apps/snmp:v7.0.0
+  image: ghcr.io/nokia-eda/apps/snmp:v7.0.1
   gitPathPrefix: /
   supportedEndpoints:
     - "srl:24.10.*"
@@ -36,7 +36,7 @@ spec:
       - "monitoring"
     settings: snmp-traps/settings/openapi/eda_oas_snmp.eda.nokia.com_appsettings.json
     ociSpecVersion: v1.0.0
-    appImageDigest: sha256:45ea6f8da82f0cdf6ddc257c5b2fc2b8fdc7bf8d3e9bb31792271f1c272e2196
+    appImageDigest: sha256:b57e46b6631bbf9ec08ef415e8bc5e9b962f483eb70cbed35d787a8dd8dd1584
   components:
     - crd:
         path: snmp-traps/crds/snmp.eda.nokia.com_destinations.yaml
