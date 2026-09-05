@@ -7,7 +7,7 @@ spec:
   version: v1
   title: Site Information
   description: "This application provides resources describing the environment at a given site. \n\nThis includes managing DNS, host and domain names, banners and MOTD messages, and other site-specific information.\n"
-  image: ghcr.io/nokia-eda/apps/siteinfo:v7.0.0
+  image: ghcr.io/nokia-eda/apps/siteinfo:v7.0.1
   author: Nokia
   gitReference: 1da44402c90fbeba1161ccb8ea3350ef0353843d
   gitPathPrefix: /
@@ -31,7 +31,7 @@ spec:
     categories:
       - "system"
     ociSpecVersion: v1.0.0
-    appImageDigest: sha256:b94cb83266e339233caefeb30ce2fb0749712526d77da6e65b595770db9230fe
+    appImageDigest: sha256:329e967e0de3db941507e631ec2aede81b2f57f6f6a6b178b46d269ec670c73a
   components:
     - crd:
         path: siteinfo/crds/siteinfo.eda.nokia.com_banners.yaml
