@@ -7,7 +7,7 @@ spec:
   version: v1alpha1
   title: Standard Out Exporter
   description: EDA APP that writes network and EDA data to stdout.
-  image: ghcr.io/nokia-eda/apps/stdout:v7.0.0
+  image: ghcr.io/nokia-eda/apps/stdout:v7.0.1
   author: Nokia
   gitPathPrefix: /
   supportedCoreVersions:
@@ -20,7 +20,7 @@ spec:
       - "integrations"
     settings: stdout-exporter/settings/openapi/eda_oas_stdout.eda.nokia.com_appsettings.json
     ociSpecVersion: v1.0.0
-    appImageDigest: sha256:baedc30a4c23a1fac5ae30967609b0a0e80147b9929c7c41913466821783b7d2
+    appImageDigest: sha256:1df5ecb5af7b774a58b1a944e8f64cd1c46dab264aa0f30259c9d46fc798a0df
   components:
     - crd:
         path: stdout-exporter/crds/stdout.eda.nokia.com_standardouts.yaml
