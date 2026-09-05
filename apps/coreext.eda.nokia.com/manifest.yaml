@@ -8,7 +8,7 @@ spec:
       - uncategorised
     documentation: coreext/docs
     ociSpecVersion: v1.0.0
-    appImageDigest: sha256:651c9f144528f635c557bcd7f622da94175ae3fd6974ca43aa3a4e47417ca58d
+    appImageDigest: sha256:d04b82d6acee6c4fe7ddd8f85f0b4953c8c85792badeb3fb84d36b11f25441b3
   author: nokia
   dependencies:
     - file:
@@ -20,7 +20,7 @@ spec:
         name: platformbackup
   description: This application contains extensions to EDA core
   group: coreext.eda.nokia.com
-  image: ghcr.io/nokia-eda/apps/coreext:v7.0.0
+  image: ghcr.io/nokia-eda/apps/coreext:v7.0.1
   supportedCoreVersions:
     - "v6.0"
   title: Core Extensions
