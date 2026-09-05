@@ -7,7 +7,7 @@ spec:
   version: v1alpha1
   title: ServiceNow
   description: This application creates ServiceNow incidents based on alarms from the network.
-  image: ghcr.io/nokia-eda/apps/snow:v7.0.0
+  image: ghcr.io/nokia-eda/apps/snow:v7.0.1
   author: Nokia
   supportedCoreVersions:
     - "v6.0"
@@ -17,7 +17,7 @@ spec:
       - "integrations"
     settings: service-now/settings/openapi/eda_oas_snow.eda.nokia.com_appsettings.json
     ociSpecVersion: v1.0.0
-    appImageDigest: sha256:b40d561243be4dc56229ccbbc7be1d7825d71380209a306d8f1042e58fa625f2
+    appImageDigest: sha256:b19402fdbbd75848076e8ef89fa1cfe1812d2670adb1b2f6e7bf5b6fc4856dde
   components:
     - crd:
         path: service-now/crds/snow.eda.nokia.com_incidents.yaml
