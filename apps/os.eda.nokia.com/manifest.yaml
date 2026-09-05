@@ -8,7 +8,7 @@ spec:
       - system
     documentation: operatingsystem/docs
     ociSpecVersion: v1.0.0
-    appImageDigest: sha256:2166c2cf59a32014f5bd378691acc5a747e7ab406b6488eac0bed8bcdaa01fa5
+    appImageDigest: sha256:8ad386112b0779d601117295fee48144761460a929cb9f87937d4838d9b9f0c5
   author: Nokia
   components:
     - cr:
@@ -106,7 +106,7 @@ spec:
   gitPathPrefix: /
   gitReference: 1da44402c90fbeba1161ccb8ea3350ef0353843d
   group: os.eda.nokia.com
-  image: ghcr.io/nokia-eda/apps/os:v7.0.0
+  image: ghcr.io/nokia-eda/apps/os:v7.0.1
   supportedCoreVersions:
     - "v6.0"
   supportedEndpoints:
