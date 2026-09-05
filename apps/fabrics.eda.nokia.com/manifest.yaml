@@ -8,7 +8,7 @@ spec:
   title: Fabrics
   description: |
     This application provides automation resources relating to datacenter fabrics.
-  image: ghcr.io/nokia-eda/apps/fabrics:v7.0.0
+  image: ghcr.io/nokia-eda/apps/fabrics:v7.0.1
   gitReference: 1da44402c90fbeba1161ccb8ea3350ef0353843d
   gitPathPrefix: /
   author: Nokia
@@ -17,7 +17,7 @@ spec:
       - "networking"
     documentation: fabrics/docs
     ociSpecVersion: v1.0.0
-    appImageDigest: sha256:69ac5c8f5becefd869a82fd066a7009aab9f03f09858f40f4d63d1ecba9fb78a
+    appImageDigest: sha256:96364ee4b8efc60a602c408ee4c09375e19bbce5657e40bd688306a17947c768
   supportedEndpoints:
     - "srl:24.10.*"
     - "srl:25.3.*"
@@ -183,14 +183,14 @@ spec:
         name: fabrictopology
   requirements:
     - appId: protocols.eda.nokia.com
-      version: v7.0.0
+      version: v7.0.1
     - appId: routingpolicies.eda.nokia.com
-      version: v7.0.0
+      version: v7.0.1
     - appId: routing.eda.nokia.com
-      version: v7.0.0
+      version: v7.0.1
     - appId: interfaces.eda.nokia.com
-      version: v7.0.0
+      version: v7.0.1
     - appId: qos.eda.nokia.com
-      version: v7.0.0
+      version: v7.0.1
     - appId: security.eda.nokia.com
-      version: v7.0.0
+      version: v7.0.1
