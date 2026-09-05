@@ -10,7 +10,7 @@ spec:
     This application provides interface configuration and state for various Network Operating Systems.
 
     It also supports alarming driven by interface operational state and the population of a normalized table to support queries across supported endpoints.
-  image: ghcr.io/nokia-eda/apps/interfaces:v7.0.0
+  image: ghcr.io/nokia-eda/apps/interfaces:v7.0.1
   author: Nokia
   gitReference: 1da44402c90fbeba1161ccb8ea3350ef0353843d
   gitPathPrefix: /
@@ -35,7 +35,7 @@ spec:
       - "monitoring"
     documentation: interfaces/docs
     ociSpecVersion: v1.0.0
-    appImageDigest: sha256:bc20faa5560afee17b7cb8ed56b383c84e287790b987e96227504a1363ed4f73
+    appImageDigest: sha256:c9c2418b843a977dda7a87a58d91485b3c63216f324824cda333fea1ac090730
   components:
     - crd:
         path: interfaces/crds/interfaces.eda.nokia.com_interfaces.yaml
