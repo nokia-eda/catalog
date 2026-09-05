@@ -8,7 +8,7 @@ spec:
   title: Filters
   description: |
     This application provides resources relating to filtering for various Network Operating Systems.
-  image: ghcr.io/nokia-eda/apps/filters:v7.0.0
+  image: ghcr.io/nokia-eda/apps/filters:v7.0.1
   gitReference: 1da44402c90fbeba1161ccb8ea3350ef0353843d
   gitPathPrefix: /
   author: Nokia
@@ -17,7 +17,7 @@ spec:
       - "networking"
     documentation: filters/docs
     ociSpecVersion: v1.0.0
-    appImageDigest: sha256:d3306afb6796e9b6ea14ec47bdb618a15510cc1bcad42b1580c7d5370cb29c31
+    appImageDigest: sha256:6a26bd8debd389b0fd03621a56b9b9ad2ee4868bd9610959284976cab358c9a2
   supportedEndpoints:
     - "srl:24.10.*"
     - "srl:25.3.*"
