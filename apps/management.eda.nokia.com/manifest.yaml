@@ -8,11 +8,11 @@ spec:
     categories:
       - networking
     ociSpecVersion: v1.0.0
-    appImageDigest: sha256:7598661f6d1535d260a147d94bedafed32b87b420295415e522c07819b1a3721
+    appImageDigest: sha256:1dd8689fd65c711dd6c813ba8dcbd6f6cc88c78246176721e854ea6d6e93ba56
   author: nokia
   description: This application provides resources to various management plane entities, such as gRPC, HTTP, FTP and SSH servers.
   group: management.eda.nokia.com
-  image: ghcr.io/nokia-eda/apps/management:v7.0.0
+  image: ghcr.io/nokia-eda/apps/management:v7.0.1
   supportedCoreVersions:
     - "v6.0"
   title: Management
@@ -199,11 +199,11 @@ spec:
         type: state
   requirements:
     - appId: routing.eda.nokia.com
-      version: v7.0.0
+      version: v7.0.1
     - appId: services.eda.nokia.com
-      version: v7.0.0
+      version: v7.0.1
     - appId: bootstrap.eda.nokia.com
-      version: v7.0.0
+      version: v7.0.1
   dependencies:
     - file:
         path: management/intents
