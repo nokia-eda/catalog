@@ -8,7 +8,7 @@ spec:
   title: Protocols
   description: |
     This application provides resources related to routing protocols for various Network Operating Systems.
-  image: ghcr.io/nokia-eda/apps/protocols:v7.0.0
+  image: ghcr.io/nokia-eda/apps/protocols:v7.0.1
   gitReference: 1da44402c90fbeba1161ccb8ea3350ef0353843d
   gitPathPrefix: /
   author: Nokia
@@ -17,7 +17,7 @@ spec:
     categories:
       - "networking"
     ociSpecVersion: v1.0.0
-    appImageDigest: sha256:fd6fd40faaff4a15acdde5955ec0a1148c900b0fc30c225d8bafb7362d4be648
+    appImageDigest: sha256:b1681fe6cc0b70b114ab7534821e4a440a7e36546a4bb6dd588a7e6a14622c04
   supportedEndpoints:
     - "srl:24.10.*"
     - "srl:25.3.*"
@@ -830,8 +830,8 @@ spec:
         path: protocols/api
   requirements:
     - appId: interfaces.eda.nokia.com
-      version: v7.0.0
+      version: v7.0.1
     - appId: routing.eda.nokia.com
-      version: v7.0.0
+      version: v7.0.1
     - appId: security.eda.nokia.com
-      version: v7.0.0
+      version: v7.0.1
