@@ -7,7 +7,7 @@ spec:
   version: v1alpha1
   title: Pager Duty
   description: This application creates PagerDuty incidents based on alarms from the network.
-  image: ghcr.io/nokia-eda/apps/pagers:v7.0.0
+  image: ghcr.io/nokia-eda/apps/pagers:v7.0.1
   author: Nokia
   gitPathPrefix: /
   supportedCoreVersions:
@@ -22,7 +22,7 @@ spec:
       - "integrations"
     settings: pager-duty/settings/openapi/eda_oas_pagers.eda.nokia.com_appsettings.json
     ociSpecVersion: v1.0.0
-    appImageDigest: sha256:b774dcf70d87df4bb0d772cb7e28d9a325aa522d4c76f4c1cf0eaa23b8d060d1
+    appImageDigest: sha256:930a84f1bdaba7f2b117b42b5c9e4b4e0d00b45d8e1d9a62025876e133d34d90
   components:
     - crd:
         path: pager-duty/crds/pagers.eda.nokia.com_pagers.yaml
