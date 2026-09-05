@@ -8,7 +8,7 @@ spec:
   title: Topologies
   description: |
     This application provides physical topology support
-  image: ghcr.io/nokia-eda/apps/topologies:v7.0.0
+  image: ghcr.io/nokia-eda/apps/topologies:v7.0.1
   gitReference: 1da44402c90fbeba1161ccb8ea3350ef0353843d
   gitPathPrefix: /
   author: Nokia
@@ -17,7 +17,7 @@ spec:
     categories:
       - "networking"
     ociSpecVersion: v1.0.0
-    appImageDigest: sha256:97748fdbdae91e0c87e0600fb003aaf40cdd59b1783ff48e8c541f6d697636ff
+    appImageDigest: sha256:98c0a522c3bdd14abb988ea58d75365be7a791186e95b8a2e8d7733e8bf26ad1
   supportedEndpoints:
     - "srl:24.10.*"
     - "srl:25.3.*"
@@ -250,4 +250,4 @@ spec:
         name: topology
   requirements:
     - appId: interfaces.eda.nokia.com
-      version: v7.0.0
+      version: v7.0.1
