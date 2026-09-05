@@ -10,7 +10,7 @@ spec:
     This application provides device bootstrap for various Network Operating Systems.
 
     It generates initial device configuration for Zero Touch Provisioning (ZTP).
-  image: ghcr.io/nokia-eda/apps/bootstrap:v7.0.0
+  image: ghcr.io/nokia-eda/apps/bootstrap:v7.0.1
   gitReference: 1da44402c90fbeba1161ccb8ea3350ef0353843d
   gitPathPrefix: /
   author: Nokia
@@ -19,7 +19,7 @@ spec:
       - "core"
     documentation: bootstrap/docs
     ociSpecVersion: v1.0.0
-    appImageDigest: sha256:897b06ac25a0364f469a89ee47828df62c0462d060acd4a6c3b5cafbd8c754f7
+    appImageDigest: sha256:b2811289b75edc55e666d6a15ca627e0394b8ca8cb7f367f77e38c970197532b
   supportedEndpoints:
     - "srl:24.10.*"
     - "srl:25.3.*"
@@ -144,9 +144,9 @@ spec:
         type: state
   requirements:
     - appId: aaa.eda.nokia.com
-      version: v7.0.0
+      version: v7.0.1
     - appId: interfaces.eda.nokia.com
-      version: v7.0.0
+      version: v7.0.1
   dependencies:
     - file:
         path: bootstrap/intents
