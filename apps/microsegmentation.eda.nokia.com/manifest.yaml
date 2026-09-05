@@ -8,7 +8,7 @@ spec:
       - security
     documentation: microsegmentation/docs
     ociSpecVersion: v1.0.0
-    appImageDigest: sha256:ac9afe6f0cb2e6f8981d1c3fc55414c098b6d30b01a2487bb29aaa2cf6f4b5ab
+    appImageDigest: sha256:134828fc9322c3e9f994c83e6e883724bb697fdfa2063170d3fe00934f8afff4
   author: Nokia
   dependencies:
     - file:
@@ -36,14 +36,14 @@ spec:
         name: grouptagpoolsetup
   description: Micro segmentation
   group: microsegmentation.eda.nokia.com
-  image: ghcr.io/nokia-eda/apps/microsegmentation:v7.0.0
+  image: ghcr.io/nokia-eda/apps/microsegmentation:v7.0.1
   requirements:
     - appId: services.eda.nokia.com
-      version: v7.0.0
+      version: v7.0.1
     - appId: routingpolicies.eda.nokia.com
-      version: v7.0.0
+      version: v7.0.1
     - appId: interfaces.eda.nokia.com
-      version: v7.0.0
+      version: v7.0.1
   supportedCoreVersions:
     - "v6.0"
   supportedEndpoints:
