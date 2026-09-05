@@ -8,7 +8,7 @@ spec:
       - networking
     documentation: logging/docs
     ociSpecVersion: v1.0.0
-    appImageDigest: sha256:6373c827833560895bcbd5bf254424a7d6f2dc9c14df5fb76bc495c0bed1fe92
+    appImageDigest: sha256:c787c66a8cf07471a53f9e2e56cc5197d8c3cd74f911c239251440e04951cdf8
   author: Nokia
   dependencies:
     - file:
@@ -25,7 +25,7 @@ spec:
         path: services/api/v2/pysrc
   description: Sample description
   group: logging.eda.nokia.com
-  image: ghcr.io/nokia-eda/apps/logging:v7.0.0
+  image: ghcr.io/nokia-eda/apps/logging:v7.0.1
   supportedCoreVersions:
     - "v6.0"
   supportedEndpoints:
