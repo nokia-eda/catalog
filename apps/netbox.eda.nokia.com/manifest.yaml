@@ -7,7 +7,7 @@ spec:
   version: v1alpha1
   title: NetBox
   description: Create EDA allocations from NetBox.
-  image: ghcr.io/nokia-eda/apps/netbox:v7.0.0
+  image: ghcr.io/nokia-eda/apps/netbox:v7.0.1
   author: Nokia
   gitPathPrefix: /
   supportedEndpoints:
@@ -35,7 +35,7 @@ spec:
       - "integrations"
     settings: netbox/settings/openapi/eda_oas_netbox.eda.nokia.com_appsettings.json
     ociSpecVersion: v1.0.0
-    appImageDigest: sha256:4a443be0d03a6ab7ec9b42f0bc2d06126707dc2f40ce5e4635c6fc59bc686add
+    appImageDigest: sha256:a7f054ca240404dfa56f56eab7bfa48fcd130cb26388f94631e4a0ae294eb6cf
   components:
     - crd:
         path: netbox/crds/netbox.eda.nokia.com_allocations.yaml
@@ -111,7 +111,7 @@ spec:
         path: netbox/alarms/alarms.yaml
   requirements:
     - appId: topologies.eda.nokia.com
-      version: v7.0.0
+      version: v7.0.1
   dependencies:
     - container:
         name: netboxcontroller
