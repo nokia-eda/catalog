@@ -9,11 +9,11 @@ spec:
     documentation: gemini/docs
     settings: gemini/settings/openapi/eda_oas_gemini.eda.nokia.com_appsettings.json
     ociSpecVersion: v1.0.0
-    appImageDigest: sha256:06824ef4edd40653164cec66fe79db8a3ee598b3011f1e66731f71a2f7462b92
+    appImageDigest: sha256:19d4786974b64568ad7ea76ba40cd72f607d589b1d9a44a1001aa9f9667e301b
   author: nokia
   description: This application installs the Gemini Provider.
   group: gemini.eda.nokia.com
-  image: ghcr.io/nokia-eda/apps/gemini:v7.0.0
+  image: ghcr.io/nokia-eda/apps/gemini:v7.0.1
   supportedCoreVersions:
     - "v6.0"
   title: Gemini
