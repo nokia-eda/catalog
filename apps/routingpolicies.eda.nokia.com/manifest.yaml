@@ -8,7 +8,7 @@ spec:
   title: Routing Policies
   description: |
     This application provides routing policies for various Network Operating Systems.
-  image: ghcr.io/nokia-eda/apps/routingpolicies:v5.0.6
+  image: ghcr.io/nokia-eda/apps/routingpolicies:v5.0.7
   gitReference: 1da44402c90fbeba1161ccb8ea3350ef0353843d
   gitPathPrefix: /
   author: Nokia
@@ -50,10 +50,10 @@ spec:
         api:
           expose: none
         names:
-          listKind: PolicyDeploymentList
           plural: policydeployments
           singular: policydeployment
           kind: PolicyDeployment
+          listKind: PolicyDeploymentList
     - crd:
         path: routingpolicies/crds/routingpolicies.eda.nokia.com_prefixsets.yaml
         schema: routingpolicies/openapiv3/eda_oas_routingpolicies.eda.nokia.com_prefixsets.json
@@ -73,10 +73,10 @@ spec:
         api:
           expose: none
         names:
-          kind: PrefixSetDeployment
-          listKind: PrefixSetDeploymentList
           plural: prefixsetdeployments
           singular: prefixsetdeployment
+          kind: PrefixSetDeployment
+          listKind: PrefixSetDeploymentList
     - crd:
         path: routingpolicies/crds/routingpolicies.eda.nokia.com_communitysets.yaml
         schema: routingpolicies/openapiv3/eda_oas_routingpolicies.eda.nokia.com_communitysets.json
@@ -192,10 +192,10 @@ spec:
         path: routingpolicies/crds/routingpolicies.eda.nokia.com_tagsetdeployments.yaml
         schema: routingpolicies/openapiv3/eda_oas_routingpolicies.eda.nokia.com_tagsetdeployments.json
         names:
-          kind: TagSetDeployment
-          listKind: TagSetDeploymentList
           plural: tagsetdeployments
           singular: tagsetdeployment
+          kind: TagSetDeployment
+          listKind: TagSetDeploymentList
   dependencies:
     - file:
         path: routingpolicies/intents
