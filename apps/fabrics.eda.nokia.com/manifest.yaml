@@ -8,7 +8,7 @@ spec:
   title: Fabrics
   description: |
     This application provides automation resources relating to datacenter fabrics.
-  image: ghcr.io/nokia-eda/apps/fabrics:v5.0.6
+  image: ghcr.io/nokia-eda/apps/fabrics:v5.0.7
   gitReference: 1da44402c90fbeba1161ccb8ea3350ef0353843d
   gitPathPrefix: /
   author: Nokia
@@ -205,14 +205,14 @@ spec:
         path: fabrics/alarms/pysrc
   requirements:
     - appId: protocols.eda.nokia.com
-      version: v5.0.6
+      version: v5.0.7
     - appId: routingpolicies.eda.nokia.com
-      version: v5.0.6
+      version: v5.0.7
     - appId: routing.eda.nokia.com
-      version: v5.0.6
+      version: v5.0.7
     - appId: interfaces.eda.nokia.com
-      version: v5.0.6
+      version: v5.0.7
     - appId: qos.eda.nokia.com
-      version: v5.0.6
+      version: v5.0.7
     - appId: security.eda.nokia.com
-      version: v5.0.6
+      version: v5.0.7
