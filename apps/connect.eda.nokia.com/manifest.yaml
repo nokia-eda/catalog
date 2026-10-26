@@ -13,9 +13,9 @@ spec:
     documentation: connect/docs
     settings: connect/settings/openapi/eda_oas_connect.eda.nokia.com_appsettings.json
     ociSpecVersion: v1.0.0
-    appImageDigest: sha256:9d9126a273b8acb74f1fd3e8681cf37b7f22a12f8c108bb3fa4a4fa30a75bb72
+    appImageDigest: sha256:4da86dc6b2685799a290bff3ababd92161230993a18028764f1f6811143c0841
   description: Cloud Connect bridges the hypervisor world with the fabric world, allowing automatic fabric configuration based on the state of the cloud environment.
-  image: ghcr.io/nokia-eda/apps/connect:v7.0.0
+  image: ghcr.io/nokia-eda/apps/connect:v7.0.1
   supportedCoreVersions:
     - "v6.0.0"
   requirements:
