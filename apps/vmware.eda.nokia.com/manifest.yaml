@@ -19,7 +19,7 @@ spec:
       - "integrations"
     documentation: vmware/docs
     ociSpecVersion: v1.0.0
-    appImageDigest: sha256:bb7b9d985a5931d133b709fd7eb3f61635b3a611fe250c2174f8139e79dde93d
+    appImageDigest: sha256:dcac349d1db612362778e6ac8c249f253a450499cdfe2c1b292965aa3c6ee842
   dependencies:
     - file:
         path: utils
