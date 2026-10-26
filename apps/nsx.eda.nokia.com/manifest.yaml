@@ -10,11 +10,11 @@ spec:
       - "integrations"
     documentation: nsx/docs
     ociSpecVersion: v1.0.0
-    appImageDigest: sha256:02b3b52b9e80eb05ee3a2b625b4fdace7e019a51ff43c175164632bdbf37f21c
+    appImageDigest: sha256:9daa9995dd73ed03c37209512a02c42b892d5856d108ffa2d39a2efee867d0bf
   group: nsx.eda.nokia.com
   version: v2
   author: Nokia
-  image: ghcr.io/nokia-eda/apps/nsx-plugin:v7.0.0
+  image: ghcr.io/nokia-eda/apps/nsx-plugin:v7.0.1
   supportedCoreVersions:
     - "v6.0.0"
   requirements:
