@@ -7,7 +7,7 @@ spec:
   version: v2
   title: Vmware Plugin Operator
   description: A plugin integrating VMware vCenter with Cloud Connect
-  image: ghcr.io/nokia-eda/apps/vmware-plugin:v7.0.0
+  image: ghcr.io/nokia-eda/apps/vmware-plugin:v7.0.1
   author: Nokia
   requirements:
     - appId: connect.eda.nokia.com
@@ -19,7 +19,7 @@ spec:
       - "integrations"
     documentation: vmware/docs
     ociSpecVersion: v1.0.0
-    appImageDigest: sha256:b6b7240c7a4092fc818c1db2be7649276032b0157a1c95aa2ee4824d98ad838c
+    appImageDigest: sha256:bb7b9d985a5931d133b709fd7eb3f61635b3a611fe250c2174f8139e79dde93d
   dependencies:
     - file:
         path: utils
