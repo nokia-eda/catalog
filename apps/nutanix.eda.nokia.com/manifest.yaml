@@ -8,7 +8,7 @@ spec:
       - "integrations"
     documentation: nutanix/docs
     ociSpecVersion: v1.0.0
-    appImageDigest: sha256:21dbd52dbce2f2ac877eafd0675cfe84bf19773bb9cbaffe63fd6dfa6e6968ab
+    appImageDigest: sha256:5db13fffc876c7d3fc018cd0274c18af90f3623778d27d9d06bd87a36da12388
   author: nokia
   dependencies:
     - file:
@@ -28,7 +28,7 @@ spec:
         image: image/nutanix-plugin-container
   description: A plugin integrating Nutanix Prism Central with Cloud Connect
   group: nutanix.eda.nokia.com
-  image: ghcr.io/nokia-eda/apps/nutanix-plugin:v7.0.0
+  image: ghcr.io/nokia-eda/apps/nutanix-plugin:v7.0.1
   supportedCoreVersions:
     - "v6.0.0"
   requirements:
