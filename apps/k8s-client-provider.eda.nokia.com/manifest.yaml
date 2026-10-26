@@ -8,7 +8,7 @@ spec:
       - "integrations"
     documentation: k8s_client_provider/docs
     ociSpecVersion: v1.0.0
-    appImageDigest: sha256:8e20810561cfc9d78ad908b1439ab4505838d5dd0738b857658e942cc8b5b87f
+    appImageDigest: sha256:1abbeda120f4e5d0efb6300095017500ab4a8dfad156b7b1bb21c2cf55816268
   author: nokia
   dependencies:
     - file:
@@ -24,7 +24,7 @@ spec:
         path: k8s_client_provider/intents
   description: Sample description
   group: k8s-client-provider.eda.nokia.com
-  image: ghcr.io/nokia-eda/apps/k8s-client-provider:v0.0.1-beta
+  image: ghcr.io/nokia-eda/apps/k8s-client-provider:v0.0.2-beta
   supportedCoreVersions:
     - "v6.0.0"
   title: K8s Client Provider
