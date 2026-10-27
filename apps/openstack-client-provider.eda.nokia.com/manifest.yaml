@@ -8,7 +8,7 @@ spec:
       - "integrations"
     documentation: openstack_client_provider/docs
     ociSpecVersion: v1.0.0
-    appImageDigest: sha256:d831edb9646281ee9f1232d8a0ab4896b9fdcd5a548416227dac6787ccd7bd6d
+    appImageDigest: sha256:21eac2e6aac47527f664a42ee9f9158e5d235ccf56c8e9fe1d24fa6fc11a8bc6
   author: nokia
   dependencies:
     - file:
@@ -27,7 +27,7 @@ spec:
   description: >-
     The OpenStack Client Provider provides insights into the workloads running in OpenStack. It will poll the OpenStack services to enhance the "networks" Client Table with OpenStack information.
   group: openstack-client-provider.eda.nokia.com
-  image: ghcr.io/nokia-eda/apps/openstack-client-provider:v0.0.1-beta
+  image: ghcr.io/nokia-eda/apps/openstack-client-provider:v0.0.2-beta
   supportedCoreVersions:
     - "v6.0.0"
   title: Openstack Client Provider
