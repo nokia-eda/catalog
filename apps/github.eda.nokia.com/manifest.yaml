@@ -7,7 +7,7 @@ spec:
   version: v1alpha1
   title: GitHub
   description: Creates GitHub workflows and issues.
-  image: ghcr.io/nokia-eda/apps/github:v7.0.1
+  image: ghcr.io/nokia-eda/apps/github:v7.0.2
   author: Nokia
   gitPathPrefix: /
   supportedCoreVersions:
@@ -22,7 +22,7 @@ spec:
       - "integrations"
     settings: github/settings/openapi/eda_oas_github.eda.nokia.com_appsettings.json
     ociSpecVersion: v1.0.0
-    appImageDigest: sha256:27eb3eac0224d4f9774181df10c1f03daf6094c972a893bb06036b74ae3d48db
+    appImageDigest: sha256:ff7af8d2f2e35ca8fa4564cb8faa1094e4700fc5df207911c6ad805f77f8773c
   components:
     - crd:
         path: github/crds/github.eda.nokia.com_githubinstances.yaml
