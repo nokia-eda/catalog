@@ -8,7 +8,7 @@ spec:
   title: Routing Policies
   description: |
     This application provides routing policies for various Network Operating Systems.
-  image: ghcr.io/nokia-eda/apps/routingpolicies:v7.0.1
+  image: ghcr.io/nokia-eda/apps/routingpolicies:v7.0.2
   gitReference: 1da44402c90fbeba1161ccb8ea3350ef0353843d
   gitPathPrefix: /
   author: Nokia
@@ -17,7 +17,7 @@ spec:
     categories:
       - "networking"
     ociSpecVersion: v1.0.0
-    appImageDigest: sha256:9372a0cb92c7a2c1a36fa555cae5b38d789bc848931ed31c121aad96f6198099
+    appImageDigest: sha256:56740b4d08e714898174eacea5858c7d404442bbd56b4b8c52f7658b6c74a615
   supportedEndpoints:
     - "srl:24.10.*"
     - "srl:25.3.*"
