@@ -8,7 +8,7 @@ spec:
   title: NATS Importer
   author: Nokia
   description: Import data into EDB from NATS servers
-  image: ghcr.io/nokia-eda/apps/natsimporter:v7.0.1
+  image: ghcr.io/nokia-eda/apps/natsimporter:v7.0.2
   gitPathPrefix: /
   supportedEndpoints:
     - "srl:0.0.0"
@@ -28,7 +28,7 @@ spec:
       - "integrations"
     settings: natsimporter/settings/openapi/eda_oas_natsimporter.eda.nokia.com_appsettings.json
     ociSpecVersion: v1.0.0
-    appImageDigest: sha256:55992f544f5b6d181ff900cdcb93cb3dfe43be6d6d677b0e80ee2ca9e906be52
+    appImageDigest: sha256:2aba52906d3ff63f85a39a07e26489f3c1b57f7889fc98e6edecce6dbbd911e7
   components:
     - crd:
         path: natsimporter/crds/natsimporter.eda.nokia.com_subscribers.yaml
