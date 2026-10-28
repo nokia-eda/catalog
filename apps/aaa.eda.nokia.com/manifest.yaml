@@ -10,7 +10,7 @@ spec:
     This application provides functionality relating to authentication, authorization, and accounting.
 
     It allows the deployment of users, groups, and AAA policy, performing any alarming as necessary.
-  image: ghcr.io/nokia-eda/apps/aaa:v7.0.1
+  image: ghcr.io/nokia-eda/apps/aaa:v7.0.2
   gitReference: 1da44402c90fbeba1161ccb8ea3350ef0353843d
   gitPathPrefix: /
   author: nokia
@@ -34,7 +34,7 @@ spec:
       - "system"
     documentation: aaa/docs
     ociSpecVersion: v1.0.0
-    appImageDigest: sha256:d764dc9d536f9b62d46576a545c4ea517981a6bded6c598954f041504a444d86
+    appImageDigest: sha256:f144f034e5ce6775503593cdc4e0452206cf0e8ffff9a88c41087c04f39d62dd
   components:
     - crd:
         path: aaa/crds/aaa.eda.nokia.com_userdeployments.yaml
