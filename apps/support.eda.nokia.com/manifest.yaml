@@ -8,7 +8,7 @@ spec:
     categories:
       - networking
     ociSpecVersion: v1.0.0
-    appImageDigest: sha256:33ecae1060093a5f0435de75ebd6b65fb75a5e06552b33b3324c46819b34ccae
+    appImageDigest: sha256:4613071d03f5af43ad03fb90d21b131dd1a7c9634745f1fd8910a3de7ae0a87d
   author: nokia
   dependencies:
     - file:
@@ -22,7 +22,7 @@ spec:
         name: locator
   description: This application provides resources that can be used to identify and troubleshoot targets.
   group: support.eda.nokia.com
-  image: ghcr.io/nokia-eda/apps/support:v7.0.1
+  image: ghcr.io/nokia-eda/apps/support:v7.0.2
   supportedCoreVersions:
     - "v6.0"
   title: Support
