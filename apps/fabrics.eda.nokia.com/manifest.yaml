@@ -8,7 +8,7 @@ spec:
   title: Fabrics
   description: |
     This application provides automation resources relating to datacenter fabrics.
-  image: ghcr.io/nokia-eda/apps/fabrics:v7.0.1
+  image: ghcr.io/nokia-eda/apps/fabrics:v7.0.2
   gitReference: 1da44402c90fbeba1161ccb8ea3350ef0353843d
   gitPathPrefix: /
   author: Nokia
@@ -17,7 +17,7 @@ spec:
       - "networking"
     documentation: fabrics/docs
     ociSpecVersion: v1.0.0
-    appImageDigest: sha256:96364ee4b8efc60a602c408ee4c09375e19bbce5657e40bd688306a17947c768
+    appImageDigest: sha256:259482385e20ec434532ae40e131d569d31cb61e319f4e63e832d496cc25b182
   supportedEndpoints:
     - "srl:24.10.*"
     - "srl:25.3.*"
@@ -118,6 +118,9 @@ spec:
         path: fabrics/crds/fabrics.eda.nokia.com_islpings.yaml
         schema: fabrics/openapiv3/eda_oas_fabrics.eda.nokia.com_islpings.json
         workflow: true
+        ai:
+          matchTags:
+            - netops
         ui:
           name: ISL Ping
           category: Troubleshooting
@@ -183,14 +186,14 @@ spec:
         name: fabrictopology
   requirements:
     - appId: protocols.eda.nokia.com
-      version: v7.0.1
+      version: v7.0.2
     - appId: routingpolicies.eda.nokia.com
-      version: v7.0.1
+      version: v7.0.2
     - appId: routing.eda.nokia.com
-      version: v7.0.1
+      version: v7.0.2
     - appId: interfaces.eda.nokia.com
-      version: v7.0.1
+      version: v7.0.2
     - appId: qos.eda.nokia.com
-      version: v7.0.1
+      version: v7.0.2
     - appId: security.eda.nokia.com
-      version: v7.0.1
+      version: v7.0.2
