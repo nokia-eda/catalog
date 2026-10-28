@@ -3,7 +3,7 @@ kind: Manifest
 metadata:
   name: kafka-exporter
 spec:
-  image: ghcr.io/nokia-eda/apps/kafka:v7.0.1
+  image: ghcr.io/nokia-eda/apps/kafka:v7.0.2
   group: kafka.eda.nokia.com
   version: v1
   title: Kafka Exporter
@@ -21,7 +21,7 @@ spec:
       - "integrations"
     settings: kafka-exporter/settings/openapi/eda_oas_kafka.eda.nokia.com_appsettings.json
     ociSpecVersion: v1.0.0
-    appImageDigest: sha256:628091295cc2ee269d20ca7ed6aba1489859a4c860ef488ba5f14b89aa08846b
+    appImageDigest: sha256:91a19cd5ad2f0a2ecca122de510ec8a9cfe00442a546158696406c2d475342dd
   components:
     - crd:
         path: kafka-exporter/crds/kafka.eda.nokia.com_producers.yaml
