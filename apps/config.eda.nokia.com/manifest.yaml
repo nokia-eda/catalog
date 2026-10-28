@@ -10,7 +10,7 @@ spec:
     This application provides simple resources allowing device specific configuration.
 
     In particular it provides the Configlet resource, which allows JSON configuration to be applied to devices.
-  image: ghcr.io/nokia-eda/apps/config:v7.0.1
+  image: ghcr.io/nokia-eda/apps/config:v7.0.2
   gitReference: 1da44402c90fbeba1161ccb8ea3350ef0353843d
   gitPathPrefix: /
   author: Nokia
@@ -34,7 +34,7 @@ spec:
     categories:
       - "networking"
     ociSpecVersion: v1.0.0
-    appImageDigest: sha256:4940902de014a21733c79c537f9189646e4361200e4faeb3852abb8269908de1
+    appImageDigest: sha256:c64fac07ae25036f9cb009be9d7a4351de3925fa0a40f0fc3a35cbf6a9003b6a
   components:
     - crd:
         path: config/crds/config.eda.nokia.com_configlets.yaml
