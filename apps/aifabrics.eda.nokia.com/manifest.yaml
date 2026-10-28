@@ -8,7 +8,7 @@ spec:
   title: AIFabrics
   description: |
     This application provides automation resources relating to datacenter AI fabrics.
-  image: ghcr.io/nokia-eda/apps/aifabrics:v7.0.1
+  image: ghcr.io/nokia-eda/apps/aifabrics:v7.0.2
   gitReference: 1da44402c90fbeba1161ccb8ea3350ef0353843d
   gitPathPrefix: /
   author: Nokia
@@ -17,7 +17,7 @@ spec:
       - "networking"
     documentation: aifabrics/docs
     ociSpecVersion: v1.0.0
-    appImageDigest: sha256:bc284a6adb0ab4b760941f0d1f46afd7cfa9c908ad1119577a726ae9bc9c0700
+    appImageDigest: sha256:6f2e95229a4ef2fc09a7254dba65f2dc371094ab7baf9c200aa264081a2015bb
   supportedEndpoints:
     - "srl:24.10.*"
     - "srl:25.3.*"
@@ -104,14 +104,14 @@ spec:
         path: aifabrics/api/v1/pysrc
   requirements:
     - appId: fabrics.eda.nokia.com
-      version: v7.0.1
+      version: v7.0.2
     - appId: protocols.eda.nokia.com
-      version: v7.0.1
+      version: v7.0.2
     - appId: qos.eda.nokia.com
-      version: v7.0.1
+      version: v7.0.2
     - appId: services.eda.nokia.com
-      version: v7.0.1
+      version: v7.0.2
     - appId: routingpolicies.eda.nokia.com
-      version: v7.0.1
+      version: v7.0.2
     - appId: interfaces.eda.nokia.com
-      version: v7.0.1
+      version: v7.0.2
