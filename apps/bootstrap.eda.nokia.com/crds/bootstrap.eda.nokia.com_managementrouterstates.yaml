@@ -44,6 +44,26 @@ spec:
                 description: Reference to Nodes on which the ManagementRouter is deployed
                 items:
                   properties:
+                    managementInterface:
+                      description: |-
+                        Interface selected for this node by the ManagementRouter interface selector, if any.
+                        Multi-homed LAGs are ignored.
+                      properties:
+                        interfaceResourceName:
+                          description: Name of the Interface CR, for example "leaf-1-ethernet-1-1"
+                            or "lag-leaf1-e12-e13".
+                          type: string
+                        interfaces:
+                          description: |-
+                            Normalized member interface names on the node.
+                            A single interface has one entry; a LAG lists physical members only.
+                          items:
+                            type: string
+                          type: array
+                      required:
+                      - interfaceResourceName
+                      - interfaces
+                      type: object
                     networkInstanceName:
                       description: The name of the management network instance in
                         the Node OS format.  For example in SR Linux it would be 'mgmt'
@@ -57,6 +77,18 @@ spec:
                   required:
                   - networkInstanceName
                   - node
+                  type: object
+                type: array
+              staticRoutes:
+                description: Static routes copied from the ManagementRouter spec.
+                items:
+                  properties:
+                    nextHop:
+                      description: Static route next hop.
+                      type: string
+                    prefix:
+                      description: Static route prefix.
+                      type: string
                   type: object
                 type: array
             required:
