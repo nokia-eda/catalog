@@ -8,7 +8,7 @@ spec:
   title: Routing
   description: |
     This application provides underlay routing resources for various Network Operating Systems.
-  image: ghcr.io/nokia-eda/apps/routing:v7.0.1
+  image: ghcr.io/nokia-eda/apps/routing:v7.0.2
   gitReference: 1da44402c90fbeba1161ccb8ea3350ef0353843d
   gitPathPrefix: /
   author: Nokia
@@ -17,7 +17,7 @@ spec:
     categories:
       - "networking"
     ociSpecVersion: v1.0.0
-    appImageDigest: sha256:d7a75ccde1564608926312ac7a7a908b6b21e181fa7db0ee4c09d69846693ab3
+    appImageDigest: sha256:cda727da462fe8da2a8c765cc486f919146d23180b4c2daeb1eb0ee8f6635540
   supportedEndpoints:
     - "srl:24.10.*"
     - "srl:25.3.*"
@@ -339,4 +339,4 @@ spec:
         name: routetrace
   requirements:
     - appId: interfaces.eda.nokia.com
-      version: v7.0.1
+      version: v7.0.2
