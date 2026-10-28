@@ -8,7 +8,7 @@ spec:
       - monitoring
     documentation: components/docs
     ociSpecVersion: v1.0.0
-    appImageDigest: sha256:e5afb46ac0c55ce44331dfcee248b7663483f4799f3c9d84f4258e72e961fa08
+    appImageDigest: sha256:bd7355fe076ff2884762f44be8ff7e0950f8339cc0f4f346a9092a84f4509566
   author: nokia
   components:
     - crd:
@@ -349,7 +349,7 @@ spec:
   gitPathPrefix: /
   gitReference: 1da44402c90fbeba1161ccb8ea3350ef0353843d
   group: components.eda.nokia.com
-  image: ghcr.io/nokia-eda/apps/components:v7.0.1
+  image: ghcr.io/nokia-eda/apps/components:v7.0.2
   supportedCoreVersions:
     - "v6.0"
   supportedEndpoints:
