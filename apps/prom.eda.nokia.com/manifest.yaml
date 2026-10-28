@@ -3,7 +3,7 @@ kind: Manifest
 metadata:
   name: prom-exporter
 spec:
-  image: ghcr.io/nokia-eda/apps/prom:v7.0.1
+  image: ghcr.io/nokia-eda/apps/prom:v7.0.2
   group: prom.eda.nokia.com
   version: v1alpha1
   title: Prometheus Exporter
@@ -23,7 +23,7 @@ spec:
       - "monitoring"
     settings: prom-exporter/settings/openapi/eda_oas_prom.eda.nokia.com_appsettings.json
     ociSpecVersion: v1.0.0
-    appImageDigest: sha256:5fc83bd4e43c1946bfa862c95c7f20f9ed509dea6e462cc7a303d5429d9e5744
+    appImageDigest: sha256:9687b87ec1b521d60b5564f4fb3d77dc053d8a1f9fa8c28c5c00b72d1c156276
   components:
     - crd:
         path: prom-exporter/crds/prom.eda.nokia.com_exports.yaml
