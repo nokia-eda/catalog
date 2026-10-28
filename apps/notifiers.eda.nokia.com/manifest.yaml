@@ -8,7 +8,7 @@ spec:
   title: Notifier
   author: Nokia
   description: Notifies users using external providers
-  image: ghcr.io/nokia-eda/apps/notifiers:v7.0.1
+  image: ghcr.io/nokia-eda/apps/notifiers:v7.0.2
   gitPathPrefix: /
   supportedCoreVersions:
     - "v6.0"
@@ -22,7 +22,7 @@ spec:
       - "integrations"
     settings: notifier/settings/openapi/eda_oas_notifiers.eda.nokia.com_appsettings.json
     ociSpecVersion: v1.0.0
-    appImageDigest: sha256:21ee7a33ca5f0ca5d8cf3310f4325226a0c4fcd53fe0d7c83fbd946c70047548
+    appImageDigest: sha256:3931b19260b095b7e9d0499d95d893722c7090cc015cc4fbc6e7dba1b72ffe58
   components:
     - crd:
         path: notifier/crds/notifiers.eda.nokia.com_notifiers.yaml
