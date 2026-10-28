@@ -8,7 +8,7 @@ spec:
   title: Discord
   author: nokia
   description: Sample description
-  image: ghcr.io/nokia-eda/apps/discord:v7.0.1
+  image: ghcr.io/nokia-eda/apps/discord:v7.0.2
   supportedCoreVersions:
     - "v6.0"
   appInfo:
@@ -17,7 +17,7 @@ spec:
     documentation: discord/docs
     settings: discord/settings/openapi/eda_oas_discord.eda.nokia.com_appsettings.json
     ociSpecVersion: v1.0.0
-    appImageDigest: sha256:51a310be1f1342c9a4e07b2b150888237ebca228ede2adf97d6b6f011bd4bf45
+    appImageDigest: sha256:71d82a427324e45efed4a8cdacb424f00519cd6fdbaeda9a9d20997b8eb0e575
   components:
     - crd:
         api:
