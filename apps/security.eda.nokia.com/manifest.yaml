@@ -8,7 +8,7 @@ spec:
   title: Security
   description: |
     This application provides resources related to security for various Network Operating Systems.
-  image: ghcr.io/nokia-eda/apps/security:v7.0.1
+  image: ghcr.io/nokia-eda/apps/security:v7.0.2
   gitReference: 1da44402c90fbeba1161ccb8ea3350ef0353843d
   gitPathPrefix: /
   author: Nokia
@@ -17,7 +17,7 @@ spec:
     categories:
       - "system"
     ociSpecVersion: v1.0.0
-    appImageDigest: sha256:c913af7493b303a33892ced1479c79eaebe7c2392011dd65806427bea749a47c
+    appImageDigest: sha256:379b78e8824c205f95c321c5f6dd08bd5a077510417bf6dacd65fc752de2a398
   supportedEndpoints:
     - "srl:24.10.*"
     - "srl:25.3.*"
@@ -87,4 +87,4 @@ spec:
         path: security/api/v1/pysrc
   requirements:
     - appId: interfaces.eda.nokia.com
-      version: v7.0.1
+      version: v7.0.2
