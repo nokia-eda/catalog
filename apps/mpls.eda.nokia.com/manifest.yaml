@@ -8,7 +8,7 @@ spec:
       - "networking"
     documentation: mpls/docs
     ociSpecVersion: v1.0.0
-    appImageDigest: sha256:080cc5927bc5d3631bff5c521441126dbfabddffc221d3d03e05609f1b4a5df9
+    appImageDigest: sha256:9c34563110f3a8c80b37486dae1a72797c57771abc0edabf5d1c0be15e439295
   author: nokia
   dependencies:
     - file:
@@ -29,7 +29,7 @@ spec:
         path: mpls/api/v1alpha1/pysrc
   description: MPLS
   group: mpls.eda.nokia.com
-  image: ghcr.io/nokia-eda/apps/mpls:v7.0.1
+  image: ghcr.io/nokia-eda/apps/mpls:v7.0.2
   supportedCoreVersions:
     - "v6.0"
   title: MPLS
