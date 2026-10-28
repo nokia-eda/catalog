@@ -8,14 +8,14 @@ spec:
       - security
     documentation: certchecker/docs
     ociSpecVersion: v1.0.0
-    appImageDigest: sha256:086241381c2cf7170624c07eca42079266755c61ed3795bdb0513f0037b9f6d0
+    appImageDigest: sha256:874362b710c71a4900a4554044230bdd98bb3521f28aa0c7b4009d20cf117553
   author: nokia
   description: |
     CertChecker audits TLS certificates across EDA-managed nodes and EDA platform
     components, surfacing expiry and configuration issues via NodeCertificateAudit
     and PlatformCertificateAudit workflow results.
   group: certchecker.eda.nokia.com
-  image: ghcr.io/nokia-eda/apps/certchecker:v7.0.1
+  image: ghcr.io/nokia-eda/apps/certchecker:v7.0.2
   supportedCoreVersions:
     - "v6.0"
   title: CertChecker
