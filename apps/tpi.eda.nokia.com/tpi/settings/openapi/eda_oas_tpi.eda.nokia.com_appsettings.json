@@ -52,6 +52,15 @@
             "ui-order-priority": 200
           }
         },
+        "tpiConfigMap": {
+          "description": "Name of the ConfigMap, in the EDA system namespace, holding the TPI config.",
+          "type": "string",
+          "title": "TPI config map name",
+          "default": "tpi-config",
+          "x-eda-nokia-com": {
+            "ui-order-priority": 700
+          }
+        },
         "tpiReconciliationTimeout": {
           "description": "Timeout for each TPI reconciliation (download + checksum).",
           "type": "string",

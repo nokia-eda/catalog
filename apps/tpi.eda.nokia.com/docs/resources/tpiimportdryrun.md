@@ -14,7 +14,7 @@ icon: auto-crd
 
 -{{ category(resource_name_plural) }}- → -{{ icons.circle(letter=resource_name_acronym, text=resource_name_plural_title) }}-
 
-Reads a [`TPI`](./tpi.md), validates its content, and submits the resulting changes as a **dry-run transaction**. No changes are committed. Use this to preview and verify changes before applying them. See [`TPIImport`](./tpiimport.md) for a detailed walkthrough of the process.
+Reads a [`TPI`](./tpi.md), validates its content, and submits the resulting changes as a **dry run transaction**. No changes are committed. Use this to preview and verify changes before applying them. See [`TPIImport`](./tpiimport.md) for a detailed walkthrough of the process.
 
 ## Dependencies
 
@@ -46,6 +46,6 @@ EOF
 
 ## Custom Resource Definition
 
-To browse the Custom Resource Definition go to [crd.eda.dev](https://crd.eda.dev/-{{ resource_name_plural }}-.-{{ app_group }}-/-{{ app_api_version }}-).
+To browse the Custom Resource Definition, go to [crd.eda.dev](https://crd.eda.dev/-{{ resource_name_plural }}-.-{{ app_group }}-/-{{ app_api_version }}-).
 
 -{{ crd_viewer(crd_path, collapsed=False) }}-

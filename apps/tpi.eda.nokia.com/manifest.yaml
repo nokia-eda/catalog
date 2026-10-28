@@ -9,12 +9,13 @@ spec:
     documentation: tpi/docs
     settings: tpi/settings/openapi/eda_oas_tpi.eda.nokia.com_appsettings.json
     ociSpecVersion: v1.0.0
+    appImageDigest: sha256:0fa66e0f45aff376bc210d7f334227554fab07b3e8082f28397806a65a69e704
   author: nokia
   description: Import and export EDA objects via TPI (xlsx-based batch processing)
   group: tpi.eda.nokia.com
-  image: ghcr.io/nokia-eda/apps/tpi:v1.0.0
+  image: ghcr.io/nokia-eda/apps/tpi:v2.0.0
   supportedCoreVersions:
-    - v5.0
+    - v6.0
   title: TPI
   version: v1
   components:
@@ -26,6 +27,8 @@ spec:
         path: tpi/workflows/tpiimportdryrun.yaml
     - cr:
         path: tpi/tpi-manager.yaml
+    - cr:
+        path: tpi/config/tpi-config.yaml
     - crd:
         api:
           expose: readWrite
@@ -35,10 +38,10 @@ spec:
         ui:
           name: TPI Export
         names:
-          plural: tpiexports
-          singular: tpiexport
           kind: TPIExport
           listKind: TPIExportList
+          plural: tpiexports
+          singular: tpiexport
     - crd:
         api:
           expose: readWrite
@@ -48,10 +51,10 @@ spec:
         ui:
           name: TPI Import
         names:
-          singular: tpiimport
           kind: TPIImport
           listKind: TPIImportList
           plural: tpiimports
+          singular: tpiimport
     - crd:
         api:
           expose: readWrite
@@ -64,10 +67,10 @@ spec:
           category: TPI
           name: TPI Filter
         names:
-          plural: tpifilters
-          singular: tpifilter
           kind: TPIFilter
           listKind: TPIFilterList
+          plural: tpifilters
+          singular: tpifilter
     - crd:
         api:
           expose: readWrite
@@ -80,10 +83,10 @@ spec:
           category: TPI
           name: TPI
         names:
-          plural: tpis
-          singular: tpi
           kind: TPI
           listKind: TPIList
+          plural: tpis
+          singular: tpi
     - crd:
         api:
           expose: readWrite
@@ -96,10 +99,10 @@ spec:
           category: TPI
           name: TPI Storage
         names:
-          singular: tpistorage
           kind: TPIStorage
           listKind: TPIStorageList
           plural: tpistorages
+          singular: tpistorage
     - crd:
         api:
           expose: readWrite
@@ -109,10 +112,10 @@ spec:
         ui:
           name: TPI Import Dry Run
         names:
-          plural: tpiimportdryruns
-          singular: tpiimportdryrun
           kind: TPIImportDryRun
           listKind: TPIImportDryRunList
+          plural: tpiimportdryruns
+          singular: tpiimportdryrun
   dependencies:
     - file:
         path: tpi/api/v1/pysrc

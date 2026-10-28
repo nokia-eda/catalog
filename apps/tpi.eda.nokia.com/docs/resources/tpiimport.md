@@ -14,7 +14,7 @@ icon: auto-crd
 
 -{{ category(resource_name_plural) }}- → -{{ icons.circle(letter=resource_name_acronym, text=resource_name_plural_title) }}-
 
-Reads a [`TPI`](./tpi.md), validates its content, and submits the resulting changes as an EDA transaction. By default the transaction is committed; set `spec.dryRun: true` to validate without applying any changes. Optionally chains a [`TPIExport`](./tpiexport.md) afterward (only on a successful non-dry-run import) to produce an updated master TPI.
+Reads a [`TPI`](./tpi.md), validates its content, and submits the resulting changes as an EDA transaction. By default, the transaction is committed; set `spec.dryRun: true` to validate without applying any changes. After a successful non-dry-run import, a [`TPIExport`](./tpiexport.md) is chained by default to produce an updated master TPI (disable with `spec.exportMaster.enabled: false`).
 
 ## TPI processing
 
@@ -70,13 +70,15 @@ The `action` column on the top-level row (context = `.`) specifies the operation
 |--------|----------|
 | `add` | Create new resource. This will fail if the object already exists in EDA to avoid accidental hijack. |
 | `update` | Replace the existing resource with the spec assembled from the TPI rows. This will fail if the object does not exist in EDA. |
-| `delete` | Remove resource |
-| (empty) | Skip this object during import |
+| `delete` | Remove resource. |
+| (empty) | Skip this object during import. |
 
 Nested rows (non-root context) have an empty action. Actions are applied on the object as a whole, not per property.
 
-!!! Warning "update is a whole-object replace, not a field-wise merge"
-    Any field that is **absent** from the rows of an `update` object is **cleared** on the target object during import. This matters whenever the source TPI is missing columns that exist on the live object -- most commonly when the workbook was produced with a [`TPIFilter`](./tpifilter.md) whose `excludedColumns` strips part of the schema (e.g. `.spec.bridgeDomains` on `VirtualNetwork`). Re-importing such a workbook with `action=update` removes those excluded fields from every matching cluster object, even though the operator never wrote anything there. **No runtime warning is emitted.** When a filtered export is reused as the basis for an update, either widen the filter to include every field that must be preserved, or restrict the workbook to the rows that genuinely need to change. The include-style `columns` filter does not exhibit this problem: hidden columns remain in the workbook with their original values, so re-import preserves them.
+/// danger | update is a whole-object replace, not a field-wise merge
+
+Any field that is **absent** from the rows of an `update` object is **cleared** on the target object during import. This matters whenever the source TPI is missing columns that exist on the live object -- most commonly when the workbook was produced with a [`TPIFilter`](./tpifilter.md) whose `excludedColumns` strips part of the schema (e.g. `.spec.bridgeDomains` on `VirtualNetwork`). Re-importing such a workbook with `action=update` removes those excluded fields from every matching cluster object, even though the operator never wrote anything there. **No runtime warning is emitted.** When a filtered export is reused as the basis for an update, either widen the filter to include every field that must be preserved, or restrict the workbook to the rows that genuinely need to change. The include-style `columns` filter does not exhibit this problem: hidden columns remain in the workbook with their original values, so re-import preserves them.
+///
 
 ### Validation
 
@@ -89,11 +91,11 @@ Validation occurs at multiple stages; the checks performed by the `TPIImport` wo
 
 All validation errors are collected and returned together where possible (for example, if a row is missing primary keys, schema validation cannot be performed without risking false positives or negatives).
 
-EDA will then proceed with further validations when processing the intents, generating the `NodeConfig` and validating them with the NPP, and eventually sending those to the devices. If any error occurs at this stage, it will be captured in the transaction result.
+EDA will then proceed with further validations when processing the intents, generating the `NodeConfig` and validating them with the NPP, and eventually sending the `NodeConfig` to the devices. If any error occurs at this stage, it will be captured in the transaction result.
 
 ## Transactions
 
-Every import workflow (`TPIImport` and `TPIImportDryRun`) creates an EDA transaction. The transaction description follows the pattern:
+Every import workflow (`TPIImport` and `TPIImportDryRun`) creates an EDA transaction. When the [`METADATA`](./tpi.md#metadata-sheet) field `eda-transaction-description` is set, that value is used as the transaction description. Otherwise the description follows the pattern:
 
 ```
 TPI import for <tpi-name>
@@ -115,7 +117,7 @@ For details on the validation stages and the types of checks performed, see [Val
 
 ### Warnings
 
-When no row on a sheet sets the `action` column, no object from that sheet would have been part of the transaction even on a successful parse — every row maps to [`action = (empty)`](#delta-operations), i.e. skipped. Blocking the whole import on parse errors from such a sheet would punish users for unrelated mistakes on sheets they did not intend to touch. To avoid that, parsing errors collected from those sheets are demoted: they are **not** added to `status.errors`, the workflow does **not** fail because of them, and they are listed under `status.warnings` instead:
+When no row on a sheet sets the `action` column, no object from that sheet would have been part of the transaction even on a successful parse -- every row maps to [`action = (empty)`](#delta-operations), i.e., skipped. Blocking the whole import on parse errors from such a sheet would penalize users for unrelated mistakes on sheets they did not intend to touch. To prevent this, parsing errors collected from those sheets are demoted: they are **not** added to `status.errors`, the workflow does **not** fail because of them, and they are listed under `status.warnings` instead:
 
 ```yaml
 status:
@@ -128,28 +130,39 @@ status:
 
 A WARN-level message is also written to the workflow log for every affected sheet.
 
-Errors keep their original blocking behaviour (land on `status.errors` and fail the workflow) when any of the following is true:
+Errors keep their original blocking behavior (land on `status.errors` and fail the workflow) when any of the following is true:
 
 - At least one row on the sheet has a non-empty `action` value (the user intended to touch this sheet).
 - The error is not attributable to a single sheet (for example, namespace validation against the `METADATA` sheet, or transaction-level failures returned by EDA).
 - The sheet's schema could not be resolved (`no schema found for sheet ...`).
 
-### Dry-run transactions
+### Dry run transactions
 
-A [`TPIImportDryRun`](./tpiimportdryrun.md) always creates a dry-run transaction with detailed output. This lets you inspect exactly what changes would be applied -- including intent processing, `NodeConfig` generation, and NPP validation -- without any risk of modifying cluster state.
+A [`TPIImportDryRun`](./tpiimportdryrun.md) always creates a dry run transaction with detailed output. This lets you inspect exactly what changes would be applied -- including intent processing, `NodeConfig` generation, and NPP validation -- without any risk of modifying cluster state.
 
 ## Dependencies
 
 The `TPIImport` workflow has no dependencies.
+
+## Master export
+
+After a successful non-dry-run import, `TPIImport` chains a [`TPIExport`](./tpiexport.md) by default to produce an updated master TPI. The nested export runs only when `spec.dryRun` is `false` and `spec.exportMaster.enabled` is `true` (both are the defaults for a normal import). Set `spec.exportMaster.enabled: false` to skip it.
+
+Master export always uses a concrete [`TPIFilter`](./tpifilter.md) -- unlike a standalone `TPIExport`, an empty filter is not allowed. How storage, path, and filter are chosen depends on `spec.exportMaster.inherit`:
+
+- **`inherit: true` (default)** -- take TPI Storage, Path, and TPI Filter from the imported workbook METADATA sheet (`tpistorage-name`, `tpistorage-path`, `tpifilter-name`). Storage and path fall back to the inbound [`TPI`](./tpi.md) when METADATA does not record them. Do not set `path`, `tpifilter`, or `tpiStorage` in this mode.
+- **`inherit: false`** -- set `spec.exportMaster.path` and `spec.exportMaster.tpifilter` (**required**). Optionally set `spec.exportMaster.tpiStorage`; when unset, the chained export only produces a workflow artifact.
+
+If METADATA lacks a usable path or `tpifilter-name` while inherit is on, or if required manual fields are missing while inherit is off, configuration resolution fails before the nested export starts. The effective filter's namespace (`TPIFilter.spec.namespace` if set, otherwise the workflow namespace) must match the `namespace` from the imported TPI METADATA sheet; otherwise the master export is rejected.
+
+A failed master export does not roll back the import transaction -- cluster changes from the import remain applied.
 
 ## Referenced resources
 
 The `TPIImport` workflow references:
 
 - [`TPI`](./tpi.md) via `spec.tpi` (required) -- the workbook to import.
-- When `spec.exportMaster` is set (only valid with `dryRun: false`), the embedded export configuration also references:
-    - [`TPIFilter`](./tpifilter.md) via `spec.exportMaster.tpifilter` (**required** in this mode; the master export refuses to run without it, since the filter owns namespace selection and would otherwise silently diverge from the imported TPI's metadata namespace).
-    - [`TPIStorage`](./tpistorage.md) via `spec.exportMaster.tpiStorage` (optional; when unset the chained export only produces a workflow artifact).
+- When [master export](#master-export) is enabled: [`TPIFilter`](./tpifilter.md) and optionally [`TPIStorage`](./tpistorage.md), either inherited from the imported workbook METADATA or set under `spec.exportMaster` when `inherit` is `false`.
 
 All referenced resources must live in the same namespace as the `TPIImport` workflow.
 
@@ -175,6 +188,6 @@ EOF
 
 ## Custom Resource Definition
 
-To browse the Custom Resource Definition go to [crd.eda.dev](https://crd.eda.dev/-{{ resource_name_plural }}-.-{{ app_group }}-/-{{ app_api_version }}-).
+To browse the Custom Resource Definition, go to [crd.eda.dev](https://crd.eda.dev/-{{ resource_name_plural }}-.-{{ app_group }}-/-{{ app_api_version }}-).
 
 -{{ crd_viewer(crd_path, collapsed=False) }}-

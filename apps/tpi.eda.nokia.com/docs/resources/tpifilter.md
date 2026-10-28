@@ -25,8 +25,10 @@ Resource status is always included: use `columns` to omit status columns from a 
 
 The `TPIFilter` used during export is recorded in the [`METADATA`](./tpi.md#metadata-sheet) sheet (`tpifilter-name` and `tpifilter-spec`) for traceability.
 
-!!! Info "TPIFilter has no effect on import operations"
-    `TPIFilter` is exclusively for export control. Import is governed by Kubernetes and EDA RBAC mechanisms. As of EDA 25.12, this includes GVK (Group/Version/Kind) and namespace rules bound to the authenticated EDA user.
+/// tip | TPIFilter has no effect on import operations
+
+`TPIFilter` is exclusively used during export. Import is governed by Kubernetes and EDA RBAC mechanisms. As of EDA 26.4, this includes GVK (Group/Version/Kind) and namespace rules bound to the authenticated EDA user.
+///
 
 ## Crafting a filter
 
@@ -43,6 +45,8 @@ spec:
       kind: VirtualNetwork
 ```
 
+In the EDA UI, **Group** lists the API groups installed on the system, and **Kind** lists the Kinds in the Group selected on the same entry. See [Admission webhook](#admission-webhook) for what happens when that CRD is not installed.
+
 ### Including and ordering columns
 
 `columns` declares which schema columns are kept visible in the exported sheet and, optionally, how they are ordered among their siblings.
@@ -56,7 +60,7 @@ Each entry has a required `path` and an optional `priority`:
 - **Status columns can be included and ordered** like any other column.
 - **Default order: `.spec` before `.status`.** Even when no priority is supplied, `.spec` columns are placed before `.status` columns. Listing either path with an explicit `priority` overrides this on a per-path basis.
 - **`priority` orders siblings.** Entries with a numeric priority are placed before entries without priority within the same sibling group, and lower priority values come first. Listing a parent path applies the priority to the whole block of columns under it.
-- **Unlisted siblings keep their default order** which is determined by the `ui-order-priority` hint in the EDA OpenAPI schema (`x-eda-nokia-com.ui-order-priority`). When no such hint is present, fields are sorted alphabetically.
+- **Unlisted siblings keep their default order**, which is determined by the `ui-order-priority` hint in the EDA OpenAPI schema (`x-eda-nokia-com.ui-order-priority`). When no such hint is present, fields are sorted alphabetically.
 - **An excluded column cannot also be listed in `columns`**: `excludedColumns` actively strips the column from the discovered schema, so it has no path to include.
 
 **Recommended workflow:** start with `columns` omitted (or empty) to inspect the full sheet, then add only the parent or leaf paths you want to keep visible. Add `priority` values only for siblings you want to reorder.
@@ -111,16 +115,18 @@ excludedColumns:
 - **Required fields cannot be excluded.** This constraint is enforced by the [admission webhook](#admission-webhook) at create/update time.
 - **Excluding a parent path excludes all its descendants.** For example, excluding `.spec.routers` removes the entire routers subtree, even if some of its children are optional -- as long as the subtree itself is not required.
 
-!!! Warning "Excluded data is silently lost on update"
-    `excludedColumns` actively strips the listed fields from the discovered schema, so the exported TPI carries no values for them. Imports apply `action=update` as a whole-object replace (see [TPI Import Delta Operations](./tpiimport.md#delta-operations)), not a field-wise merge: any field that is **not** in the workbook is **cleared** on the target object.
+/// danger | Excluded data is silently lost on update
 
-    As a result, reusing a filtered export as the basis for an update wipes the excluded subtree from every updated cluster object. For example, a filter that drops `.spec.bridgeDomains` from a `VirtualNetwork` export will cause every `update` row to remove the existing `bridgeDomains` entries from that `VirtualNetwork`.
+`excludedColumns` actively strips the listed fields from the discovered schema, so the exported TPI carries no values for them. Imports apply `action=update` as a whole-object replace (see [TPI Import Delta Operations](./tpiimport.md#delta-operations)), not a field-wise merge: any field that is **not** in the workbook is **cleared** on the target object.
 
-    **No runtime warning is emitted** -- the transaction succeeds and the data loss only shows up when the affected objects are inspected.
+As a result, reusing a filtered export as the basis for an update wipes the excluded subtree from every updated cluster object. For example, a filter that drops `.spec.bridgeDomains` from a `VirtualNetwork` export will cause every `update` row to remove the existing `bridgeDomains` entries from that `VirtualNetwork`.
 
-    **Recommendation:** treat filters with `excludedColumns` as read-only or templating filters. Export without `excludedColumns` (or widen it) when preparing TPIs intended to drive updates.
+**No runtime warning is emitted** -- the transaction succeeds and the data loss only shows up when the affected objects are inspected.
 
-    The `columns` include filter does not have this side effect: it only hides columns in the rendered sheet, the values stay in the workbook and survive re-import.
+**Recommendation:** treat filters with `excludedColumns` as read-only or templating filters. Export without `excludedColumns` (or widen it) when preparing TPIs intended to drive updates.
+
+The `columns` include filter does not have this side effect: it only hides columns in the rendered sheet, the values stay in the workbook and survive re-import.
+///
 
 ### Label selectors
 
@@ -147,21 +153,32 @@ For full selector grammar, see the Kubernetes [Labels and Selectors](https://kub
 
 ### Filter-wide options
 
-Beyond the four `apiObjects`-level mechanisms above, `TPIFilterSpec` exposes a few filter-wide toggles:
+Beyond the four `apiObjects`-level mechanisms above, the `TPIFilter` spec exposes a few filter-wide toggles:
 
 | Field | Default | Effect |
 |---|---|---|
-| `spec.namespace` | workflow namespace | Overrides the source namespace for data collection. The TPIExport workflow itself, the `TPIFilter`, and the `TPIStorage` always live in the workflow namespace; this field lets the filter pull objects from a different namespace. |
+| `spec.namespace` | workflow namespace | Overrides the source namespace for data collection. The `TPIExport` workflow itself, the `TPIFilter`, and the `TPIStorage` always live in the workflow namespace; this field lets the filter pull objects from a different namespace. |
 | `spec.includeResources` | `true` | When `false`, only a blank TPI template is produced (no object rows). |
 | `spec.includeChildResources` | `false` | Include derived/child resources in the export (e.g. a `BridgeDomain` automatically derived from a `VirtualNetwork`). |
-| `spec.hideEmptyColumns` | `false` | Post-process the sheet to hide optional columns that are empty across all exported objects. Hidden columns remain in the workbook and can be revealed in Excel. |
+| `spec.hideEmptyColumns` | `false` | Post-process the sheet to hide optional columns that are empty across all exported objects. Hidden columns remain in the workbook and can be revealed in the spreadsheet editor. |
 | `spec.debug.disableStyling` | `false` | Troubleshooting only -- disable comments, styling, data validation, and conditional formatting in the generated TPI. |
+
+/// tip | Hide Empty Columns
+
+The *Hide Empty Columns* option comes in handy when exporting a running configuration. Columns for optional fields that have no data across all exported objects are hidden automatically. The resulting TPI is compact and focused on the fields that are actually in use, while still being complete. Hidden columns can be revealed in the spreadsheet editor at any time (select all columns → right-click → *Unhide*).
+
+This is particularly useful as a starting point: export with column hiding, inspect the active fields, then refine your `TPIFilter` to permanently exclude the fields you do not need.
+///
 
 ## Admission webhook
 
-Creating or updating a `TPIFilter` is validated by an admission webhook that checks each referenced API group and kind against the CRDs currently known to the cluster.
+Creating or updating a `TPIFilter` is validated by an admission webhook that checks each referenced API group and kind against the CRDs currently known to the cluster. The webhook runs on the Kubernetes API server, before the object is stored.
 
-The webhook maintains an in-memory cache of CRDs, kept up to date in real time via a Kubernetes watch on `CustomResourceDefinition` resources. In the unlikely event a `TPIFilter` referencing a newly-registered CRD is rejected with a *"CRD not found"* error, restarting the manager forces a fresh cache build:
+While the referenced CRD is not installed, or the group or kind does not match an installed CRD (for example a typo such as `BridegDomain` instead of `BridgeDomain`), the webhook rejects the create or update. `kubectl get tpifilters` does not list that filter. The UI and `edactl get` can still show the attempted resource, because EDA keeps it and retries the create. The rejection itself is written to the `tpi-manager` log.
+
+Once the CRD is installed, or the group or kind is corrected, the next attempt is accepted. `kubectl get tpifilters` then lists the filter.
+
+The webhook maintains an in-memory cache of CRDs, kept up to date in real time via a Kubernetes watch on `CustomResourceDefinition` resources. In the unlikely event a `TPIFilter` referencing a newly-registered CRD is rejected with a "CRD not found" error, restarting the manager forces a fresh cache build:
 
 
 ```bash
@@ -200,6 +217,6 @@ EOF
 
 ## Custom Resource Definition
 
-To browse the Custom Resource Definition go to [crd.eda.dev](https://crd.eda.dev/-{{ resource_name_plural }}-.-{{ app_group }}-/-{{ app_api_version }}-).
+To browse the Custom Resource Definition, go to [crd.eda.dev](https://crd.eda.dev/-{{ resource_name_plural }}-.-{{ app_group }}-/-{{ app_api_version }}-).
 
 -{{ crd_viewer(crd_path, collapsed=False) }}-
