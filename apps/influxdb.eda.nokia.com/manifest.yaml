@@ -7,7 +7,7 @@ spec:
   version: v1alpha1
   title: InfluxDB Exporter
   description: Write EDA alarms or any EDB object to an InfluxDB server.
-  image: ghcr.io/nokia-eda/apps/influxdb:v7.0.1
+  image: ghcr.io/nokia-eda/apps/influxdb:v7.0.2
   author: Nokia
   gitPathPrefix: /
   supportedCoreVersions:
@@ -22,7 +22,7 @@ spec:
       - "integrations"
     settings: influxdbexporter/settings/openapi/eda_oas_influxdb.eda.nokia.com_appsettings.json
     ociSpecVersion: v1.0.0
-    appImageDigest: sha256:6b8130dfcbb77b4f056d9ee80a816183e81530a37bacb61c3f501bf6d3f814bd
+    appImageDigest: sha256:df1e6496bf139dee1f39a96e59908a2fa8293540c89732edac042608833488ab
   components:
     - crd:
         path: influxdbexporter/crds/influxdb.eda.nokia.com_exports.yaml
