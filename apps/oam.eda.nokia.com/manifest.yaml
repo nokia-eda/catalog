@@ -8,7 +8,7 @@ spec:
       - networking
     documentation: oam/docs
     ociSpecVersion: v1.0.0
-    appImageDigest: sha256:fb571af76fc03df8db185a240040a5d6b99897839e7829e0d5dc92bbe6b2928e
+    appImageDigest: sha256:ad497fceb9bb94c96fb0d5e4136797d4f486c6c9b78f319abead4705794e92ee
   author: nokia
   components:
     - crd:
@@ -175,21 +175,21 @@ spec:
         name: ping
   requirements:
     - appId: services.eda.nokia.com
-      version: v7.0.1
+      version: v7.0.2
     - appId: filters.eda.nokia.com
-      version: v7.0.1
+      version: v7.0.2
     - appId: interfaces.eda.nokia.com
-      version: v7.0.1
+      version: v7.0.2
     - appId: qos.eda.nokia.com
-      version: v7.0.1
+      version: v7.0.2
     - appId: topologies.eda.nokia.com
-      version: v7.0.1
+      version: v7.0.2
   description: |
     This application provides the ping workflow, along with mirroring services for interfaces, subinterfaces and ipfilters.
   gitPathPrefix: /
   gitReference: 1da44402c90fbeba1161ccb8ea3350ef0353843d
   group: oam.eda.nokia.com
-  image: ghcr.io/nokia-eda/apps/oam:v7.0.1
+  image: ghcr.io/nokia-eda/apps/oam:v7.0.2
   supportedCoreVersions:
     - "v6.0"
   supportedEndpoints:
