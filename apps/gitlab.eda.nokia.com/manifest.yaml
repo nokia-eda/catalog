@@ -7,7 +7,7 @@ spec:
   version: v1alpha1
   title: Gitlab
   description: Creates Gitlab pipelines and issues.
-  image: ghcr.io/nokia-eda/apps/gitlab:v7.0.1
+  image: ghcr.io/nokia-eda/apps/gitlab:v7.0.2
   author: Nokia
   gitPathPrefix: /
   supportedCoreVersions:
@@ -22,7 +22,7 @@ spec:
       - "integrations"
     settings: gitlab/settings/openapi/eda_oas_gitlab.eda.nokia.com_appsettings.json
     ociSpecVersion: v1.0.0
-    appImageDigest: sha256:90947fc830aae296d87086c6ed47b232917c9fb14da66fe07cb719d0b3c87a0a
+    appImageDigest: sha256:f678a24c523e7a30f6f17adde5f3fb45e6143c68a371cea8939d94c0385429b1
   components:
     - crd:
         path: gitlab/crds/gitlab.eda.nokia.com_gitlabinstances.yaml
