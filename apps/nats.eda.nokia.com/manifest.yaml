@@ -22,7 +22,7 @@ spec:
       - "integrations"
     settings: natsexporter/settings/openapi/eda_oas_nats.eda.nokia.com_appsettings.json
     ociSpecVersion: v1.0.0
-    appImageDigest: sha256:4eff51e537baffde3cd0943b70ef2168d26df120b0beb3f397156d1d722ca55b
+    appImageDigest: sha256:0733119dee5657d343238127d576934760b342689080c54f98a6bd6db9fe7d15
   components:
     - crd:
         path: natsexporter/crds/nats.eda.nokia.com_exports.yaml
