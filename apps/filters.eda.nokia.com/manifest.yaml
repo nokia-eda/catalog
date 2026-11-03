@@ -17,7 +17,7 @@ spec:
       - "networking"
     documentation: filters/docs
     ociSpecVersion: v1.0.0
-    appImageDigest: sha256:bd47707191bc4ea1b215205b2790ea5bc598f954a36f109a5792bd7b7848f241
+    appImageDigest: sha256:00713f765f24bef9ee3da18117c899d9fcd14ad6a497e3e0a5bff201101b14ec
   supportedEndpoints:
     - "srl:24.10.*"
     - "srl:25.3.*"
