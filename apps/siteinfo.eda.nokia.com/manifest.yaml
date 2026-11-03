@@ -31,7 +31,7 @@ spec:
     categories:
       - "system"
     ociSpecVersion: v1.0.0
-    appImageDigest: sha256:05c5b84595a9999dae308e540207fb6f7520c79d3aec6e3437197f6fbdebaf24
+    appImageDigest: sha256:9a61c2de74a65dd944240055aaddb2d2d39512c4cd09cc9a7950c6b0b986d4ec
   components:
     - crd:
         path: siteinfo/crds/siteinfo.eda.nokia.com_banners.yaml
