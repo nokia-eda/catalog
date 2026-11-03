@@ -8,7 +8,7 @@ spec:
       - networking
     documentation: qos/docs
     ociSpecVersion: v1.0.0
-    appImageDigest: sha256:e48a0d8bae05fed212b17a1057b7b6ad4adc67d996cb859baeb2d49d0ee9cb9d
+    appImageDigest: sha256:608cd44914a5eaa231073539f2303b785f09799aed6f6b9cdc9d7a348dbd156a
   author: nokia
   components:
     - crd:
