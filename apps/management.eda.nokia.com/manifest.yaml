@@ -8,7 +8,7 @@ spec:
     categories:
       - networking
     ociSpecVersion: v1.0.0
-    appImageDigest: sha256:79c5eb192a6ab7d72e17fdf33520ae980bd6787f97855d3c20043aa939272ff1
+    appImageDigest: sha256:bff44664df4f8818c92e71a0b0547a9dde709c20f5e507d187292e2851ac1b87
   author: nokia
   description: This application provides resources to various management plane entities, such as gRPC, HTTP, FTP and SSH servers.
   group: management.eda.nokia.com
