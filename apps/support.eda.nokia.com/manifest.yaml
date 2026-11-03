@@ -8,7 +8,7 @@ spec:
     categories:
       - networking
     ociSpecVersion: v1.0.0
-    appImageDigest: sha256:4613071d03f5af43ad03fb90d21b131dd1a7c9634745f1fd8910a3de7ae0a87d
+    appImageDigest: sha256:7e1509f7ed593468a8444b6a55bc409ee618b67cbd800cc9d1866082a31a52ae
   author: nokia
   dependencies:
     - file:
