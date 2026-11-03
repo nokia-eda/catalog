@@ -8,7 +8,7 @@ spec:
       - networking
     documentation: flowsampling/docs
     ociSpecVersion: v1.0.0
-    appImageDigest: sha256:476bb0a517badf5aed23150d4e74caa5c01a0711aac1dca77af2e8488f41428e
+    appImageDigest: sha256:2d68e2ab350c9d021f1208f17c8ce7353f2cd477d2b7e11071ea335240563f80
   author: nokia
   description: This application provides sampling (sflow, ipfix, etc) configuration for Network Operating Systems.
   group: flowsampling.eda.nokia.com
