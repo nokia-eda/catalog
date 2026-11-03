@@ -8,7 +8,7 @@ spec:
       - networking
     documentation: oam/docs
     ociSpecVersion: v1.0.0
-    appImageDigest: sha256:ad497fceb9bb94c96fb0d5e4136797d4f486c6c9b78f319abead4705794e92ee
+    appImageDigest: sha256:ba1ce7e2b907e408f4f78a58b877dfea77b09edf1608532bef9cd35012e2cc52
   author: nokia
   components:
     - crd:
