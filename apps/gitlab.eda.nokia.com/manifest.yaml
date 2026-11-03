@@ -22,7 +22,7 @@ spec:
       - "integrations"
     settings: gitlab/settings/openapi/eda_oas_gitlab.eda.nokia.com_appsettings.json
     ociSpecVersion: v1.0.0
-    appImageDigest: sha256:f678a24c523e7a30f6f17adde5f3fb45e6143c68a371cea8939d94c0385429b1
+    appImageDigest: sha256:b3ddfedc7136889fa4a9ed111faca0e598f33975fe4857369d11189b85999f10
   components:
     - crd:
         path: gitlab/crds/gitlab.eda.nokia.com_gitlabinstances.yaml
