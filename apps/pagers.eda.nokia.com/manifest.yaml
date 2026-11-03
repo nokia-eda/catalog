@@ -22,7 +22,7 @@ spec:
       - "integrations"
     settings: pager-duty/settings/openapi/eda_oas_pagers.eda.nokia.com_appsettings.json
     ociSpecVersion: v1.0.0
-    appImageDigest: sha256:48e640b019ab5ac27acef7924a52c67767f2f5a3efcfd564c894e1a5cea6e839
+    appImageDigest: sha256:7dca263e8c359b73468e58924f477b25a99fc77d7715a2a1abefda20896a7eff
   components:
     - crd:
         path: pager-duty/crds/pagers.eda.nokia.com_pagers.yaml
