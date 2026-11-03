@@ -22,7 +22,7 @@ spec:
       - "integrations"
     settings: github/settings/openapi/eda_oas_github.eda.nokia.com_appsettings.json
     ociSpecVersion: v1.0.0
-    appImageDigest: sha256:ff7af8d2f2e35ca8fa4564cb8faa1094e4700fc5df207911c6ad805f77f8773c
+    appImageDigest: sha256:6c0887099996ef04b9459bf5044d3df5e746b97a83ac92b971a57b096c801b2d
   components:
     - crd:
         path: github/crds/github.eda.nokia.com_githubinstances.yaml
