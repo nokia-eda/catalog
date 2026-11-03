@@ -22,7 +22,7 @@ spec:
       - "integrations"
     settings: influxdbexporter/settings/openapi/eda_oas_influxdb.eda.nokia.com_appsettings.json
     ociSpecVersion: v1.0.0
-    appImageDigest: sha256:df1e6496bf139dee1f39a96e59908a2fa8293540c89732edac042608833488ab
+    appImageDigest: sha256:ecfc97e20ac86f01abbe18421a8e6d1fcfb2f442f0b1c180c7e0aeb565e9bf0d
   components:
     - crd:
         path: influxdbexporter/crds/influxdb.eda.nokia.com_exports.yaml
