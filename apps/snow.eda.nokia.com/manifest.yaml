@@ -17,7 +17,7 @@ spec:
       - "integrations"
     settings: service-now/settings/openapi/eda_oas_snow.eda.nokia.com_appsettings.json
     ociSpecVersion: v1.0.0
-    appImageDigest: sha256:70ef1644ee2e5f05998c9ff9dd97bed6d04b609a99f8f74354f46b47af1aadf2
+    appImageDigest: sha256:439093f7b6a0833351d56382ce51fcbdf1858d4db0ee4da095c2ecdc62d2c9ca
   components:
     - crd:
         path: service-now/crds/snow.eda.nokia.com_incidents.yaml
