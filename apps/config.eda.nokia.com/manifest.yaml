@@ -34,7 +34,7 @@ spec:
     categories:
       - "networking"
     ociSpecVersion: v1.0.0
-    appImageDigest: sha256:c64fac07ae25036f9cb009be9d7a4351de3925fa0a40f0fc3a35cbf6a9003b6a
+    appImageDigest: sha256:e36d3a641ab38ebf665bf685bca8b791156737faeba6233fb66ab507c6af0b8b
   components:
     - crd:
         path: config/crds/config.eda.nokia.com_configlets.yaml
