@@ -17,7 +17,7 @@ spec:
       - "networking"
     documentation: aifabrics/docs
     ociSpecVersion: v1.0.0
-    appImageDigest: sha256:6f2e95229a4ef2fc09a7254dba65f2dc371094ab7baf9c200aa264081a2015bb
+    appImageDigest: sha256:5af5e32c454513ec14f346d3a9cb3c894b3a6fadfd62e423b0221ef75070c1d3
   supportedEndpoints:
     - "srl:24.10.*"
     - "srl:25.3.*"
