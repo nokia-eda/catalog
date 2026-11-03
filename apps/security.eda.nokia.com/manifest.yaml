@@ -17,7 +17,7 @@ spec:
     categories:
       - "system"
     ociSpecVersion: v1.0.0
-    appImageDigest: sha256:379b78e8824c205f95c321c5f6dd08bd5a077510417bf6dacd65fc752de2a398
+    appImageDigest: sha256:e67aef9a9a06d82f7e6efdc71b4fee7f150e1c21fe4ff45bee394b9cbc0557f6
   supportedEndpoints:
     - "srl:24.10.*"
     - "srl:25.3.*"
