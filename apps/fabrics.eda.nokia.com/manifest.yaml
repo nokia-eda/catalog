@@ -17,7 +17,7 @@ spec:
       - "networking"
     documentation: fabrics/docs
     ociSpecVersion: v1.0.0
-    appImageDigest: sha256:259482385e20ec434532ae40e131d569d31cb61e319f4e63e832d496cc25b182
+    appImageDigest: sha256:802f3634c6066389d03c37158137add3c24a1fe5712502286945eca9465f38f8
   supportedEndpoints:
     - "srl:24.10.*"
     - "srl:25.3.*"
