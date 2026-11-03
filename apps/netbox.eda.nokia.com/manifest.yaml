@@ -35,7 +35,7 @@ spec:
       - "integrations"
     settings: netbox/settings/openapi/eda_oas_netbox.eda.nokia.com_appsettings.json
     ociSpecVersion: v1.0.0
-    appImageDigest: sha256:cc87601c67008003f62bd9ac6e570df11c5eabf22e98cbc52f35856ccafe2f45
+    appImageDigest: sha256:5d6a8f9c598a3a3aef56e93f4060bbd96d4b8f6f4abe209f763b9a2345c078f1
   components:
     - crd:
         path: netbox/crds/netbox.eda.nokia.com_allocations.yaml
