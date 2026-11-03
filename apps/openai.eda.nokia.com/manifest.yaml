@@ -9,7 +9,7 @@ spec:
     documentation: openai/docs
     settings: openai/settings/openapi/eda_oas_openai.eda.nokia.com_appsettings.json
     ociSpecVersion: v1.0.0
-    appImageDigest: sha256:c908fa576aab5c788ca59d2eb27daa5336ceffddf71b4251bea8fc835f5670f5
+    appImageDigest: sha256:d299ac9ef3a9e4b9b0615953b9ad6c13554e4ad9aaeae2c3d990a30f2c5132b4
   author: nokia
   description: This application installs the OpenAI Provider.
   group: openai.eda.nokia.com
