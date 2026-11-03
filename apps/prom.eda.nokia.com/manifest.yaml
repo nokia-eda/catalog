@@ -23,7 +23,7 @@ spec:
       - "monitoring"
     settings: prom-exporter/settings/openapi/eda_oas_prom.eda.nokia.com_appsettings.json
     ociSpecVersion: v1.0.0
-    appImageDigest: sha256:9687b87ec1b521d60b5564f4fb3d77dc053d8a1f9fa8c28c5c00b72d1c156276
+    appImageDigest: sha256:5240354d8f260246a73fdbba9c44a076046791113d0d39d4c39f7fc4614101ab
   components:
     - crd:
         path: prom-exporter/crds/prom.eda.nokia.com_exports.yaml
