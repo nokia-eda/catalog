@@ -36,7 +36,7 @@ spec:
       - "monitoring"
     settings: snmp-traps/settings/openapi/eda_oas_snmp.eda.nokia.com_appsettings.json
     ociSpecVersion: v1.0.0
-    appImageDigest: sha256:7c1e303154337debfb0396fe35f929f7ab6a407d4ad3ba80c17476f60fbae98f
+    appImageDigest: sha256:d88c1f8e333bf96433f810e0a905db7bbf5be4a2a53a9b84c01d9b13f948e1b8
   components:
     - crd:
         path: snmp-traps/crds/snmp.eda.nokia.com_destinations.yaml
