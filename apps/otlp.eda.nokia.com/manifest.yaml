@@ -22,7 +22,7 @@ spec:
       - "integrations"
     settings: otlp-exporter/settings/openapi/eda_oas_otlp.eda.nokia.com_appsettings.json
     ociSpecVersion: v1.0.0
-    appImageDigest: sha256:50fe6d1536f3aff7985634d29256f10246e0270d4a9a2b5df2f54f2291e7ac35
+    appImageDigest: sha256:cafc626d30f7e4bba1cf1114bea7104dedf5e1ae6e072ca7e6a5c0a0dc3327eb
   components:
     - crd:
         path: otlp-exporter/crds/otlp.eda.nokia.com_metricexports.yaml
