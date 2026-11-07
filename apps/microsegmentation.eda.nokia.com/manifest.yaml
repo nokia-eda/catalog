@@ -8,7 +8,7 @@ spec:
       - security
     documentation: microsegmentation/docs
     ociSpecVersion: v1.0.0
-    appImageDigest: sha256:596530f7c50247eb5ae7cd4028f76a747a558037f04a6c91a1bb09fa4c945da0
+    appImageDigest: sha256:b436cc2923ffb155b642305946c969e3743b4f6f0989aea9923ebf26c8f12147
   author: Nokia
   dependencies:
     - file:
