@@ -9,7 +9,7 @@ spec:
     documentation: xai/docs
     settings: xai/settings/openapi/eda_oas_xai.eda.nokia.com_appsettings.json
     ociSpecVersion: v1.0.0
-    appImageDigest: sha256:b60a30205471b3ae8aca029a10780fb32ee56b6d0d9a71301d9daf7a0453d737
+    appImageDigest: sha256:517758d8ea61cbde97807219b3d6da899617dab971d5f7f8a1ea5e14e0542232
   author: nokia
   description: This application installs the xAI Provider.
   group: xai.eda.nokia.com
