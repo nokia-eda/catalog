@@ -22,7 +22,7 @@ spec:
       - "integrations"
     settings: notifier/settings/openapi/eda_oas_notifiers.eda.nokia.com_appsettings.json
     ociSpecVersion: v1.0.0
-    appImageDigest: sha256:90172f63925e12861708299ccbfa8f6207b0bb384c9f5f96df8266a89d5f3b6d
+    appImageDigest: sha256:e7cd130a3ce32528abb97e6d6e0440aadbb746bb73c1ad3307a66b3f80c72107
   components:
     - crd:
         path: notifier/crds/notifiers.eda.nokia.com_notifiers.yaml
