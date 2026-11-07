@@ -8,7 +8,7 @@ spec:
       - networking
     documentation: logging/docs
     ociSpecVersion: v1.0.0
-    appImageDigest: sha256:9c4e70874279a3b332aead08e9f93d981df7aa0d484e59f3a69279dbcf931fd9
+    appImageDigest: sha256:d9a073bbd4dac6fd3b15dd9db8dd88020400094701c34a36b4e20e5adb333141
   author: Nokia
   dependencies:
     - file:
