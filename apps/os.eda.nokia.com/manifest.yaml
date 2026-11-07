@@ -8,7 +8,7 @@ spec:
       - system
     documentation: operatingsystem/docs
     ociSpecVersion: v1.0.0
-    appImageDigest: sha256:060eb5c7804031ba9015e57d91f6eb994a70eb80af2b1791bb98969c7061722a
+    appImageDigest: sha256:83555a0ade72d6b5817b826d333c9f268b3c3a62ef842714c936f0db11e28966
   author: Nokia
   components:
     - cr:
