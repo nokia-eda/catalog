@@ -8,7 +8,7 @@ spec:
       - uncategorised
     documentation: coreext/docs
     ociSpecVersion: v1.0.0
-    appImageDigest: sha256:ebf838cee9c1772ae6749b3be8a9c4bd0aba368914e964e8bf29a6cb0d4168eb
+    appImageDigest: sha256:3bfe13940f93a15e343000548d3536f731787ac514c8a667132c8d5e979221dd
   author: nokia
   dependencies:
     - file:
