@@ -34,7 +34,7 @@ spec:
       - "system"
     documentation: aaa/docs
     ociSpecVersion: v1.0.0
-    appImageDigest: sha256:f487cda37153d7be12871727b0eeb56cfd2da4d2bcb27e76417917dc941ef764
+    appImageDigest: sha256:31f0d99745964f779e356df493c7d3678b0459b4d99997e57e76f01a532e93f8
   components:
     - crd:
         path: aaa/crds/aaa.eda.nokia.com_userdeployments.yaml
