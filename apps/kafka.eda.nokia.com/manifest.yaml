@@ -21,7 +21,7 @@ spec:
       - "integrations"
     settings: kafka-exporter/settings/openapi/eda_oas_kafka.eda.nokia.com_appsettings.json
     ociSpecVersion: v1.0.0
-    appImageDigest: sha256:ab8275b6c45188b37fb5e2be81dcc6f11fea1b3786a498d59362048f99c2fccf
+    appImageDigest: sha256:99d942e2a16cfc60f469c4d3c1a4f2523e47f33e2db1517b52613534c769862f
   components:
     - crd:
         path: kafka-exporter/crds/kafka.eda.nokia.com_producers.yaml
