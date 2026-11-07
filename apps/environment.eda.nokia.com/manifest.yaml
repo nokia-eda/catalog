@@ -33,7 +33,7 @@ spec:
     categories:
       - "core"
     ociSpecVersion: v1.0.0
-    appImageDigest: sha256:bf7c47c630bdaeeee85746548fb1a18440476b97065cab1853adeb9ccbd31e96
+    appImageDigest: sha256:6933ab439f08f81fb976b9f664e264259d84235727048e32f6529b8766e01782
   components:
     - cr:
         path: environment/workflows/cliplugin/core_v1_flowdefinition.yaml
