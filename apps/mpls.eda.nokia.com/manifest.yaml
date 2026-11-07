@@ -8,7 +8,7 @@ spec:
       - "networking"
     documentation: mpls/docs
     ociSpecVersion: v1.0.0
-    appImageDigest: sha256:36e0b08652a54685a4a1c8997039a5620740472b93f0221639f14226242e49fe
+    appImageDigest: sha256:d0aa3f8db798184fb22ad9637bf6e527c05eb29911490427e06df7b19a7a1dc3
   author: nokia
   dependencies:
     - file:
