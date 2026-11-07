@@ -35,7 +35,7 @@ spec:
       - "monitoring"
     documentation: interfaces/docs
     ociSpecVersion: v1.0.0
-    appImageDigest: sha256:47e45d288fe690cf865a53f108abddef783d87f14d7fd663974321727fc31302
+    appImageDigest: sha256:90b14e20c7cb45ddfb8faafd10bd6557904d7596026c65cc200ccf1b6333e480
   components:
     - crd:
         path: interfaces/crds/interfaces.eda.nokia.com_interfaces.yaml
