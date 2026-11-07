@@ -17,7 +17,7 @@ spec:
     documentation: discord/docs
     settings: discord/settings/openapi/eda_oas_discord.eda.nokia.com_appsettings.json
     ociSpecVersion: v1.0.0
-    appImageDigest: sha256:20a4eba243a3f3edc980329ce10f62b6553c4ed6eb15d6b840492b5d0acaaf21
+    appImageDigest: sha256:e5deac2d0b9cbb444058eef85ff7aea88c57023a9adb9dce9b169fca433fd8b6
   components:
     - crd:
         api:
