@@ -22,7 +22,7 @@ spec:
       - "integrations"
     settings: remote_write/settings/openapi/eda_oas_remotewrite.eda.nokia.com_appsettings.json
     ociSpecVersion: v1.0.0
-    appImageDigest: sha256:d960142751facedbf1cc5def8b1c0991c87703357b353238ab506f1b55464831
+    appImageDigest: sha256:30cd1f2897e964c14b150c060ffef2d7b8b7ef7edc1146b7d6cc74e80c0869dc
   components:
     - crd:
         path: remote_write/crds/remotewrite.eda.nokia.com_destinations.yaml
