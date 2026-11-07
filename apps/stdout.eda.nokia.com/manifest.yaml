@@ -20,7 +20,7 @@ spec:
       - "integrations"
     settings: stdout-exporter/settings/openapi/eda_oas_stdout.eda.nokia.com_appsettings.json
     ociSpecVersion: v1.0.0
-    appImageDigest: sha256:3442eefad629f4d2ecda4c77c62180225c07fa67929713cf62a37648e39e65e5
+    appImageDigest: sha256:741ce92b4cf2589812660f00fa9dc8bac6d154a9b69ec9e7784bf988270505c7
   components:
     - crd:
         path: stdout-exporter/crds/stdout.eda.nokia.com_standardouts.yaml
