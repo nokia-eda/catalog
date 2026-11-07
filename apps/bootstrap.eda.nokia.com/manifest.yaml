@@ -19,7 +19,7 @@ spec:
       - "core"
     documentation: bootstrap/docs
     ociSpecVersion: v1.0.0
-    appImageDigest: sha256:4ed8b2e343743b2bfa08fbbba4ecc0e8467d5073315118b29df7940a5bcc23c3
+    appImageDigest: sha256:87802bea9bb39a5312c5d653d5932be9601ee52970c9289b6eb026d2726f1aa2
   supportedEndpoints:
     - "srl:24.10.*"
     - "srl:25.3.*"
