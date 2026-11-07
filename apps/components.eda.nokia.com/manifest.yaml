@@ -8,7 +8,7 @@ spec:
       - monitoring
     documentation: components/docs
     ociSpecVersion: v1.0.0
-    appImageDigest: sha256:5eab782d25884513c2e5aea3e2cef8e2a716d87f61c2ad100312b54410e38925
+    appImageDigest: sha256:c084654db71b40d5d034400a9e694c963f2076e4af374c3c3692c216bee23e48
   author: nokia
   components:
     - crd:
