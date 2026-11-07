@@ -8,7 +8,7 @@ spec:
       - security
     documentation: certchecker/docs
     ociSpecVersion: v1.0.0
-    appImageDigest: sha256:ef0845396b4c4a3312c150625b910ac5e9ba3579dacdf65a9bd62c4b2e027857
+    appImageDigest: sha256:2d1bb52e9ae57cffa06e1a82c9e9da13ec2886cf4841704198bc745ef39961e3
   author: nokia
   description: |
     CertChecker audits TLS certificates across EDA-managed nodes and EDA platform
