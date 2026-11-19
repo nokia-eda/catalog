@@ -8,7 +8,7 @@ spec:
   title: AIFabrics
   description: |
     This application provides automation resources relating to datacenter AI fabrics.
-  image: ghcr.io/nokia-eda/apps/aifabrics:v5.0.7
+  image: ghcr.io/nokia-eda/apps/aifabrics:v5.0.8
   gitReference: 1da44402c90fbeba1161ccb8ea3350ef0353843d
   gitPathPrefix: /
   author: Nokia
@@ -50,10 +50,10 @@ spec:
         api:
           expose: none
         names:
+          listKind: BackendStateList
           plural: backendstates
           singular: backendstate
           kind: BackendState
-          listKind: BackendStateList
     - script:
         path: aifabrics/intents/backend/backend_intent.py
         type: config
@@ -94,14 +94,14 @@ spec:
         path: interfaces/
   requirements:
     - appId: fabrics.eda.nokia.com
-      version: v5.0.7
+      version: v5.0.8
     - appId: protocols.eda.nokia.com
-      version: v5.0.7
+      version: v5.0.8
     - appId: qos.eda.nokia.com
-      version: v5.0.7
+      version: v5.0.8
     - appId: services.eda.nokia.com
-      version: v5.0.7
+      version: v5.0.8
     - appId: routingpolicies.eda.nokia.com
-      version: v5.0.7
+      version: v5.0.8
     - appId: interfaces.eda.nokia.com
-      version: v5.0.7
+      version: v5.0.8
