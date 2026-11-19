@@ -21,10 +21,10 @@ spec:
         path: nutanix/deps
     - container:
         name: nutanix-plugin-container
-        image: eda.nokia.com/nokia-eda/eda-connect-nutanix-plugin:v0.0.1-beta
+        image: eda.nokia.com/nokia-eda/eda-connect-nutanix-plugin:v0.0.2-beta
   description: A plugin integrating Nutanix Prism Central with Cloud Connect
   group: nutanix.eda.nokia.com
-  image: ghcr.io/nokia-eda/apps/nutanix-plugin:v0.0.1-beta
+  image: ghcr.io/nokia-eda/apps/nutanix-plugin:v0.0.2-beta
   supportedCoreVersions:
     - "v4.0.0"
   requirements:
@@ -47,10 +47,10 @@ spec:
           exportPolicy: all
           importPolicy: all
         names:
-          plural: nutanixplugininstances
           singular: nutanixplugininstance
           kind: NutanixPluginInstance
           listKind: NutanixPluginInstanceList
+          plural: nutanixplugininstances
     - script:
         path: nutanix/intents/nutanixplugininstance/config_intent.py
         trigger:
