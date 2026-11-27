@@ -7,7 +7,7 @@ spec:
   version: v1alpha1
   title: GitHub
   description: Creates GitHub workflows and issues.
-  image: ghcr.io/nokia-eda/apps/github:v1.0.0
+  image: ghcr.io/nokia-eda/apps/github:v1.0.1
   author: Nokia
   gitPathPrefix: /
   supportedCoreVersions:
@@ -35,10 +35,10 @@ spec:
           exportPolicy: all
           importPolicy: all
         names:
+          plural: githubinstances
           singular: githubinstance
           kind: GitHubInstance
           listKind: GitHubInstanceList
-          plural: githubinstances
     - crd:
         path: gh/config/crd/bases/github.eda.nokia.com_githubactions.yaml
         schema: gh/docs/openapiv3/eda_oas_github.eda.nokia.com_githubactions.json
@@ -69,10 +69,10 @@ spec:
           exportPolicy: all
           importPolicy: all
         names:
-          plural: githubissues
           singular: githubissue
           kind: GitHubIssue
           listKind: GitHubIssueList
+          plural: githubissues
     - crd:
         path: gh/config/crd/bases/github.eda.nokia.com_creategithubissues.yaml
         schema: gh/docs/openapiv3/eda_oas_github.eda.nokia.com_creategithubissues.json
@@ -112,4 +112,4 @@ spec:
   dependencies:
     - container:
         name: github-controller
-        image: ghcr.io/nokia-eda/apps/github-controller:v1.0.0
+        image: ghcr.io/nokia-eda/apps/github-controller:v1.0.1
