@@ -7,7 +7,7 @@ spec:
   version: v1alpha1
   title: OTLP Exporter
   description: Publish EDA metrics to an OpenTelemetry receiver.
-  image: ghcr.io/nokia-eda/apps/otlp-exporter:v2.0.0
+  image: ghcr.io/nokia-eda/apps/otlp-exporter:v2.0.1
   author: Nokia
   gitPathPrefix: /
   supportedCoreVersions:
@@ -20,6 +20,7 @@ spec:
       - ote/assets/logo.png
     categories:
       - "integrations"
+    settings: settings/openapi/eda_oas_otlp.eda.nokia.com_appsettings.json
     ociSpecVersion: v1.0.0
   components:
     - crd:
@@ -97,4 +98,4 @@ spec:
   dependencies:
     - container:
         name: otlp-exporter-controller
-        image: ghcr.io/nokia-eda/apps/otlp-exporter-controller:v2.0.0
+        image: ghcr.io/nokia-eda/apps/otlp-exporter-controller:v2.0.1
