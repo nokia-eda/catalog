@@ -7,7 +7,7 @@ spec:
   version: v1alpha1
   title: Gitlab
   description: Creates Gitlab pipelines and issues.
-  image: ghcr.io/nokia-eda/apps/gitlab:v1.0.0
+  image: ghcr.io/nokia-eda/apps/gitlab:v1.0.1
   author: Nokia
   gitPathPrefix: /
   supportedCoreVersions:
@@ -35,10 +35,10 @@ spec:
           exportPolicy: all
           importPolicy: all
         names:
-          plural: gitlabinstances
-          singular: gitlabinstance
           kind: GitlabInstance
           listKind: GitlabInstanceList
+          plural: gitlabinstances
+          singular: gitlabinstance
     - crd:
         path: gl/config/crd/bases/gitlab.eda.nokia.com_gitlabpipelines.yaml
         schema: gl/docs/openapiv3/eda_oas_gitlab.eda.nokia.com_gitlabpipelines.json
@@ -52,10 +52,10 @@ spec:
           exportPolicy: all
           importPolicy: all
         names:
+          plural: gitlabpipelines
           singular: gitlabpipeline
           kind: GitlabPipeline
           listKind: GitlabPipelineList
-          plural: gitlabpipelines
     - crd:
         path: gl/config/crd/bases/gitlab.eda.nokia.com_gitlabissues.yaml
         schema: gl/docs/openapiv3/eda_oas_gitlab.eda.nokia.com_gitlabissues.json
@@ -69,10 +69,10 @@ spec:
           exportPolicy: all
           importPolicy: all
         names:
+          plural: gitlabissues
           singular: gitlabissue
           kind: GitlabIssue
           listKind: GitlabIssueList
-          plural: gitlabissues
     - crd:
         path: gl/config/crd/bases/gitlab.eda.nokia.com_creategitlabissues.yaml
         schema: gl/docs/openapiv3/eda_oas_gitlab.eda.nokia.com_creategitlabissues.json
@@ -83,10 +83,10 @@ spec:
         ui:
           name: Create Gitlab Issue
         names:
-          listKind: CreateGitlabIssueList
           plural: creategitlabissues
           singular: creategitlabissue
           kind: CreateGitlabIssue
+          listKind: CreateGitlabIssueList
     - crd:
         path: gl/config/crd/bases/gitlab.eda.nokia.com_rungitlabpipelines.yaml
         schema: gl/docs/openapiv3/eda_oas_gitlab.eda.nokia.com_rungitlabpipelines.json
@@ -97,10 +97,10 @@ spec:
         ui:
           name: Run Gitlab Pipeline
         names:
-          singular: rungitlabpipeline
-          kind: RunGitlabPipeline
           listKind: RunGitlabPipelineList
           plural: rungitlabpipelines
+          singular: rungitlabpipeline
+          kind: RunGitlabPipeline
     - cr:
         path: gl/manifests/webhooks.yaml
     - cr:
@@ -112,4 +112,4 @@ spec:
   dependencies:
     - container:
         name: gitlab-controller
-        image: ghcr.io/nokia-eda/apps/gitlab-controller:v1.0.0
+        image: ghcr.io/nokia-eda/apps/gitlab-controller:v1.0.1
