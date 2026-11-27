@@ -8,8 +8,14 @@ spec:
   title: SNMP Traps
   author: Nokia
   description: Sends traps to external destinations
-  image: ghcr.io/nokia-eda/apps/snmp-traps:v2.0.0
+  image: ghcr.io/nokia-eda/apps/snmp-traps:v2.0.1
   gitPathPrefix: /
+  supportedEndpoints:
+    - "srl:0.0.0"
+    - "srl:23.7.1" # specific release
+    - "srl:23.10.*" # any release in a minor
+    - "srl:24.*" # any release in a major
+    - "sros:23.7.r1"
   supportedCoreVersions:
     - "v4.0"
   appInfo:
@@ -97,4 +103,4 @@ spec:
   dependencies:
     - container:
         name: snmp-traps-controller
-        image: ghcr.io/nokia-eda/apps/snmp-traps-controller:v2.0.0
+        image: ghcr.io/nokia-eda/apps/snmp-traps-controller:v2.0.1
