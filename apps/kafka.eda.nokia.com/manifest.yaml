@@ -3,12 +3,18 @@ kind: Manifest
 metadata:
   name: kafka-exporter
 spec:
-  image: ghcr.io/nokia-eda/apps/kafka-exporter:v5.0.0
+  image: ghcr.io/nokia-eda/apps/kafka-exporter:v5.0.1
   group: kafka.eda.nokia.com
   version: v1alpha1
   title: Kafka Exporter
   description: This application publishes alarms and state information from the network to a kafka cluster.
   author: Nokia
+  supportedEndpoints:
+    - "srl:0.0.0"
+    - "srl:23.7.1" # specific release
+    - "srl:23.10.*" # any release in a minor
+    - "srl:24.*" # any release in a major
+    - "sros:23.7.r1"
   supportedCoreVersions:
     - "v4.0"
     - "v4.0.0-0"
@@ -20,7 +26,7 @@ spec:
       - kx/assets/screenshot1.png
     categories:
       - "integrations"
-    settings: settings-openapi/eda_oas_kafka.eda.nokia.com_appsettings.json
+    settings: settings/openapi/eda_oas_kafka.eda.nokia.com_appsettings.json
     ociSpecVersion: v1.0.0
   components:
     - crd:
@@ -52,10 +58,10 @@ spec:
           exportPolicy: all
           importPolicy: all
         names:
+          listKind: ClusterProducerList
           plural: clusterproducers
           singular: clusterproducer
           kind: ClusterProducer
-          listKind: ClusterProducerList
     - cr:
         path: kx/manifests/webhooks.yaml
     - cr:
@@ -63,4 +69,4 @@ spec:
   dependencies:
     - container:
         name: kafka-exporter-controller
-        image: ghcr.io/nokia-eda/apps/kafka-exporter-controller:v5.0.0
+        image: ghcr.io/nokia-eda/apps/kafka-exporter-controller:v5.0.1
