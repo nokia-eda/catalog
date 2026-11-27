@@ -7,9 +7,15 @@ spec:
   version: v1alpha1
   title: InfluxDB Exporter
   description: Write EDA alarms or any EDB object to an InfluxDB server.
-  image: ghcr.io/nokia-eda/influxdb-exporter:v2.0.0
+  image: ghcr.io/nokia-eda/influxdb-exporter:v2.0.1
   author: Nokia
   gitPathPrefix: /
+  supportedEndpoints:
+    - "srl:0.0.0"
+    - "srl:23.7.1" # specific release
+    - "srl:23.10.*" # any release in a minor
+    - "srl:24.*" # any release in a major
+    - "sros:23.7.r1"
   supportedCoreVersions:
     - "v4.0"
   appInfo:
@@ -52,10 +58,10 @@ spec:
           exportPolicy: all
           importPolicy: all
         names:
+          singular: clusterexport
           kind: ClusterExport
           listKind: ClusterExportList
           plural: clusterexports
-          singular: clusterexport
     - crd:
         path: influx/config/crd/bases/influxdb.eda.nokia.com_servers.yaml
         schema: influx/docs/openapiv3/eda_oas_influxdb.eda.nokia.com_servers.json
@@ -86,10 +92,10 @@ spec:
           exportPolicy: all
           importPolicy: all
         names:
-          listKind: ClusterServerList
           plural: clusterservers
           singular: clusterserver
           kind: ClusterServer
+          listKind: ClusterServerList
     - cr:
         path: influx/manifests/webhooks.yaml
     - cr:
@@ -97,4 +103,4 @@ spec:
   dependencies:
     - container:
         name: influxdb-exporter-controller
-        image: ghcr.io/nokia-eda/influxdb-exporter-controller:v2.0.0
+        image: ghcr.io/nokia-eda/influxdb-exporter-controller:v2.0.1
