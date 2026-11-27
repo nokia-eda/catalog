@@ -88,3 +88,6 @@ spec:
 | `ip-address`   | `ipallocationpools.core.eda.nokia.com`                     |
 | `ip-in-subnet` | `ipinsubnetallocationpools.core.eda.nokia.com`            |
 | `subnet`       | `subnetallocationpools.core.eda.nokia.com`                |
+
+## BUILD the app
+
