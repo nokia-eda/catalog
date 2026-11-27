@@ -7,8 +7,14 @@ spec:
   version: v1alpha1
   title: Remote Write
   description: This application exports metrics to Remote Server adhering to Prometheus Remote-Write Specifications v1.0.
-  image: ghcr.io/nokia-eda/apps/remote-write:v3.0.0
+  image: ghcr.io/nokia-eda/apps/remote-write:v3.0.1
   author: Nokia
+  supportedEndpoints:
+    - "srl:0.0.0"
+    - "srl:23.7.1" # specific release
+    - "srl:23.10.*" # any release in a minor
+    - "srl:24.*" # any release in a major
+    - "sros:23.7.r1"
   supportedCoreVersions:
     - "v4.0"
   appInfo:
@@ -20,7 +26,7 @@ spec:
       - prw/assets/screenshot2.png
     categories:
       - "integrations"
-    settings: settings-openapi/eda_oas_remotewrite.eda.nokia.com_appsettings.json
+    settings: settings/openapi/eda_oas_remotewrite.eda.nokia.com_appsettings.json
     ociSpecVersion: v1.0.0
   components:
     - crd:
@@ -36,10 +42,10 @@ spec:
           exportPolicy: all
           importPolicy: all
         names:
+          listKind: DestinationList
           plural: destinations
           singular: destination
           kind: Destination
-          listKind: DestinationList
     - crd:
         path: prw/config/crd/bases/remotewrite.eda.nokia.com_clusterdestinations.yaml
         schema: prw/docs/openapiv3/eda_oas_remotewrite.eda.nokia.com_clusterdestinations.json
@@ -70,10 +76,10 @@ spec:
           exportPolicy: all
           importPolicy: all
         names:
-          listKind: ExportList
           plural: exports
           singular: export
           kind: Export
+          listKind: ExportList
     - crd:
         path: prw/config/crd/bases/remotewrite.eda.nokia.com_clusterexports.yaml
         schema: prw/docs/openapiv3/eda_oas_remotewrite.eda.nokia.com_clusterexports.json
@@ -87,10 +93,10 @@ spec:
           exportPolicy: all
           importPolicy: all
         names:
+          plural: clusterexports
           singular: clusterexport
           kind: ClusterExport
           listKind: ClusterExportList
-          plural: clusterexports
     - cr:
         path: prw/manifests/app_deployment.yaml
     - cr:
@@ -98,4 +104,4 @@ spec:
   dependencies:
     - container:
         name: remote-write-controller
-        image: ghcr.io/nokia-eda/apps/remote-write-controller:v3.0.0
+        image: ghcr.io/nokia-eda/apps/remote-write-controller:v3.0.1
