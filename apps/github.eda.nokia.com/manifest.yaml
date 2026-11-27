@@ -35,10 +35,10 @@ spec:
           exportPolicy: all
           importPolicy: all
         names:
-          plural: githubinstances
-          singular: githubinstance
           kind: GitHubInstance
           listKind: GitHubInstanceList
+          plural: githubinstances
+          singular: githubinstance
     - crd:
         path: gh/config/crd/bases/github.eda.nokia.com_githubactions.yaml
         schema: gh/docs/openapiv3/eda_oas_github.eda.nokia.com_githubactions.json
@@ -69,10 +69,10 @@ spec:
           exportPolicy: all
           importPolicy: all
         names:
+          plural: githubissues
           singular: githubissue
           kind: GitHubIssue
           listKind: GitHubIssueList
-          plural: githubissues
     - crd:
         path: gh/config/crd/bases/github.eda.nokia.com_creategithubissues.yaml
         schema: gh/docs/openapiv3/eda_oas_github.eda.nokia.com_creategithubissues.json
@@ -97,10 +97,10 @@ spec:
         ui:
           name: Run Github Workflow
         names:
-          kind: RunGithubWorkflow
           listKind: RunGithubWorkflowList
           plural: rungithubworkflows
           singular: rungithubworkflow
+          kind: RunGithubWorkflow
     - cr:
         path: gh/manifests/webhooks.yaml
     - cr:
