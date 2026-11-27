@@ -7,8 +7,14 @@ spec:
   version: v1alpha1
   title: ServiceNow
   description: This application creates ServiceNow incidents based on alarms from the network.
-  image: ghcr.io/nokia-eda/apps/service-now:v4.0.0
+  image: ghcr.io/nokia-eda/apps/service-now:v4.0.1
   author: Nokia
+  supportedEndpoints:
+    - "srl:0.0.0"
+    - "srl:23.7.1" # specific release
+    - "srl:23.10.*" # any release in a minor
+    - "srl:24.*" # any release in a major
+    - "sros:23.7.r1"
   supportedCoreVersions:
     - "v4.0"
     - "v4.0.0-0"
@@ -20,7 +26,7 @@ spec:
       - snow/assets/screenshot1.png
     categories:
       - "integrations"
-    settings: settings-openapi/eda_oas_snow.eda.nokia.com_appsettings.json
+    settings: settings/openapi/eda_oas_snow.eda.nokia.com_appsettings.json
     ociSpecVersion: v1.0.0
   components:
     - crd:
@@ -70,10 +76,10 @@ spec:
           exportPolicy: all
           importPolicy: all
         names:
+          plural: clusterincidents
           singular: clusterincident
           kind: ClusterIncident
           listKind: ClusterIncidentList
-          plural: clusterincidents
     - crd:
         path: snow/config/crd/bases/snow.eda.nokia.com_clusterinstances.yaml
         schema: snow/docs/openapiv3/eda_oas_snow.eda.nokia.com_clusterinstances.json
@@ -96,4 +102,4 @@ spec:
   dependencies:
     - container:
         name: service-now-controller
-        image: ghcr.io/nokia-eda/apps/service-now-controller:v4.0.0
+        image: ghcr.io/nokia-eda/apps/service-now-controller:v4.0.1
