@@ -1,0 +1,13 @@
+apiVersion: appstore.eda.nokia.com/v1
+kind: AppInstaller
+metadata:
+  name: networksclientprovider-nokia-install
+  namespace: eda-system
+spec:
+  operation: install
+  apps:
+    - appId: networksclientprovider.eda.nokia.com
+      catalog: eda-catalog-builtin-apps
+      version:
+        type: semver
+        value: v8.0.0
