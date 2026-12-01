@@ -8,7 +8,7 @@ spec:
   externalId: example-external-id
   heartbeatIntervalSeconds: 2
   name: vSphere-andc
-  vcsaHost: <complete this>
+  vcsaHost: https://vcenter.example:443
   vcsaTlsVerify: false
   vcsaCertificate: ""
   operationalMode: Unrestricted

@@ -6,13 +6,18 @@
 | -------------------- |-----------------------------------------|
 | **Group/Version**    | -{{ app_group }}-/-{{ app_api_version }}-   |
 | **Supported OS**     | -{{ supported_os_versions() }}-  |
-| **Catalog**          | [Nokia/catalog/service-now ][manifest] |
+| **Catalog**          | [Nokia/catalog/servicenow ][manifest] |
 | **Source Code**      | <small>coming soon</small>              |
 
 [//]: # (Note: you should fill in the hyperlink to your published manifest in your public catalog)
 [manifest]: https://docs.eda.dev/
 
-This is where the description of your app starts.
+This application creates ServiceNow incidents based on alarms from the network.
+
+/// admonition | Documentation coming soon!
+    type: info
+
+///
 
 The application provides the following components:
 
@@ -21,22 +26,11 @@ The application provides the following components:
 <div class="grid" markdown>
 <div markdown>
 
-* Resource 1
-
-</div>
-<div markdown>
-
-* Resource 2
-
-</div>
-</div>
-///
-
-/// tab | Workflows
-<div class="grid" markdown>
-<div markdown>
-
-* Workflow 1
+* [`ClusterIncident`](resources/clusterincident.md)
+* [`ClusterInstance`](resources/clusterinstance.md)
+* [`CreateIncident`](resources/createincident.md)
+* [`Incident`](resources/incident.md)
+* [`Instance`](resources/instance.md)
 
 </div>
 </div>

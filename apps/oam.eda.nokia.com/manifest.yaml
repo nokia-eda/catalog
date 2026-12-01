@@ -8,7 +8,7 @@ spec:
       - networking
     documentation: oam/docs
     ociSpecVersion: v1.0.0
-    appImageDigest: sha256:13edb5d1ab55407a9319093f403e085f7ea6577ad8bcdf3523b27b3d8bdb7c44
+    appImageDigest: sha256:5cea62baf92580e9ba36b401487b7cd6568028d5a4d783dda44fa220cedcafd3
   author: nokia
   components:
     - crd:
@@ -21,6 +21,8 @@ spec:
           category: OAM
           name: Mirror
           icon: CloudUpgrade
+          nameKey: manifest.ui.name.Mirror
+          categoryKey: manifest.ui.category.OAM
         conversionScript: oam/intents/mirror/conversion_v1.py
         names:
           kind: Mirror
@@ -65,6 +67,8 @@ spec:
         ui:
           name: Ping
           category: Troubleshooting
+          nameKey: manifest.ui.name.Ping
+          categoryKey: manifest.ui.category.Troubleshooting
         conversionScript: oam/intents/ping/conversion_v1.py
         names:
           kind: Ping
@@ -78,6 +82,8 @@ spec:
           category: OAM
           name: Thresholds
           icon: ThresholdAlarm
+          nameKey: manifest.ui.name.Thresholds
+          categoryKey: manifest.ui.category.OAM
         api:
           expose: readWrite
         conversionScript: oam/intents/threshold/conversion_v1.py
@@ -104,7 +110,8 @@ spec:
         schema: oam/openapiv3/eda_oas_oam.eda.nokia.com_techsupports.json
         workflow: true
         ui:
-          name: Tech Support
+          name: Tech support
+          nameKey: manifest.ui.name.Tech support
         ai:
           matchTags:
             - main
@@ -121,8 +128,10 @@ spec:
         path: oam/crds/oam.eda.nokia.com_traceroutes.yaml
         schema: oam/openapiv3/eda_oas_oam.eda.nokia.com_traceroutes.json
         ui:
-          name: Trace Route
+          name: Trace route
           category: Troubleshooting
+          nameKey: manifest.ui.name.Trace route
+          categoryKey: manifest.ui.category.Troubleshooting
         workflow: true
         names:
           kind: TraceRoute
@@ -131,6 +140,8 @@ spec:
           singular: traceroute
     - cr:
         path: oam/workflows/traceroute/core_v1_flowdefinition.yaml
+    - i18n:
+        path: oam/i18n/en_US.json
   dependencies:
     - file:
         path: oam/intents
@@ -138,6 +149,8 @@ spec:
         path: common/
     - file:
         path: utils/
+    - file:
+        path: core/pysrc
     - file:
         path: services/api/v2/pysrc
     - file:
@@ -148,8 +161,6 @@ spec:
         path: filters/intents/common/filterqoscommon.py
     - file:
         path: filters/intents/common/filterutils.py
-    - file:
-        path: filters/intents/common/imports.py
     - file:
         path: filters/intents/filter/conversion_v1.py
     - file:
@@ -175,35 +186,37 @@ spec:
         name: ping
   requirements:
     - appId: services.eda.nokia.com
-      version: v7.0.2
+      version: v8.0.0
     - appId: filters.eda.nokia.com
-      version: v7.0.2
+      version: v8.0.0
     - appId: interfaces.eda.nokia.com
-      version: v7.0.2
+      version: v8.0.0
     - appId: qos.eda.nokia.com
-      version: v7.0.2
+      version: v8.0.0
     - appId: topologies.eda.nokia.com
-      version: v7.0.2
+      version: v8.0.0
   description: |
     This application provides the ping workflow, along with mirroring services for interfaces, subinterfaces and ipfilters.
   gitPathPrefix: /
   gitReference: 1da44402c90fbeba1161ccb8ea3350ef0353843d
   group: oam.eda.nokia.com
-  image: ghcr.io/nokia-eda/apps/oam:v7.0.2
+  image: ghcr.io/nokia-eda/apps/oam:v8.0.0
   supportedCoreVersions:
-    - "v6.0"
+    - "v7.0"
   supportedEndpoints:
     - "srl:24.10.*"
     - "srl:25.3.*"
     - "srl:25.7.*"
     - "srl:25.10.*"
     - "srl:26.3.*"
+    - "srl:26.7.*"
+    - "srl:26.10.*"
     - "sros:24.10.r4+"
     - "sros:25.3.r2+"
     - "sros:25.7.*"
     - "sros:25.10.*"
     - "sros:26.3.*"
-    - "eos:4.33.2f:beta"
-    - "nxos:10.5.2:alpha"
+    - "sros:26.7.*"
+    - "sros:26.10.*"
   title: OAM
   version: v1

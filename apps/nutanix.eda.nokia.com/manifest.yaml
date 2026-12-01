@@ -5,14 +5,17 @@ metadata:
 spec:
   appInfo:
     categories:
+      - "Cloud Connect"
       - "integrations"
     documentation: nutanix/docs
     ociSpecVersion: v1.0.0
-    appImageDigest: sha256:5db13fffc876c7d3fc018cd0274c18af90f3623778d27d9d06bd87a36da12388
+    appImageDigest: sha256:9a072a848826a5ab34c0c3e091358383e3c8e45a32027c71b9da9cb57feb67bf
   author: nokia
   dependencies:
     - file:
         path: utils
+    - file:
+        path: core/pysrc
     - file:
         path: common
     - file:
@@ -28,12 +31,12 @@ spec:
         image: image/nutanix-plugin-container
   description: A plugin integrating Nutanix Prism Central with Cloud Connect
   group: nutanix.eda.nokia.com
-  image: ghcr.io/nokia-eda/apps/nutanix-plugin:v7.0.1
+  image: ghcr.io/nokia-eda/apps/nutanix:v8.0.0
   supportedCoreVersions:
-    - "v6.0.0"
+    - "v7.0"
   requirements:
     - appId: connect.eda.nokia.com
-      version: "v7.0.*"
+      version: "v8.0.0"
   title: Connect Nutanix Prism Operator
   version: v2
   components:
@@ -45,9 +48,11 @@ spec:
         namespaced: false
         ui:
           category: Connect
-          name: Nutanix Plugins
+          name: Nutanix plugins
           panel: system_administration
           icon: ConnectionInternal
+          nameKey: manifest.ui.name.Nutanix plugins
+          categoryKey: manifest.ui.category.Connect
         kubernetes:
           exportPolicy: all
           importPolicy: all
@@ -71,9 +76,11 @@ spec:
         schema: nutanix/openapiv3/eda_oas_nutanix.eda.nokia.com_nutanixedamanagedbridgedomains.json
         ui:
           category: Connect
-          name: Nutanix EDA Managed BridgeDomains
+          name: Nutanix EDA managed bridge domains
           panel: system_administration
           icon: ResyncAction
+          nameKey: manifest.ui.name.Nutanix EDA managed bridge domains
+          categoryKey: manifest.ui.category.Connect
         kubernetes:
           exportPolicy: all
           importPolicy: all
@@ -84,3 +91,5 @@ spec:
           singular: nutanixedamanagedbridgedomain
     - cr:
         path: nutanix/crs/cluster-role.yaml
+    - i18n:
+        path: nutanix/i18n/en_US.json

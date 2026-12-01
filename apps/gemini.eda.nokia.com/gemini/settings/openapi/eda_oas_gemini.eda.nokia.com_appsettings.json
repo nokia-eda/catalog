@@ -21,13 +21,13 @@
         "apiKey": {
           "description": "Gemini API Key.",
           "type": "string",
-          "title": "Gemini API Key",
+          "title": "Gemini API key",
           "default": "\u003cyour-gemini-api-key\u003e"
         },
         "openAIEmbeddingsKey": {
           "description": "OpenAI Embeddings API Key.",
           "type": "string",
-          "title": "OpenAI Embeddings API Key",
+          "title": "OpenAI embeddings API key",
           "default": "\u003cyour-openai-embeddings-api-key\u003e"
         }
       },

@@ -7,19 +7,20 @@ spec:
   description: A plugin integrating VMware NSX with Cloud Connect
   appInfo:
     categories:
+      - "Cloud Connect"
       - "integrations"
     documentation: nsx/docs
     ociSpecVersion: v1.0.0
-    appImageDigest: sha256:9daa9995dd73ed03c37209512a02c42b892d5856d108ffa2d39a2efee867d0bf
+    appImageDigest: sha256:028eee8348fd12ed2b7bb1b8a18771e87e6e8b3e75ccdf4de3e9e94be3454899
   group: nsx.eda.nokia.com
   version: v2
   author: Nokia
-  image: ghcr.io/nokia-eda/apps/nsx-plugin:v7.0.1
+  image: ghcr.io/nokia-eda/apps/nsx:v8.0.0
   supportedCoreVersions:
-    - "v6.0.0"
+    - "v7.0"
   requirements:
     - appId: vmware.eda.nokia.com
-      version: "v7.0.*"
+      version: "v8.0.0"
   components:
     - crd:
         api:
@@ -29,9 +30,11 @@ spec:
         namespaced: false
         ui:
           category: Connect
-          name: NSX Plugins
+          name: NSX plugins
           panel: system_administration
           icon: ConnectionInternal
+          nameKey: manifest.ui.name.NSX plugins
+          categoryKey: manifest.ui.category.Connect
         kubernetes:
           exportPolicy: all
           importPolicy: all
@@ -58,9 +61,11 @@ spec:
         schema: nsx/openapiv3/eda_oas_nsx.eda.nokia.com_nsxedamanagedbridgedomains.json
         ui:
           category: Connect
-          name: NSX Eda Managed BridgeDomains
+          name: NSX EDA managed bridge domains
           panel: system_administration
           icon: ResyncAction
+          nameKey: manifest.ui.name.NSX EDA managed bridge domains
+          categoryKey: manifest.ui.category.Connect
         names:
           kind: NSXEDAManagedBridgeDomain
           listKind: NSXEDAManagedBridgeDomainList
@@ -68,9 +73,13 @@ spec:
           singular: nsxedamanagedbridgedomain
     - cr:
         path: nsx/crs/cluster-role.yaml
+    - i18n:
+        path: nsx/i18n/en_US.json
   dependencies:
     - file:
         path: utils
+    - file:
+        path: core/pysrc
     - file:
         path: common
     - file:

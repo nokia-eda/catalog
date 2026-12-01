@@ -7,22 +7,25 @@ spec:
   version: v2
   title: Vmware Plugin Operator
   description: A plugin integrating VMware vCenter with Cloud Connect
-  image: ghcr.io/nokia-eda/apps/vmware-plugin:v7.0.1
+  image: ghcr.io/nokia-eda/apps/vmware:v8.0.0
   author: Nokia
   requirements:
     - appId: connect.eda.nokia.com
-      version: "v7.0.*"
+      version: "v8.0.0"
   supportedCoreVersions:
-    - "v6.0.0"
+    - "v7.0"
   appInfo:
     categories:
+      - "Cloud Connect"
       - "integrations"
     documentation: vmware/docs
     ociSpecVersion: v1.0.0
-    appImageDigest: sha256:dcac349d1db612362778e6ac8c249f253a450499cdfe2c1b292965aa3c6ee842
+    appImageDigest: sha256:6b488fe73f5e350372a34e66ae2354c0806d1f70a9b4c20e99aca6ef1f8f499c
   dependencies:
     - file:
         path: utils
+    - file:
+        path: core/pysrc
     - file:
         path: common
     - file:
@@ -41,9 +44,11 @@ spec:
         schema: vmware/openapiv3/eda_oas_vmware.eda.nokia.com_vmwareplugininstances.json
         ui:
           category: Connect
-          name: VMware Plugins
+          name: VMware plugins
           panel: system_administration
           icon: ConnectionInternal
+          nameKey: manifest.ui.name.VMware plugins
+          categoryKey: manifest.ui.category.Connect
         api:
           expose: readWrite
         kubernetes:
@@ -65,9 +70,11 @@ spec:
         schema: vmware/openapiv3/eda_oas_vmware.eda.nokia.com_vmwareedamanagedbridgedomains.json
         ui:
           category: Connect
-          name: VMware Eda Managed BridgeDomains
+          name: VMware EDA managed bridge domains
           panel: system_administration
           icon: ResyncAction
+          nameKey: manifest.ui.name.VMware EDA managed bridge domains
+          categoryKey: manifest.ui.category.Connect
         names:
           kind: VmwareEDAManagedBridgeDomain
           listKind: VmwareEDAManagedBridgeDomainList
@@ -82,3 +89,5 @@ spec:
         trigger:
           kind: VmwarePluginInstance
         type: config
+    - i18n:
+        path: vmware/i18n/en_US.json

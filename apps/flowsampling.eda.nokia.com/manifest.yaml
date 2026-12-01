@@ -8,13 +8,13 @@ spec:
       - networking
     documentation: flowsampling/docs
     ociSpecVersion: v1.0.0
-    appImageDigest: sha256:9d64373a0175aa5f49e4e8425dfa39726eae3f16ef676f8e9a831739cfcfbfb1
+    appImageDigest: sha256:e5ddd608e3e5e9a44624d3721bd7e82a1d062ee0743e4167ee50f52d905b2c6a
   author: nokia
   description: This application provides sampling (sflow, ipfix, etc) configuration for Network Operating Systems.
   group: flowsampling.eda.nokia.com
-  image: ghcr.io/nokia-eda/apps/flowsampling:v7.0.2
+  image: ghcr.io/nokia-eda/apps/flowsampling:v8.0.0
   supportedCoreVersions:
-    - "v6.0"
+    - "v7.0"
   title: Flow Sampling
   version: v1alpha1
   components:
@@ -24,9 +24,11 @@ spec:
         path: flowsampling/crds/flowsampling.eda.nokia.com_sflows.yaml
         schema: flowsampling/openapiv3/eda_oas_flowsampling.eda.nokia.com_sflows.json
         ui:
-          category: Flow Sampling
+          category: Flow sampling
           name: sFlow
           icon: Expand
+          nameKey: manifest.ui.name.sFlow
+          categoryKey: manifest.ui.category.Flow sampling
         names:
           kind: SFlow
           listKind: SFlowList
@@ -52,13 +54,15 @@ spec:
         trigger:
           kind: SFlowState
         type: state
+    - i18n:
+        path: flowsampling/i18n/en_US.json
   requirements:
     - appId: routing.eda.nokia.com
-      version: v7.0.2
+      version: v8.0.0
     - appId: services.eda.nokia.com
-      version: v7.0.2
+      version: v8.0.0
     - appId: bootstrap.eda.nokia.com
-      version: v7.0.2
+      version: v8.0.0
   dependencies:
     - file:
         path: flowsampling/intents
@@ -66,6 +70,8 @@ spec:
         path: common/
     - file:
         path: utils/
+    - file:
+        path: core/pysrc
     - file:
         path: routing/api/v1/pysrc
     - file:
@@ -84,10 +90,7 @@ spec:
     - "srl:25.7.*"
     - "srl:25.10.*"
     - "srl:26.3.*"
-    - "sros:24.10.r4+"
-    - "sros:25.3.r2+"
-    - "sros:25.7.*"
-    - "sros:25.10.*"
-    - "sros:26.3.*"
-    - "eos:4.33.2f:beta"
-    - "nxos:10.5.2:alpha"
+    - "srl:26.7.*"
+    - "srl:26.10.*"
+    - "eos:4.36.2f:alpha"
+    - "cumulus:5.16.5:alpha"

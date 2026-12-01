@@ -8,7 +8,7 @@ spec:
       - system
     documentation: operatingsystem/docs
     ociSpecVersion: v1.0.0
-    appImageDigest: sha256:83555a0ade72d6b5817b826d333c9f268b3c3a62ef842714c936f0db11e28966
+    appImageDigest: sha256:698ef885dc5d0d54956a1381e8c8826ba1bbfcb4a7c1caace2dfe2b4a4334e26
   author: Nokia
   components:
     - cr:
@@ -21,8 +21,10 @@ spec:
         schema: operatingsystem/openapiv3/eda_oas_os.eda.nokia.com_deployimages.json
         workflow: true
         ui:
-          name: Deploy Image
+          name: Deploy image
           category: Maintenance
+          nameKey: manifest.ui.name.Deploy image
+          categoryKey: manifest.ui.category.Maintenance
         conversionScript: operatingsystem/intents/deployimage/conversion_v1.py
         names:
           kind: DeployImage
@@ -36,8 +38,10 @@ spec:
         path: operatingsystem/crds/os.eda.nokia.com_loadimages.yaml
         schema: operatingsystem/openapiv3/eda_oas_os.eda.nokia.com_loadimages.json
         ui:
-          name: Load Image
+          name: Load image
           category: Maintenance
+          nameKey: manifest.ui.name.Load image
+          categoryKey: manifest.ui.category.Maintenance
         workflow: true
         names:
           kind: LoadImage
@@ -55,6 +59,8 @@ spec:
         ui:
           name: ZTP
           category: Maintenance
+          nameKey: manifest.ui.name.ZTP
+          categoryKey: manifest.ui.category.Maintenance
         workflow: true
         names:
           kind: ZTP
@@ -70,8 +76,10 @@ spec:
         path: operatingsystem/crds/os.eda.nokia.com_deployimagepipelines.yaml
         schema: operatingsystem/openapiv3/eda_oas_os.eda.nokia.com_deployimagepipelines.json
         ui:
-          name: Deploy Image Pipelines
+          name: Deploy image pipeline
           category: Maintenance
+          nameKey: manifest.ui.name.Deploy image pipeline
+          categoryKey: manifest.ui.category.Maintenance
         workflow: true
         names:
           kind: DeployImagePipeline
@@ -82,6 +90,8 @@ spec:
         path: operatingsystem/workflows/deployimagepipeline/core_v1_flowdefinition.yaml
     - cr:
         path: operatingsystem/pipelines/deployimage.yaml
+    - i18n:
+        path: operatingsystem/i18n/en_US.json
   dependencies:
     - file:
         path: operatingsystem/api
@@ -89,6 +99,8 @@ spec:
         path: operatingsystem/api/v1/pysrc
     - file:
         path: utils/
+    - file:
+        path: core/pysrc
     - container:
         image: image/ztp
         name: ztp
@@ -106,9 +118,9 @@ spec:
   gitPathPrefix: /
   gitReference: 1da44402c90fbeba1161ccb8ea3350ef0353843d
   group: os.eda.nokia.com
-  image: ghcr.io/nokia-eda/apps/os:v7.0.2
+  image: ghcr.io/nokia-eda/apps/os:v8.0.0
   supportedCoreVersions:
-    - "v6.0"
+    - "v7.0"
   supportedEndpoints:
     - "srl:24.10.*"
     - "srl:25.3.*"

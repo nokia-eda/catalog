@@ -3,7 +3,7 @@ apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
   annotations:
-    controller-gen.kubebuilder.io/version: v0.21.0
+    controller-gen.kubebuilder.io/version: v0.23.0
   name: producers.kafka.eda.nokia.com
 spec:
   group: kafka.eda.nokia.com
@@ -78,7 +78,7 @@ spec:
                       type: string
                     period:
                       default: 10s
-                      description: Export Period. A 1s minimum is enforced.
+                      description: Export Period. A 10s minimum is enforced.
                       type: string
                     topic:
                       description: |-
@@ -253,7 +253,7 @@ spec:
                       type: string
                     period:
                       default: 10s
-                      description: Export Period. A 1s minimum is enforced.
+                      description: Export Period. A 10s minimum is enforced.
                       type: string
                     topic:
                       description: |-

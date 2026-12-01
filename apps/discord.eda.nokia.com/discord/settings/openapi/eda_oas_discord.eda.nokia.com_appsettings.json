@@ -21,7 +21,7 @@
         "discordCPULimit": {
           "description": "Set the CPU limit for the application.",
           "type": "string",
-          "title": "CPU Limit",
+          "title": "CPU limit",
           "default": "1",
           "x-eda-nokia-com": {
             "ui-order-priority": 100
@@ -30,7 +30,7 @@
         "discordMemoryLimit": {
           "description": "Set the memory limit for the application.",
           "type": "string",
-          "title": "Memory Limit",
+          "title": "Memory limit",
           "default": "1Gi",
           "x-eda-nokia-com": {
             "ui-order-priority": 200
@@ -39,7 +39,7 @@
         "edaCredentialsSecret": {
           "description": "Name of the Secret in the EDA base namespace that holds the EDA\nservice-account credentials used by the operator's REST client.\nThe Secret MUST contain the keys \"username\", \"password\",\n\"client_id\" and \"client_secret\".",
           "type": "string",
-          "title": "EDA Credentials Secret",
+          "title": "EDA credentials secret",
           "default": "discord-eda-credentials",
           "x-eda-nokia-com": {
             "ui-order-priority": 300

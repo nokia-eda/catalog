@@ -7,11 +7,11 @@ spec:
   version: v1alpha1
   title: Gitlab
   description: Creates Gitlab pipelines and issues.
-  image: ghcr.io/nokia-eda/apps/gitlab:v7.0.2
+  image: ghcr.io/nokia-eda/apps/gitlab:v8.0.0
   author: Nokia
   gitPathPrefix: /
   supportedCoreVersions:
-    - "v6.0"
+    - "v7.0"
   appInfo:
     readme: gitlab/README.md
     documentation: gitlab/docs/
@@ -22,7 +22,7 @@ spec:
       - "integrations"
     settings: gitlab/settings/openapi/eda_oas_gitlab.eda.nokia.com_appsettings.json
     ociSpecVersion: v1.0.0
-    appImageDigest: sha256:39765358fc4c8ac25aa5a5e6d8f07c31c97042dee117258a8c57dbfb12e1ce55
+    appImageDigest: sha256:a79186923a9081ce0ab052abd39a95e7b2afbcc5f445ca702bbb17bb68de2cbc
   components:
     - crd:
         path: gitlab/crds/gitlab.eda.nokia.com_gitlabinstances.yaml
@@ -33,6 +33,8 @@ spec:
         ui:
           category: Gitlab
           name: Instance
+          nameKey: manifest.ui.name.Instance
+          categoryKey: manifest.ui.category.Gitlab
         kubernetes:
           exportPolicy: all
           importPolicy: all
@@ -49,7 +51,9 @@ spec:
           expose: readWrite
         ui:
           category: Gitlab
-          name: Cluster Instance
+          name: Cluster instance
+          nameKey: manifest.ui.name.Cluster instance
+          categoryKey: manifest.ui.category.Gitlab
         kubernetes:
           exportPolicy: all
           importPolicy: all
@@ -67,6 +71,8 @@ spec:
         ui:
           category: Gitlab
           name: Pipeline
+          nameKey: manifest.ui.name.Pipeline
+          categoryKey: manifest.ui.category.Gitlab
         kubernetes:
           exportPolicy: all
           importPolicy: all
@@ -83,7 +89,9 @@ spec:
           expose: readWrite
         ui:
           category: Gitlab
-          name: Cluster Pipeline
+          name: Cluster pipeline
+          nameKey: manifest.ui.name.Cluster pipeline
+          categoryKey: manifest.ui.category.Gitlab
         kubernetes:
           exportPolicy: all
           importPolicy: all
@@ -101,6 +109,8 @@ spec:
         ui:
           category: Gitlab
           name: Issue
+          nameKey: manifest.ui.name.Issue
+          categoryKey: manifest.ui.category.Gitlab
         kubernetes:
           exportPolicy: all
           importPolicy: all
@@ -117,7 +127,9 @@ spec:
           expose: readWrite
         ui:
           category: Gitlab
-          name: Cluster Issue
+          name: Cluster issue
+          nameKey: manifest.ui.name.Cluster issue
+          categoryKey: manifest.ui.category.Gitlab
         kubernetes:
           exportPolicy: all
           importPolicy: all
@@ -134,7 +146,8 @@ spec:
         api:
           expose: readWrite
         ui:
-          name: Create Gitlab Issue
+          name: Create gitlab issue
+          nameKey: manifest.ui.name.Create gitlab issue
         names:
           kind: CreateGitlabIssue
           listKind: CreateGitlabIssueList
@@ -148,20 +161,25 @@ spec:
         api:
           expose: readWrite
         ui:
-          name: Run Gitlab Pipeline
+          name: Run gitlab pipeline
+          nameKey: manifest.ui.name.Run gitlab pipeline
         names:
           kind: RunGitlabPipeline
           listKind: RunGitlabPipelineList
           plural: rungitlabpipelines
           singular: rungitlabpipeline
     - cr:
+        path: gitlab/operators/controller/config/service.yaml
+    - cr:
         path: gitlab/manifests/webhooks.yaml
     - cr:
-        path: gitlab/manifests/deployment.yaml
+        path: gitlab/operators/controller/config/deployment.yaml
     - cr:
         path: gitlab/workflows/create-gitlab-issue/core_v1_flowdefinition.yaml
     - cr:
         path: gitlab/workflows/run-gitlab-pipeline/core_v1_flowdefinition.yaml
+    - i18n:
+        path: gitlab/i18n/en_US.json
   dependencies:
     - container:
         name: gitlab-controller

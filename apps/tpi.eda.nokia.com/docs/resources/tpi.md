@@ -28,7 +28,7 @@ The first sheet in the workbook is named `METADATA` and contains workbook-level 
 | `eda-instance` | Fully qualified domain name of the EDA cluster | No |
 | `eda-version` | EDA release version | No |
 | `eda-transaction-description` | Optional EDA transaction description used on import. Always empty on export. | No |
-| `tpi-app-version` | TPI application version used when the workbook was exported | No |
+| `tpi-app-version` | App Store installed TPI version at export (`appstore.eda.nokia.com/version-value` on Manifest `tpi.eda.nokia.com`). Empty if undiscovered. | No |
 | `export-timestamp` | ISO 8601 timestamp when the TPI was exported | No |
 | `tpifilter-name` | Name of the TPIFilter resource used during export | No |
 | `tpifilter-spec` | JSON serialization of the TPIFilter `spec` used during export | No |
@@ -38,7 +38,7 @@ The first sheet in the workbook is named `METADATA` and contains workbook-level 
 
 /// note
 
-**On export**, every property is always written, but a value may be empty when the source is absent (for example, `tpifilter-name`/`tpifilter-spec` when no `TPIFilter` is configured, or `eda-instance`/`eda-version` when they cannot be discovered).
+**On export**, every property is always written, but a value may be empty when the source is absent (for example, `tpifilter-name`/`tpifilter-spec` when no `TPIFilter` is configured, or `eda-instance`/`eda-version`/`tpi-app-version` when they cannot be discovered).
 
 **On import**, `eda-transaction-description` is used as the EDA transaction description when set; other non-required properties are ignored.
 ///
@@ -57,13 +57,13 @@ Sheet names follow the pattern: `plural(-apigroup)?(~n)?`
 TPI uses whatever plural the active schema carries: bundled OpenAPI files encode it explicitly. When **TPIExport** discovers schemas from the cluster (EDA), that plural comes from each CRD's `spec.names.plural`, so it matches the Kubernetes API (e.g. Kind `UdpProxy` → `udpproxies`, not `udpproxys`). If no CRD entry is found for a kind, discovery may still fall back to lowercased Kind plus `s`.
 ///
 
-Excel caps worksheet tab names at 31 characters. When an exported name would exceed that (for example, the plural plus an `apigroup` that distinguishes two kinds with the same plural), export shortens the tab label automatically so the file stays valid. The `apigroup` is trimmed first; only when even the plural on its own would not fit is the plural itself hard-truncated to 31 characters (and the `apigroup` dropped).
+Excel caps worksheet tab names at 31 characters. When an exported name would exceed that (for example, the plural plus an `apigroup` that distinguishes two kinds with the same plural), **TPIExport** shortens the tab label automatically so the file stays valid. The `apigroup` is trimmed first; only when even the plural on its own would not fit is the plural itself hard-truncated to 31 characters (and the `apigroup` dropped).
 
 | Component | Presence | Description |
 |-----------|----------|-------------|
 | `plural` | Always | The API resource plural used by the schema (e.g., `virtualnetworks`) |
 | `apigroup` | When the plural is shared | The API group string up to but not including the first `.`; if the group contains no `.`, the full API group is used. For example `core` from `core.eda.nokia.com`, `anomalies` from `anomalies.eda.nokia.com` |
-| `~n` | Rare | If the assembled `plural[-apigroup]` name (after any 31-character trimming) is already taken by another sheet, `~2`, `~3`, … are tried in order until the tab name is unique. This happens when two kinds share the same plural and the same `apigroup`, and also when export continues a resource type onto another sheet because the next object would pass the last row of the sheet. |
+| `~n` | Rare | If the assembled `plural[-apigroup]` name (after any 31-character trimming) is already taken by another sheet, `~2`, `~3`, … are tried in order until the tab name is unique. This can happen for two distinct kinds that share the same plural **and** the same `apigroup` (e.g. two API groups whose first dotted segment is identical). The same suffix is used when one kind is split across tabs because it would exceed 1,000,000 data rows (see below). |
 
 **Examples:**
 
@@ -71,14 +71,17 @@ Excel caps worksheet tab names at 31 characters. When an exported name would exc
 - `mtus-anomalies` and `mtus-interfaces` -- MTU types from `anomalies.eda.nokia.com` and from `interfaces.eda.nokia.com`
 - `policydeployments-routingpolici` -- plural **`policydeployments`** is unchanged; only the segment after the hyphen (from an API group such as **`routingpolicies.…`**) is shortened so the tab stays within 31 characters.
 - `policydeployments-routingpoli~2` -- same full plural again; when another sheet already uses `policydeployments-routingpolici`, the segment after the hyphen is shortened a bit further to leave room for `~2`, `~3`, … so the two tabs stay distinct.
-- `bridgedomains~2` -- continuation of `bridgedomains` after that sheet reached its last row.
-
-**Row limit.** A worksheet holds at most 1,048,576 rows. When the next object would pass that last row, export opens another worksheet for the same resource type and names it with the next free `~n` suffix. The object stays on one sheet: if the remaining rows cannot hold it, the whole object moves to the next sheet. Every continued sheet repeats the same `Kind (group)` title in cell A1, so import reads it like the first sheet. Import errors name the worksheet that holds the object.
 
 /// note
 
-Sheet names are indicative. Authoritative data is stored within the first few rows of the sheet itself.
+Sheet names are indicative. Authoritative data is stored within the first few rows of the sheet itself. Continuation tabs from a row-limit split repeat the same `Kind (apigroup)` title.
 ///
+
+### Sheets larger than 1,000,000 data rows
+
+Excel worksheets cannot hold an unbounded number of rows. The header block (title, description, and column headers) is not counted. On a sheet whose header is 8 rows, row 9 is data row 1. When writing a kind would pass 1,000,000 data rows, **TPIExport** continues that kind on another tab (`~2`, `~3`, …), each capped at 1,000,000 data rows.
+
+The split keeps each resource on one tab. A resource that fits on an empty tab but not on the current one starts the next tab. Export stops when one resource's own rows exceed the cap, so no tab is written past 1,000,000 data rows. Import reads each tab of the kind back into its resources.
 
 ### Sheet layout
 
@@ -383,7 +386,7 @@ Type validation (e.g., text in an integer field) cannot be performed via conditi
 
 Where possible, there are data-validation rules that help to fill the TPI correctly (e.g., drop-down lists for enumerated values, min/max on integers, length on strings, and schema patterns on strings). However, these are not exhaustive and cannot cover all schema constraints.
 
-A string column with a schema `pattern` uses a custom rule. Excel with `REGEXTEST` (current Microsoft 365 and recent desktop Excel) rejects a value that does not match that pattern. The pattern text is stored on a hidden sheet, and the column is formatted as text so values such as `49.0001.0000.0000.0002` stay as entered. LibreOffice Calc and Excel without `REGEXTEST` accept the cell. The workbook opens without a `#NAME?` error, and those clients do not enforce the pattern. Import and EDA still check it. Columns under `.status` are not checked in the workbook.
+A string column with a schema `pattern` uses a custom rule. Excel with `REGEXTEST` (current Microsoft 365 and recent desktop Excel) rejects a value that does not match that pattern. The pattern text is stored on a hidden sheet, and the column is formatted as text so values such as `49.0001.0000.0000.0002` stay as entered. LibreOffice Calc and Excel without `REGEXTEST` accept the cell. The workbook opens without a `#NAME?` error, and those clients do not enforce the pattern. Import and EDA still check it. Columns under `.status` are not checked in the workbook. `ignorePattern` in the `tpi-config` ConfigMap disables the Excel check for listed columns; the shipped ConfigMap has no such entries.
 
 When a value fails a numeric or length rule, Excel shows a Stop alert whose message names the constraint (for example `Please enter an integer between 10 and 100.`). That phrasing matches the input prompt and the column-header comment. A pattern mismatch shows `Please enter a value that matches the pattern for this column.` The column comment and the input prompt still include the pattern text.
 

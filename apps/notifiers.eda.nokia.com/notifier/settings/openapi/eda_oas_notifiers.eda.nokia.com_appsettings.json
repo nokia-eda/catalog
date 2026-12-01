@@ -21,7 +21,7 @@
         "notifierCPULimit": {
           "description": "Set the maximum CPU limit for the notifier.",
           "type": "string",
-          "title": "CPU Limit",
+          "title": "CPU limit",
           "default": "1",
           "x-eda-nokia-com": {
             "ui-order-priority": 100
@@ -30,7 +30,7 @@
         "notifierMemoryLimit": {
           "description": "Set the maximum memory limit for the notifier.",
           "type": "string",
-          "title": "Memory Limit",
+          "title": "Memory limit",
           "default": "1Gi",
           "x-eda-nokia-com": {
             "ui-order-priority": 200
@@ -39,7 +39,7 @@
         "notifierProxyConfig": {
           "description": "A configMap with the proxy configuration for the notifier.\nExpected to include the keys HTTP_PROXY, HTTPS_PROXY and NO_PROXY.",
           "type": "string",
-          "title": "Proxy Config",
+          "title": "Proxy config",
           "default": "proxy-config",
           "x-eda-nokia-com": {
             "ui-order-priority": 300

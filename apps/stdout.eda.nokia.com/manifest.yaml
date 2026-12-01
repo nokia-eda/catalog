@@ -7,30 +7,32 @@ spec:
   version: v1alpha1
   title: Standard Out Exporter
   description: EDA APP that writes network and EDA data to stdout.
-  image: ghcr.io/nokia-eda/apps/stdout:v7.0.2
+  image: ghcr.io/nokia-eda/apps/stdout:v8.0.0
   author: Nokia
   gitPathPrefix: /
   supportedCoreVersions:
-    - "v6.0"
+    - "v7.0"
   appInfo:
-    readme: stdout-exporter/README.md
-    documentation: stdout-exporter/docs
+    readme: stdoutexporter/README.md
+    documentation: stdoutexporter/docs
     license: LICENSE
     categories:
       - "integrations"
-    settings: stdout-exporter/settings/openapi/eda_oas_stdout.eda.nokia.com_appsettings.json
+    settings: stdoutexporter/settings/openapi/eda_oas_stdout.eda.nokia.com_appsettings.json
     ociSpecVersion: v1.0.0
-    appImageDigest: sha256:741ce92b4cf2589812660f00fa9dc8bac6d154a9b69ec9e7784bf988270505c7
+    appImageDigest: sha256:0ae1ae83f8b7889b2a797660923ec9434129f16189ecabe46f9494ee91616447
   components:
     - crd:
-        path: stdout-exporter/crds/stdout.eda.nokia.com_standardouts.yaml
-        schema: stdout-exporter/openapiv3/eda_oas_stdout.eda.nokia.com_standardouts.json
+        path: stdoutexporter/crds/stdout.eda.nokia.com_standardouts.yaml
+        schema: stdoutexporter/openapiv3/eda_oas_stdout.eda.nokia.com_standardouts.json
         namespaced: true
         api:
           expose: readWrite
         ui:
-          category: Standard Out Exporter
-          name: Standard Out
+          category: Standard out exporter
+          name: Standard out
+          nameKey: manifest.ui.name.Standard out
+          categoryKey: manifest.ui.category.Standard out exporter
         kubernetes:
           exportPolicy: all
           importPolicy: all
@@ -40,14 +42,16 @@ spec:
           plural: standardouts
           singular: standardout
     - crd:
-        path: stdout-exporter/crds/stdout.eda.nokia.com_clusterstandardouts.yaml
-        schema: stdout-exporter/openapiv3/eda_oas_stdout.eda.nokia.com_clusterstandardouts.json
+        path: stdoutexporter/crds/stdout.eda.nokia.com_clusterstandardouts.yaml
+        schema: stdoutexporter/openapiv3/eda_oas_stdout.eda.nokia.com_clusterstandardouts.json
         namespaced: false
         api:
           expose: readWrite
         ui:
-          category: Standard Out Exporter
-          name: Cluster Standard Out
+          category: Standard out exporter
+          name: Cluster standard out
+          nameKey: manifest.ui.name.Cluster standard out
+          categoryKey: manifest.ui.category.Standard out exporter
         kubernetes:
           exportPolicy: all
           importPolicy: all
@@ -57,12 +61,16 @@ spec:
           plural: clusterstandardouts
           singular: clusterstandardout
     - cr:
-        path: stdout-exporter/manifests/webhooks.yaml
+        path: stdoutexporter/operators/controller/config/service.yaml
     - cr:
-        path: stdout-exporter/manifests/deployment.yaml
+        path: stdoutexporter/manifests/webhooks.yaml
+    - cr:
+        path: stdoutexporter/operators/controller/config/deployment.yaml
+    - i18n:
+        path: stdoutexporter/i18n/en_US.json
   dependencies:
     - container:
         name: stdout-exporter-controller
         image: image/stdout-exporter-controller
     - file:
-        path: stdout-exporter/api
+        path: stdoutexporter/api

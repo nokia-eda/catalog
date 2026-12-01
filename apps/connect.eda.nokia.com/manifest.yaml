@@ -9,20 +9,21 @@ spec:
   author: Nokia
   appInfo:
     categories:
+      - "Cloud Connect"
       - "integrations"
     documentation: connect/docs
     settings: connect/settings/openapi/eda_oas_connect.eda.nokia.com_appsettings.json
     ociSpecVersion: v1.0.0
-    appImageDigest: sha256:4da86dc6b2685799a290bff3ababd92161230993a18028764f1f6811143c0841
+    appImageDigest: sha256:cae0d44a0aa10e3c266fcccc7520e9ee7a92f36b1ecf3328ae986bc3123e2a11
   description: Cloud Connect bridges the hypervisor world with the fabric world, allowing automatic fabric configuration based on the state of the cloud environment.
-  image: ghcr.io/nokia-eda/apps/connect:v7.0.1
+  image: ghcr.io/nokia-eda/apps/connect:v8.0.0
   supportedCoreVersions:
-    - "v6.0.0"
+    - "v7.0"
   requirements:
     - appId: interfaces.eda.nokia.com
-      version: "v7.0.*"
+      version: "v8.0.0"
     - appId: services.eda.nokia.com
-      version: "v7.0.*"
+      version: "v8.0.0"
   components:
     - crd:
         api:
@@ -31,9 +32,11 @@ spec:
         schema: connect/openapiv3/eda_oas_connect.eda.nokia.com_connectinterfaces.json
         ui:
           category: Connect
-          name: Connect Interfaces
+          name: Connect interfaces
           panel: system_administration
           icon: ShowConnection
+          nameKey: manifest.ui.name.Connect interfaces
+          categoryKey: manifest.ui.category.Connect
         kubernetes:
           exportPolicy: all
           importPolicy: all
@@ -50,9 +53,11 @@ spec:
         schema: connect/openapiv3/eda_oas_connect.eda.nokia.com_connectaudits.json
         ui:
           category: Connect
-          name: Connect Audits
+          name: Connect audits
           panel: system_administration
           icon: Audit
+          nameKey: manifest.ui.name.Connect audits
+          categoryKey: manifest.ui.category.Connect
         kubernetes:
           exportPolicy: all
           importPolicy: all
@@ -69,9 +74,11 @@ spec:
         schema: connect/openapiv3/eda_oas_connect.eda.nokia.com_connectplugins.json
         ui:
           category: Connect
-          name: Connect Plugins
+          name: Connect plugins
           panel: system_administration
           icon: Plugin
+          nameKey: manifest.ui.name.Connect plugins
+          categoryKey: manifest.ui.category.Connect
         kubernetes:
           exportPolicy: all
           importPolicy: all
@@ -121,9 +128,13 @@ spec:
         path: connect/operators/eda-connect-plugin-controller/config/rbac/leader_election_role_binding.yaml
     - cr:
         path: connect/connect-plugin-cluster-role.yaml
+    - i18n:
+        path: connect/i18n/en_US.json
   dependencies:
     - file:
         path: utils
+    - file:
+        path: core/pysrc
     - file:
         path: common
     - file:

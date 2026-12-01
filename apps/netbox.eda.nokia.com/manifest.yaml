@@ -7,7 +7,7 @@ spec:
   version: v1alpha1
   title: NetBox
   description: Create EDA allocations from NetBox.
-  image: ghcr.io/nokia-eda/apps/netbox:v7.0.2
+  image: ghcr.io/nokia-eda/apps/netbox:v8.0.0
   author: Nokia
   gitPathPrefix: /
   supportedEndpoints:
@@ -24,7 +24,7 @@ spec:
     - "eos:4.33.2f:beta"
     - "nxos:10.5.2:alpha"
   supportedCoreVersions:
-    - "v6.0"
+    - "v7.0"
   appInfo:
     readme: netbox/README.md
     documentation: netbox/docs
@@ -35,7 +35,7 @@ spec:
       - "integrations"
     settings: netbox/settings/openapi/eda_oas_netbox.eda.nokia.com_appsettings.json
     ociSpecVersion: v1.0.0
-    appImageDigest: sha256:fdb2f6d765f22331515747f2bad7908b4a23d7680bd367387f9395c34e6b2d47
+    appImageDigest: sha256:256681092d9b05da060250f49049f1325ae08fa3f849a7baec1fb998c668aa55
   components:
     - crd:
         path: netbox/crds/netbox.eda.nokia.com_allocations.yaml
@@ -46,6 +46,8 @@ spec:
         ui:
           category: NetBox
           name: Allocation
+          nameKey: manifest.ui.name.Allocation
+          categoryKey: manifest.ui.category.NetBox
         kubernetes:
           exportPolicy: all
           importPolicy: all
@@ -63,6 +65,8 @@ spec:
         ui:
           category: NetBox
           name: Instance
+          nameKey: manifest.ui.name.Instance
+          categoryKey: manifest.ui.category.NetBox
         kubernetes:
           exportPolicy: all
           importPolicy: all
@@ -79,8 +83,10 @@ spec:
         api:
           expose: readWrite
         ui:
-          name: Apply Allocation
+          name: Apply allocation
           category: NetBox
+          nameKey: manifest.ui.name.Apply allocation
+          categoryKey: manifest.ui.category.NetBox
         names:
           kind: ApplyAllocation
           listKind: ApplyAllocationList
@@ -94,8 +100,10 @@ spec:
         api:
           expose: readWrite
         ui:
-          name: Apply Topology
+          name: Apply topology
           category: NetBox
+          nameKey: manifest.ui.name.Apply topology
+          categoryKey: manifest.ui.category.NetBox
         names:
           kind: ApplyTopology
           listKind: ApplyTopologyList
@@ -106,12 +114,14 @@ spec:
     - cr:
         path: netbox/workflows/applytopology/core_v1_flowdefinition.yaml
     - cr:
-        path: netbox/manifests/deployment.yaml
+        path: netbox/operators/controller/config/deployment.yaml
     - cr:
         path: netbox/alarms/alarms.yaml
+    - i18n:
+        path: netbox/i18n/en_US.json
   requirements:
     - appId: topologies.eda.nokia.com
-      version: v7.0.2
+      version: v8.0.0
   dependencies:
     - container:
         name: netboxcontroller

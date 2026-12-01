@@ -10,7 +10,7 @@ spec:
     This application provides interface configuration and state for various Network Operating Systems.
 
     It also supports alarming driven by interface operational state and the population of a normalized table to support queries across supported endpoints.
-  image: ghcr.io/nokia-eda/apps/interfaces:v7.0.2
+  image: ghcr.io/nokia-eda/apps/interfaces:v8.0.0
   author: Nokia
   gitReference: 1da44402c90fbeba1161ccb8ea3350ef0353843d
   gitPathPrefix: /
@@ -20,22 +20,27 @@ spec:
     - "srl:25.7.*"
     - "srl:25.10.*"
     - "srl:26.3.*"
+    - "srl:26.7.*"
+    - "srl:26.10.*"
     - "sros:24.10.r4+"
     - "sros:25.3.r2+"
     - "sros:25.7.*"
     - "sros:25.10.*"
     - "sros:26.3.*"
-    - "eos:4.33.2f:beta"
+    - "sros:26.7.*"
+    - "sros:26.10.*"
+    - "eos:4.36.2f:beta"
+    - "cumulus:5.16.5:beta"
+    - "junos:26.2r1:alpha"
     - "nxos:10.5.2:alpha"
   supportedCoreVersions:
-    - "v6.0"
+    - "v7.0"
   appInfo:
     categories:
       - "networking"
-      - "monitoring"
     documentation: interfaces/docs
     ociSpecVersion: v1.0.0
-    appImageDigest: sha256:90b14e20c7cb45ddfb8faafd10bd6557904d7596026c65cc200ccf1b6333e480
+    appImageDigest: sha256:5400af7cd23d8e8132548a6f2ff0067f9170281ee2bb42cbdc42b52df5ad70ea
   components:
     - crd:
         path: interfaces/crds/interfaces.eda.nokia.com_interfaces.yaml
@@ -46,8 +51,12 @@ spec:
           category: Topology
           name: Interfaces
           icon: LinkAggregation
+          dashlets: interfaces/ui/interfaces_summary.json
+          nameKey: manifest.ui.name.Interfaces
+          categoryKey: manifest.ui.category.Topology
         kubernetes:
           exportPolicy: all # needed for connect controllers
+          importPolicy: spec # needed for connect controllers
         conversionScript: interfaces/intents/interface/conversion_v1.py
         names:
           kind: Interface
@@ -63,6 +72,8 @@ spec:
           category: Topology
           name: Breakouts
           icon: SplitLtr
+          nameKey: manifest.ui.name.Breakouts
+          categoryKey: manifest.ui.category.Topology
         kubernetes:
           exportPolicy: all # needed for connect controllers
         conversionScript: interfaces/intents/breakout/conversion_v1.py
@@ -108,8 +119,10 @@ spec:
           matchTags:
             - netops
         ui:
-          name: Check Interfaces
+          name: Check interfaces
           category: Troubleshooting
+          nameKey: manifest.ui.name.Check interfaces
+          categoryKey: manifest.ui.category.Troubleshooting
         conversionScript: interfaces/intents/checkinterfaces/conversion_v1.py
         names:
           kind: CheckInterfaces
@@ -132,6 +145,8 @@ spec:
           listKind: AnalyzeAlarmList
           plural: analyzealarms
           singular: analyzealarm
+    - i18n:
+        path: interfaces/i18n/en_US.json
   dependencies:
     - file:
         path: interfaces/intents
@@ -143,6 +158,8 @@ spec:
         path: interfaces/alarms/pysrc
     - file:
         path: interfaces/api
+    - file:
+        path: interfaces/ui
     - file:
         path: interfaces/api/v1/pysrc
     - file:

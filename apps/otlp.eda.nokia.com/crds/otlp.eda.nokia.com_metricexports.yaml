@@ -3,7 +3,7 @@ apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
   annotations:
-    controller-gen.kubebuilder.io/version: v0.21.0
+    controller-gen.kubebuilder.io/version: v0.23.0
   name: metricexports.otlp.eda.nokia.com
 spec:
   group: otlp.eda.nokia.com
@@ -98,6 +98,9 @@ spec:
                           name:
                             description: The name of the field.
                             type: string
+                          regex:
+                            description: A regular expression to match the field name.
+                            type: string
                           type:
                             default: Gauge
                             description: The type of the field.
@@ -108,6 +111,7 @@ spec:
                         type: object
                       type: array
                     interval:
+                      default: 5s
                       description: Period defines the frequency at which the metric
                         is polled.
                       type: string
@@ -128,7 +132,8 @@ spec:
                         type: object
                       type: array
                     metricName:
-                      description: Regex and replacement for renaming the metric name.
+                      description: Separator for building the metric name, and regex
+                        and replacement for renaming it.
                       properties:
                         regex:
                           description: Regular expression for the metric name transformation.
@@ -136,6 +141,17 @@ spec:
                         replacement:
                           description: Replacement string for the transformed metric
                             name.
+                          type: string
+                        separator:
+                          default: _
+                          description: |-
+                            Separator used to join the state DB path segments and field name into
+                            the metric name. "_" (default) keeps names identifier-safe;
+                            "." follows OpenTelemetry semantic-convention namespacing.
+                            Dashes, colons and commas within a segment or field name always become "_".
+                          enum:
+                          - _
+                          - .
                           type: string
                       type: object
                     mode:

@@ -8,7 +8,7 @@ spec:
   title: Routing
   description: |
     This application provides underlay routing resources for various Network Operating Systems.
-  image: ghcr.io/nokia-eda/apps/routing:v7.0.2
+  image: ghcr.io/nokia-eda/apps/routing:v8.0.0
   gitReference: 1da44402c90fbeba1161ccb8ea3350ef0353843d
   gitPathPrefix: /
   author: Nokia
@@ -17,40 +17,53 @@ spec:
     categories:
       - "networking"
     ociSpecVersion: v1.0.0
-    appImageDigest: sha256:9a1b6be902e1d0801f910e6a3a2fa352be61b89ad25243466e82544621178224
+    appImageDigest: sha256:f4e4f756a83b7b8b7904faea8d2eacd3386034cdf15cbae2f8f40dba2ad0e466
   supportedEndpoints:
     - "srl:24.10.*"
     - "srl:25.3.*"
     - "srl:25.7.*"
     - "srl:25.10.*"
     - "srl:26.3.*"
+    - "srl:26.7.*"
+    - "srl:26.10.*"
     - "sros:24.10.r4+"
     - "sros:25.3.r2+"
     - "sros:25.7.*"
     - "sros:25.10.*"
     - "sros:26.3.*"
-    - "eos:4.33.2f:beta"
+    - "sros:26.7.*"
+    - "sros:26.10.*"
+    - "eos:4.36.2f:beta"
+    - "cumulus:5.16.5:beta"
+    - "junos:26.2r1:alpha"
     - "nxos:10.5.2:alpha"
   supportedCoreVersions:
-    - "v6.0"
+    - "v7.0"
   components:
     - view:
         path: routing/ui/defaultinterface_dashboard.json
         ui:
-          category: Underlay Routing
-          name: Default Interfaces
+          category: Underlay routing
+          name: Default interfaces
+          nameKey: manifest.ui.name.Default interfaces
+          categoryKey: manifest.ui.category.Underlay routing
     - view:
         path: routing/ui/defaultrouter_dashboard.json
         ui:
-          category: Underlay Routing
-          name: Default Routers
+          category: Underlay routing
+          name: Default routers
+          nameKey: manifest.ui.name.Default routers
+          categoryKey: manifest.ui.category.Underlay routing
     - crd:
         path: routing/crds/routing.eda.nokia.com_defaultinterfaces.yaml
         schema: routing/openapiv3/eda_oas_routing.eda.nokia.com_defaultinterfaces.json
         ui:
-          category: Underlay Routing
-          name: Default Interfaces
+          category: Underlay routing
+          name: Default interfaces
           icon: Interface
+          dashlets: routing/ui/defaultinterfaces_summary.json
+          nameKey: manifest.ui.name.Default interfaces
+          categoryKey: manifest.ui.category.Underlay routing
         api:
           expose: readWrite
         conversionScript: routing/intents/defaultinterface/conversion_v1.py
@@ -74,9 +87,12 @@ spec:
         path: routing/crds/routing.eda.nokia.com_defaultrouters.yaml
         schema: routing/openapiv3/eda_oas_routing.eda.nokia.com_defaultrouters.json
         ui:
-          category: Underlay Routing
-          name: Default Routers
+          category: Underlay routing
+          name: Default routers
           icon: Router
+          dashlets: routing/ui/defaultrouters_summary.json
+          nameKey: manifest.ui.name.Default routers
+          categoryKey: manifest.ui.category.Underlay routing
         api:
           expose: readWrite
         conversionScript: routing/intents/defaultrouter/conversion_v1.py
@@ -103,6 +119,8 @@ spec:
           category: Maintenance
           name: Drains
           icon: Steering
+          nameKey: manifest.ui.name.Drains
+          categoryKey: manifest.ui.category.Maintenance
         api:
           expose: readWrite
         conversionScript: routing/intents/drain/conversion_v1.py
@@ -126,9 +144,12 @@ spec:
         path: routing/crds/routing.eda.nokia.com_systeminterfaces.yaml
         schema: routing/openapiv3/eda_oas_routing.eda.nokia.com_systeminterfaces.json
         ui:
-          category: Underlay Routing
-          name: System Interfaces
+          category: Underlay routing
+          name: System interfaces
           icon: Interface
+          dashlets: routing/ui/systeminterfaces_summary.json
+          nameKey: manifest.ui.name.System interfaces
+          categoryKey: manifest.ui.category.Underlay routing
         api:
           expose: readWrite
         conversionScript: routing/intents/systeminterface/conversion_v1.py
@@ -204,8 +225,10 @@ spec:
         schema: routing/openapiv3/eda_oas_routing.eda.nokia.com_routelookups.json
         workflow: true
         ui:
-          name: Route Lookup
+          name: Route lookup
           category: Troubleshooting
+          nameKey: manifest.ui.name.Route lookup
+          categoryKey: manifest.ui.category.Troubleshooting
         ai:
           matchTags:
             - netops
@@ -223,8 +246,10 @@ spec:
         schema: routing/openapiv3/eda_oas_routing.eda.nokia.com_routetraces.json
         workflow: true
         ui:
-          name: Route Trace
+          name: Route trace
           category: Troubleshooting
+          nameKey: manifest.ui.name.Route trace
+          categoryKey: manifest.ui.category.Troubleshooting
         ai:
           matchTags:
             - netops
@@ -242,8 +267,10 @@ spec:
         schema: routing/openapiv3/eda_oas_routing.eda.nokia.com_attachmentlookups.json
         workflow: true
         ui:
-          name: Attachment Lookup
+          name: Attachment lookup
           category: Troubleshooting
+          nameKey: manifest.ui.name.Attachment lookup
+          categoryKey: manifest.ui.category.Troubleshooting
         ai:
           matchTags:
             - netops
@@ -261,8 +288,10 @@ spec:
         schema: routing/openapiv3/eda_oas_routing.eda.nokia.com_systempings.json
         workflow: true
         ui:
-          name: System Ping
+          name: System ping
           category: Troubleshooting
+          nameKey: manifest.ui.name.System ping
+          categoryKey: manifest.ui.category.Troubleshooting
         conversionScript: routing/intents/systemping/conversion_v1.py
         names:
           kind: SystemPing
@@ -277,8 +306,12 @@ spec:
         path: routing/crds/routing.eda.nokia.com_defaultloopbackinterfaces.yaml
         schema: routing/openapiv3/eda_oas_routing.eda.nokia.com_defaultloopbackinterfaces.json
         ui:
-          category: Underlay Routing
-          name: Loopback Interfaces
+          category: Underlay routing
+          name: Loopback interfaces
+          icon: PortVirtual
+          dashlets: routing/ui/defaultloopbackinterfaces_summary.json
+          nameKey: manifest.ui.name.Loopback interfaces
+          categoryKey: manifest.ui.category.Underlay routing
         names:
           kind: DefaultLoopbackInterface
           listKind: DefaultLoopbackInterfaceList
@@ -304,6 +337,8 @@ spec:
         type: state
         trigger:
           kind: DefaultLoopbackInterfaceState
+    - i18n:
+        path: routing/i18n/en_US.json
   dependencies:
     - file:
         path: routing/intents
@@ -320,11 +355,21 @@ spec:
     - file:
         path: utils/
     - file:
+        path: core/pysrc
+    - file:
         path: interfaces/api/v1/pysrc
     - file:
         path: routing/alarms/pysrc
     - file:
+        path: routing/ui
+    - file:
         path: routing/api/v1/pysrc
+    - file:
+        path: mpls/api
+    - file:
+        path: mpls/api/v1alpha1/pysrc
+    - file:
+        path: protocols/api/v2/pysrc
     - container:
         image: image/routelookup
         name: routelookup
@@ -339,4 +384,4 @@ spec:
         name: routetrace
   requirements:
     - appId: interfaces.eda.nokia.com
-      version: v7.0.2
+      version: v8.0.0

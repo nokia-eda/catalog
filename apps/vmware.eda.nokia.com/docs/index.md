@@ -2,22 +2,26 @@
 
 -{{% import 'icons.html' as icons %}}-
 
-| <nbsp> {: .hide-th } |                                        |
-| -------------------- |----------------------------------------|
-| **Group/Version**     | -{{ app_group }}-/-{{ app_api_version }}-  |
-| **Supported OS**     | -{{ supported_os_versions() }}- |
+| <nbsp> {: .hide-th } |                                           |
+|----------------------|-------------------------------------------|
+| **Group/Version**    | -{{ app_group }}-/-{{ app_api_version }}- |
+| **Supported OS**     | -{{ supported_os_versions() }}-           |
 | **Catalog**          | [nokia-eda/catalog/vmware][manifest]      |
-| **Source Code**      | <small>coming soon</small>             |
 
-[manifest]: https://github.com/nokia-eda/catalog/blob/main/vendors/nokia/apps/vmware/manifest.yaml
+[manifest]: https://docs.eda.dev/
 
-The VMware vSphere plugin integrates VMware vCenter (distributed vSwitches and port groups) with Cloud Connect so fabric resources follow vCenter networking changes.
+The VMware vSphere plugin integrates VMware vCenter distributed vSwitches and port groups with [Cloud Connect](-{{
+ref_app_doc ('connect', 'index.md') }}-). It monitors events in vCenter and orchestrates the necessary resources in
+EDA. 
 
-Full installation and behavior are documented on the [EDA documentation site](https://docs.eda.dev/) under apps > Cloud Connect. This app requires the Cloud Connect core application.
+This app requires the [Cloud Connect](-{{ ref_app_doc ('connect', 'index.md') }}-) core application.
+
+For architecture, installation, operational modes, and troubleshooting, see
+the [VMware vSphere plugin guide](https://docs.eda.dev/user-guide/connect/vmware/vsphere/).
 
 The application provides the following components:
 
-/// tab | Resource Types
+/// tab | Resources
 
 <div class="grid" markdown>
 <div markdown>

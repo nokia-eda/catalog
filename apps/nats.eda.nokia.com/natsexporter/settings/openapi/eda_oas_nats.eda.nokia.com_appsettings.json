@@ -21,7 +21,7 @@
         "exporterCPULimit": {
           "description": "Set the maximum CPU limit for the exporter.",
           "type": "string",
-          "title": "CPU Limit",
+          "title": "CPU limit",
           "default": "1",
           "x-eda-nokia-com": {
             "ui-order-priority": 100
@@ -30,7 +30,7 @@
         "exporterMemoryLimit": {
           "description": "Set the maximum memory limit for the exporter.",
           "type": "string",
-          "title": "Memory Limit",
+          "title": "Memory limit",
           "default": "1Gi",
           "x-eda-nokia-com": {
             "ui-order-priority": 200

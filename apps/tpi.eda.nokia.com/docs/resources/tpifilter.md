@@ -45,8 +45,6 @@ spec:
       kind: VirtualNetwork
 ```
 
-In the EDA UI, **Group** lists the API groups installed on the system, and **Kind** lists the Kinds in the Group selected on the same entry. See [Admission webhook](#admission-webhook) for what happens when that CRD is not installed.
-
 ### Including and ordering columns
 
 `columns` declares which schema columns are kept visible in the exported sheet and, optionally, how they are ordered among their siblings.
@@ -132,6 +130,8 @@ The `columns` include filter does not have this side effect: it only hides colum
 
 Each entry in `apiObjects` can include `labelSelector` to restrict which objects are exported.
 
+In the EDA form, label keys and values are completed from instances of the Group and Kind on that same row. Completions stay off until both are set. The preview of matching objects uses the namespace of the `TPIFilter` itself.
+
 Selectors follow Kubernetes label selector syntax and semantics:
 
 - Multiple entries in `labelSelector` are combined with **OR**
@@ -172,11 +172,7 @@ This is particularly useful as a starting point: export with column hiding, insp
 
 ## Admission webhook
 
-Creating or updating a `TPIFilter` is validated by an admission webhook that checks each referenced API group and kind against the CRDs currently known to the cluster. The webhook runs on the Kubernetes API server, before the object is stored.
-
-While the referenced CRD is not installed, or the group or kind does not match an installed CRD (for example a typo such as `BridegDomain` instead of `BridgeDomain`), the webhook rejects the create or update. `kubectl get tpifilters` does not list that filter. The UI and `edactl get` can still show the attempted resource, because EDA keeps it and retries the create. The rejection itself is written to the `tpi-manager` log.
-
-Once the CRD is installed, or the group or kind is corrected, the next attempt is accepted. `kubectl get tpifilters` then lists the filter.
+Creating or updating a `TPIFilter` is validated by an admission webhook that checks each referenced API group and kind against the CRDs currently known to the cluster.
 
 The webhook maintains an in-memory cache of CRDs, kept up to date in real time via a Kubernetes watch on `CustomResourceDefinition` resources. In the unlikely event a `TPIFilter` referencing a newly-registered CRD is rejected with a "CRD not found" error, restarting the manager forces a fresh cache build:
 

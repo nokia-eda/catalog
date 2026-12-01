@@ -8,17 +8,17 @@ spec:
       - security
     documentation: certchecker/docs
     ociSpecVersion: v1.0.0
-    appImageDigest: sha256:2d1bb52e9ae57cffa06e1a82c9e9da13ec2886cf4841704198bc745ef39961e3
+    appImageDigest: sha256:b1928a6399be97fc56dbce6b09566e08292cadfc729f1ef854b5c3750cb91ebd
   author: nokia
   description: |
-    CertChecker audits TLS certificates across EDA-managed nodes and EDA platform
+    Certificate checker audits TLS certificates across EDA-managed nodes and EDA platform
     components, surfacing expiry and configuration issues via NodeCertificateAudit
     and PlatformCertificateAudit workflow results.
   group: certchecker.eda.nokia.com
-  image: ghcr.io/nokia-eda/apps/certchecker:v7.0.2
+  image: ghcr.io/nokia-eda/apps/certchecker:v8.0.0
   supportedCoreVersions:
-    - "v6.0"
-  title: CertChecker
+    - "v7.0"
+  title: Certificate checker
   version: v1alpha1
   components:
     - crd:
@@ -28,8 +28,10 @@ spec:
         schema: certchecker/openapiv3/eda_oas_certchecker.eda.nokia.com_nodecertificateaudits.json
         workflow: true
         ui:
-          name: Audit Node Certificates
+          name: Audit node certificates
           category: Maintenance
+          nameKey: manifest.ui.name.Audit node certificates
+          categoryKey: manifest.ui.category.Maintenance
         names:
           kind: NodeCertificateAudit
           listKind: NodeCertificateAuditList
@@ -45,8 +47,10 @@ spec:
         schema: certchecker/openapiv3/eda_oas_certchecker.eda.nokia.com_platformcertificateaudits.json
         workflow: true
         ui:
-          name: Audit Platform Certificates
+          name: Audit platform certificates
           category: Maintenance
+          nameKey: manifest.ui.name.Audit platform certificates
+          categoryKey: manifest.ui.category.Maintenance
         names:
           kind: PlatformCertificateAudit
           listKind: PlatformCertificateAuditList
@@ -54,6 +58,8 @@ spec:
           singular: platformcertificateaudit
     - cr:
         path: certchecker/workflows/platformcertificateaudit/core_v1_flowdefinition.yaml
+    - i18n:
+        path: certchecker/i18n/en_US.json
   dependencies:
     - file:
         path: certchecker/api

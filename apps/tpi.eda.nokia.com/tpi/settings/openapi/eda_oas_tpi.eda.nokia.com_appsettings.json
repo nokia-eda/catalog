@@ -20,7 +20,7 @@
       "properties": {
         "cpu": {
           "description": "CPU allocation for the tpi-manager container.\nThis value is used for both container requests and limits.",
-          "title": "tpi-manager CPU",
+          "title": "Tpi-manager CPU",
           "default": "500m",
           "pattern": "^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$",
           "anyOf": [
@@ -37,7 +37,7 @@
         },
         "memory": {
           "description": "Memory allocation for the tpi-manager container.\nThis value is used for both container requests and limits.\nYou may need to raise this on systems with a high amount of CRDs.",
-          "title": "tpi-manager memory",
+          "title": "Tpi-manager memory",
           "default": "1Gi",
           "pattern": "^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$",
           "anyOf": [
@@ -75,7 +75,7 @@
           "description": "Timeout for each TPIStorage reconciliation (reachability probe).",
           "type": "string",
           "format": "duration",
-          "title": "TPIStorage reconciliation timeout",
+          "title": "Tpistorage reconciliation timeout",
           "default": "2m",
           "x-eda-nokia-com": {
             "ui-order-priority": 600

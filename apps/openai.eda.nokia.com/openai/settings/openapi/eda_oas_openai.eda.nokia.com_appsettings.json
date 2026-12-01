@@ -21,7 +21,7 @@
         "apiKey": {
           "description": "OpenAI API Key.",
           "type": "string",
-          "title": "OpenAI API Key",
+          "title": "OpenAI API key",
           "default": "\u003cyour-openai-api-key\u003e"
         }
       },

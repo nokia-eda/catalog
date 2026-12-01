@@ -1,0 +1,88 @@
+{
+  "description": "AppSettings is the Schema for the appsettings API.",
+  "type": "object",
+  "properties": {
+    "apiVersion": {
+      "description": "APIVersion defines the versioned schema of this representation of an object.\nServers should convert recognized schemas to the latest internal value, and\nmay reject unrecognized values.\nMore info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+      "type": "string"
+    },
+    "kind": {
+      "description": "Kind is a string value representing the REST resource this object represents.\nServers may infer this from the endpoint the client submits requests to.\nCannot be updated.\nIn CamelCase.\nMore info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+      "type": "string"
+    },
+    "metadata": {
+      "type": "object"
+    },
+    "spec": {
+      "description": "AppSettingsSpec defines the desired state of AppSettings.",
+      "type": "object",
+      "title": "Specification",
+      "properties": {
+        "edaCredentialsSecret": {
+          "description": "Name of the Secret in the EDA base namespace that holds the EDA\nservice-account credentials used by the operator's REST client.",
+          "type": "string",
+          "title": "EDA Credentials Secret",
+          "default": "slack-eda-credentials",
+          "x-eda-nokia-com": {
+            "ui-order-priority": 300
+          }
+        },
+        "manifestConfigTokenSecret": {
+          "description": "ManifestConfigTokenSecret names the Secret holding the Slack\nconfiguration token used for manifest sync.",
+          "type": "string",
+          "title": "Manifest Config Token Secret",
+          "x-eda-nokia-com": {
+            "ui-order-priority": 700
+          }
+        },
+        "manifestSync": {
+          "description": "ManifestSync enables syncing slash commands to Slack app manifest.",
+          "type": "boolean",
+          "title": "Manifest Sync",
+          "default": false,
+          "x-eda-nokia-com": {
+            "ui-order-priority": 600
+          }
+        },
+        "proxyConfigMapName": {
+          "description": "A config map holding proxy configuration.",
+          "type": "string",
+          "title": "Proxy config",
+          "default": "proxy-config",
+          "x-eda-nokia-com": {
+            "ui-order-priority": 400
+          }
+        },
+        "slackCPULimit": {
+          "description": "Set the CPU limit for the application.",
+          "type": "string",
+          "title": "CPU Limit",
+          "default": "1",
+          "x-eda-nokia-com": {
+            "ui-order-priority": 100
+          }
+        },
+        "slackMemoryLimit": {
+          "description": "Set the memory limit for the application.",
+          "type": "string",
+          "title": "Memory Limit",
+          "default": "1Gi",
+          "x-eda-nokia-com": {
+            "ui-order-priority": 200
+          }
+        },
+        "slackQaApiBase": {
+          "description": "Sets EDA_SLACK_QA_API_BASE on the operator for automated QA against a local Slack Web API stand-in (e.g. Backlot). Leave empty in production.",
+          "type": "string",
+          "title": "QA Slack Web API base (automation only)",
+          "x-eda-nokia-com": {
+            "ui-order-priority": 800
+          }
+        }
+      },
+      "x-eda-nokia-com": {
+        "ui-order-priority": 30
+      }
+    }
+  }
+}

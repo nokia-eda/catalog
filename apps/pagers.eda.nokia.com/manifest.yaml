@@ -1,38 +1,40 @@
 apiVersion: core.eda.nokia.com/v1
 kind: Manifest
 metadata:
-  name: pager-duty
+  name: pagerduty
 spec:
   group: pagers.eda.nokia.com
   version: v1alpha1
   title: Pager Duty
   description: This application creates PagerDuty incidents based on alarms from the network.
-  image: ghcr.io/nokia-eda/apps/pagers:v7.0.2
+  image: ghcr.io/nokia-eda/apps/pagers:v8.0.0
   author: Nokia
   gitPathPrefix: /
   supportedCoreVersions:
-    - "v6.0"
+    - "v7.0"
   appInfo:
-    readme: pager-duty/docs/README.md
-    documentation: pager-duty/docs
-    license: pager-duty/docs/LICENSE.md
+    readme: pagerduty/docs/README.md
+    documentation: pagerduty/docs
+    license: pagerduty/docs/LICENSE.md
     screenshots:
-      - pager-duty/assets/screenshot1.png
+      - pagerduty/assets/screenshot1.png
     categories:
       - "integrations"
-    settings: pager-duty/settings/openapi/eda_oas_pagers.eda.nokia.com_appsettings.json
+    settings: pagerduty/settings/openapi/eda_oas_pagers.eda.nokia.com_appsettings.json
     ociSpecVersion: v1.0.0
-    appImageDigest: sha256:8d1f4d927a3bb56b5bbb5059e495b7a3bcc8f86a171cad809e702db632799647
+    appImageDigest: sha256:6b8e34477274b233df61eb1392af9f2482ff86addbd581defa22c20e8bd8d5ff
   components:
     - crd:
-        path: pager-duty/crds/pagers.eda.nokia.com_pagers.yaml
-        schema: pager-duty/openapiv3/eda_oas_pagers.eda.nokia.com_pagers.json
+        path: pagerduty/crds/pagers.eda.nokia.com_pagers.yaml
+        schema: pagerduty/openapiv3/eda_oas_pagers.eda.nokia.com_pagers.json
         namespaced: true
         api:
           expose: readWrite
         ui:
           category: PagerDuty
           name: Pagers
+          nameKey: manifest.ui.name.Pagers
+          categoryKey: manifest.ui.category.PagerDuty
         kubernetes:
           exportPolicy: all
           importPolicy: all
@@ -42,14 +44,16 @@ spec:
           plural: pagers
           singular: pager
     - crd:
-        path: pager-duty/crds/pagers.eda.nokia.com_clusterpagers.yaml
-        schema: pager-duty/openapiv3/eda_oas_pagers.eda.nokia.com_clusterpagers.json
+        path: pagerduty/crds/pagers.eda.nokia.com_clusterpagers.yaml
+        schema: pagerduty/openapiv3/eda_oas_pagers.eda.nokia.com_clusterpagers.json
         namespaced: false
         api:
           expose: readWrite
         ui:
           category: PagerDuty
-          name: Cluster Pagers
+          name: Cluster pagers
+          nameKey: manifest.ui.name.Cluster pagers
+          categoryKey: manifest.ui.category.PagerDuty
         kubernetes:
           exportPolicy: all
           importPolicy: all
@@ -59,14 +63,18 @@ spec:
           plural: clusterpagers
           singular: clusterpager
     - cr:
-        path: pager-duty/manifests/webhooks.yaml
+        path: pagerduty/operators/controller/config/service.yaml
     - cr:
-        path: pager-duty/manifests/deployment.yaml
+        path: pagerduty/manifests/webhooks.yaml
     - cr:
-        path: pager-duty/alarms/alarms.yaml
+        path: pagerduty/operators/controller/config/deployment.yaml
+    - cr:
+        path: pagerduty/alarms/alarms.yaml
+    - i18n:
+        path: pagerduty/i18n/en_US.json
   dependencies:
     - container:
-        name: pager-duty-controller
-        image: image/pager-duty-controller
+        name: pagerduty-controller
+        image: image/pagerduty-controller
     - file:
-        path: pager-duty/api
+        path: pagerduty/api

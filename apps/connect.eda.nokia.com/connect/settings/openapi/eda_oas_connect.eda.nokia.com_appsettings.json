@@ -21,31 +21,31 @@
         "interfaceControllerCpuLimit": {
           "description": "The cpu limit for the connect-interface-controller pod.",
           "type": "string",
-          "title": "Interface Controller Pod CPU Limit",
+          "title": "Interface controller pod CPU limit",
           "default": "1"
         },
         "interfaceControllerGraceTimer": {
           "description": "The GraceTimer employed by the Interface Controller when LLDP information disappears from the Interface before acting upon that (in seconds).",
           "type": "string",
-          "title": "Interface Controller GraceTimer",
+          "title": "Interface controller GraceTimer",
           "default": "10"
         },
         "interfaceControllerMemoryLimit": {
           "description": "The memory limit for the connect-interface-controller pod.",
           "type": "string",
-          "title": "Interface Controller Pod Memory Limit",
+          "title": "Interface controller pod memory limit",
           "default": "2Gi"
         },
         "pluginControllerCpuLimit": {
           "description": "The cpu limit for the connect-plugin-controller pod.",
           "type": "string",
-          "title": "Plugin Controller Pod CPU Limit",
+          "title": "Plugin controller pod CPU limit",
           "default": "500m"
         },
         "pluginControllerMemoryLimit": {
           "description": "The memory limit for the connect-plugin-controller pod.",
           "type": "string",
-          "title": "Plugin Controller Pod Memory Limit",
+          "title": "Plugin controller pod memory limit",
           "default": "128Mi"
         }
       },

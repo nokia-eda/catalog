@@ -8,11 +8,13 @@ spec:
       - security
     documentation: microsegmentation/docs
     ociSpecVersion: v1.0.0
-    appImageDigest: sha256:b436cc2923ffb155b642305946c969e3743b4f6f0989aea9923ebf26c8f12147
+    appImageDigest: sha256:d4a7f7690727bc7441276e23fff8fe4ea779eac71b916c947751a37aff655be1
   author: Nokia
   dependencies:
     - file:
         path: utils/
+    - file:
+        path: core/pysrc
     - file:
         path: common/
     - file:
@@ -26,9 +28,9 @@ spec:
     - file:
         path: filters/intents/common/filterqoscommon.py
     - file:
-        path: filters/intents/common/imports.py
-    - file:
         path: protocols/api/v2/pysrc
+    - file:
+        path: routingpolicies/api/v1/pysrc
     - file:
         path: microsegmentation/api/v1alpha1/pysrc
     - container:
@@ -36,19 +38,22 @@ spec:
         name: grouptagpoolsetup
   description: Micro segmentation
   group: microsegmentation.eda.nokia.com
-  image: ghcr.io/nokia-eda/apps/microsegmentation:v7.0.2
+  image: ghcr.io/nokia-eda/apps/microsegmentation:v8.0.0
   requirements:
     - appId: services.eda.nokia.com
-      version: v7.0.2
+      version: v8.0.0
     - appId: routingpolicies.eda.nokia.com
-      version: v7.0.2
+      version: v8.0.0
     - appId: interfaces.eda.nokia.com
-      version: v7.0.2
+      version: v8.0.0
+    - appId: components.eda.nokia.com
+      version: v8.0.0
   supportedCoreVersions:
-    - "v6.0"
+    - "v7.0"
   supportedEndpoints:
-    - "srl:0.0.0"
     - "srl:26.3.*"
+    - "srl:26.7.*"
+    - "srl:26.10.*"
   title: Micro Segmentation
   version: v1alpha1
   components:
@@ -62,7 +67,8 @@ spec:
         workflow: true
         namespaced: true
         ui:
-          name: Group Tag Pool Setup
+          name: Group tag pool setup
+          nameKey: manifest.ui.name.Group tag pool setup
         names:
           kind: GroupTagPoolSetup
           listKind: GroupTagPoolSetupList
@@ -74,9 +80,11 @@ spec:
         path: microsegmentation/crds/microsegmentation.eda.nokia.com_grouptags.yaml
         schema: microsegmentation/openapiv3/eda_oas_microsegmentation.eda.nokia.com_grouptags.json
         ui:
-          category: Micro Segmentation
-          name: Group Tags
+          category: Micro segmentation
+          name: Group tags
           icon: Tag
+          nameKey: manifest.ui.name.Group tags
+          categoryKey: manifest.ui.category.Micro segmentation
         names:
           kind: GroupTag
           listKind: GroupTagList
@@ -88,9 +96,11 @@ spec:
         path: microsegmentation/crds/microsegmentation.eda.nokia.com_associationpolicies.yaml
         schema: microsegmentation/openapiv3/eda_oas_microsegmentation.eda.nokia.com_associationpolicies.json
         ui:
-          category: Micro Segmentation
-          name: Group Tag Association Policies
+          category: Micro segmentation
+          name: Group tag association policies
           icon: ProfileAssign
+          nameKey: manifest.ui.name.Group tag association policies
+          categoryKey: manifest.ui.category.Micro segmentation
         names:
           kind: AssociationPolicy
           listKind: AssociationPolicyList
@@ -102,9 +112,11 @@ spec:
         path: microsegmentation/crds/microsegmentation.eda.nokia.com_microsegmentationpolicies.yaml
         schema: microsegmentation/openapiv3/eda_oas_microsegmentation.eda.nokia.com_microsegmentationpolicies.json
         ui:
-          category: Micro Segmentation
-          name: Micro Segmentation Policies
+          category: Micro segmentation
+          name: Micro segmentation policies
           icon: FilterAdd
+          nameKey: manifest.ui.name.Micro segmentation policies
+          categoryKey: manifest.ui.category.Micro segmentation
         names:
           kind: MicroSegmentationPolicy
           listKind: MicroSegmentationPolicyList
@@ -174,10 +186,22 @@ spec:
     - view:
         path: microsegmentation/ui/grouptag-dashboard.json
         ui:
-          category: Micro Segmentation
-          name: Group Tags
+          category: Micro segmentation
+          name: Group tags
+          nameKey: manifest.ui.name.Group tags
+          categoryKey: manifest.ui.category.Micro segmentation
     - view:
         path: microsegmentation/ui/microsegmentationpolicy-dashboard.json
         ui:
-          category: Micro Segmentation
-          name: Micro Segmentation Policies
+          category: Micro segmentation
+          name: Micro segmentation policies
+          nameKey: manifest.ui.name.Micro segmentation policies
+          categoryKey: manifest.ui.category.Micro segmentation
+    - i18n:
+        path: microsegmentation/i18n/en_US.json
+    - dbSchema:
+        schema: microsegmentation/dbschema/openapi/eda_oas_microsegmentation.eda.nokia.com_microsegmentationpolicynetworkinstanceentrystatistics.json
+        table: .namespace.node.normal.microsegmentation_eda_nokia_com.v1alpha1.microsegmentationpolicy.statistics.networkinstance.entry
+    - dbSchema:
+        schema: microsegmentation/dbschema/openapi/eda_oas_microsegmentation.eda.nokia.com_grouptagestaterows.json
+        table: .namespace.node.normal.microsegmentation_eda_nokia_com.v1alpha1.grouptag

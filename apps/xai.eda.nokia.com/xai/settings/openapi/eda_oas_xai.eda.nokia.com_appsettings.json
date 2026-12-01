@@ -21,13 +21,13 @@
         "apiKey": {
           "description": "xAI API Key.",
           "type": "string",
-          "title": "xAI API Key",
+          "title": "xAI API key",
           "default": "\u003cyour-xai-api-key\u003e"
         },
         "openAIEmbeddingsKey": {
           "description": "OpenAI Embeddings API Key.",
           "type": "string",
-          "title": "OpenAI Embeddings API Key",
+          "title": "OpenAI embeddings API key",
           "default": "\u003cyour-openai-embeddings-api-key\u003e"
         }
       },

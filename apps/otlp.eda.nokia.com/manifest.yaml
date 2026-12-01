@@ -7,32 +7,34 @@ spec:
   version: v1alpha1
   title: OTLP Exporter
   description: Publish EDA metrics to an OpenTelemetry receiver.
-  image: ghcr.io/nokia-eda/apps/otlp:v7.0.2
+  image: ghcr.io/nokia-eda/apps/otlp:v8.0.0
   author: Nokia
   gitPathPrefix: /
   supportedCoreVersions:
-    - "v6.0"
+    - "v7.0"
   appInfo:
-    readme: otlp-exporter/README.md
-    documentation: otlp-exporter/docs
+    readme: otlpexporter/README.md
+    documentation: otlpexporter/docs
     license: LICENSE
     screenshots:
-      - otlp-exporter/assets/logo.png
+      - otlpexporter/assets/logo.png
     categories:
       - "integrations"
-    settings: otlp-exporter/settings/openapi/eda_oas_otlp.eda.nokia.com_appsettings.json
+    settings: otlpexporter/settings/openapi/eda_oas_otlp.eda.nokia.com_appsettings.json
     ociSpecVersion: v1.0.0
-    appImageDigest: sha256:cafc626d30f7e4bba1cf1114bea7104dedf5e1ae6e072ca7e6a5c0a0dc3327eb
+    appImageDigest: sha256:10db4f15bc2c8460f03a48565fff6e3b60d50d46a4611ba09fa044d82f8ce060
   components:
     - crd:
-        path: otlp-exporter/crds/otlp.eda.nokia.com_metricexports.yaml
-        schema: otlp-exporter/openapiv3/eda_oas_otlp.eda.nokia.com_metricexports.json
+        path: otlpexporter/crds/otlp.eda.nokia.com_metricexports.yaml
+        schema: otlpexporter/openapiv3/eda_oas_otlp.eda.nokia.com_metricexports.json
         namespaced: true
         api:
           expose: readWrite
         ui:
           category: OpenTelemetry
-          name: Metric Export
+          name: Metric export
+          nameKey: manifest.ui.name.Metric export
+          categoryKey: manifest.ui.category.OpenTelemetry
         kubernetes:
           exportPolicy: all
           importPolicy: all
@@ -42,14 +44,16 @@ spec:
           plural: metricexports
           singular: metricexport
     - crd:
-        path: otlp-exporter/crds/otlp.eda.nokia.com_clustermetricexports.yaml
-        schema: otlp-exporter/openapiv3/eda_oas_otlp.eda.nokia.com_clustermetricexports.json
+        path: otlpexporter/crds/otlp.eda.nokia.com_clustermetricexports.yaml
+        schema: otlpexporter/openapiv3/eda_oas_otlp.eda.nokia.com_clustermetricexports.json
         namespaced: false
         api:
           expose: readWrite
         ui:
           category: OpenTelemetry
-          name: Cluster Metric Export
+          name: Cluster metric export
+          nameKey: manifest.ui.name.Cluster metric export
+          categoryKey: manifest.ui.category.OpenTelemetry
         kubernetes:
           exportPolicy: all
           importPolicy: all
@@ -59,14 +63,16 @@ spec:
           plural: clustermetricexports
           singular: clustermetricexport
     - crd:
-        path: otlp-exporter/crds/otlp.eda.nokia.com_receivers.yaml
-        schema: otlp-exporter/openapiv3/eda_oas_otlp.eda.nokia.com_receivers.json
+        path: otlpexporter/crds/otlp.eda.nokia.com_receivers.yaml
+        schema: otlpexporter/openapiv3/eda_oas_otlp.eda.nokia.com_receivers.json
         namespaced: true
         api:
           expose: readWrite
         ui:
           category: OpenTelemetry
           name: Receiver
+          nameKey: manifest.ui.name.Receiver
+          categoryKey: manifest.ui.category.OpenTelemetry
         kubernetes:
           exportPolicy: all
           importPolicy: all
@@ -76,14 +82,16 @@ spec:
           plural: receivers
           singular: receiver
     - crd:
-        path: otlp-exporter/crds/otlp.eda.nokia.com_clusterreceivers.yaml
-        schema: otlp-exporter/openapiv3/eda_oas_otlp.eda.nokia.com_clusterreceivers.json
+        path: otlpexporter/crds/otlp.eda.nokia.com_clusterreceivers.yaml
+        schema: otlpexporter/openapiv3/eda_oas_otlp.eda.nokia.com_clusterreceivers.json
         namespaced: false
         api:
           expose: readWrite
         ui:
           category: OpenTelemetry
-          name: Cluster Receiver
+          name: Cluster receiver
+          nameKey: manifest.ui.name.Cluster receiver
+          categoryKey: manifest.ui.category.OpenTelemetry
         kubernetes:
           exportPolicy: all
           importPolicy: all
@@ -93,14 +101,18 @@ spec:
           plural: clusterreceivers
           singular: clusterreceiver
     - cr:
-        path: otlp-exporter/manifests/webhooks.yaml
+        path: otlpexporter/operators/controller/config/service.yaml
     - cr:
-        path: otlp-exporter/manifests/deployment.yaml
+        path: otlpexporter/manifests/webhooks.yaml
     - cr:
-        path: otlp-exporter/alarms/alarms.yaml
+        path: otlpexporter/operators/controller/config/deployment.yaml
+    - cr:
+        path: otlpexporter/alarms/alarms.yaml
+    - i18n:
+        path: otlpexporter/i18n/en_US.json
   dependencies:
     - container:
         name: otlp-exporter-controller
         image: image/otlp-exporter-controller
     - file:
-        path: otlp-exporter/api
+        path: otlpexporter/api

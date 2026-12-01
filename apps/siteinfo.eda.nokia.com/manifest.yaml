@@ -7,7 +7,7 @@ spec:
   version: v1
   title: Site Information
   description: "This application provides resources describing the environment at a given site. \n\nThis includes managing DNS, host and domain names, banners and MOTD messages, and other site-specific information.\n"
-  image: ghcr.io/nokia-eda/apps/siteinfo:v7.0.2
+  image: ghcr.io/nokia-eda/apps/siteinfo:v8.0.0
   author: Nokia
   gitReference: 1da44402c90fbeba1161ccb8ea3350ef0353843d
   gitPathPrefix: /
@@ -17,21 +17,25 @@ spec:
     - "srl:25.7.*"
     - "srl:25.10.*"
     - "srl:26.3.*"
+    - "srl:26.7.*"
+    - "srl:26.10.*"
     - "sros:24.10.r4+"
     - "sros:25.3.r2+"
     - "sros:25.7.*"
     - "sros:25.10.*"
     - "sros:26.3.*"
-    - "eos:4.33.2f:beta"
-    - "nxos:10.5.2:alpha"
+    - "sros:26.7.*"
+    - "sros:26.10.*"
+    - "eos:4.36.2f:beta"
+    - "cumulus:5.16.5:beta"
   supportedCoreVersions:
-    - "v6.0"
+    - "v7.0"
   appInfo:
     documentation: siteinfo/docs
     categories:
       - "system"
     ociSpecVersion: v1.0.0
-    appImageDigest: sha256:0a19e16d978f0187aa545e6467caef35486b05e4b92ec41dabcadd8aae9ac597
+    appImageDigest: sha256:87eb4c93a3c08fe05820ef659dfd0517e94e26bfedca0753900341e33a8e25cc
   components:
     - crd:
         path: siteinfo/crds/siteinfo.eda.nokia.com_banners.yaml
@@ -42,6 +46,8 @@ spec:
           category: Management
           name: Banners
           icon: TextOutline
+          nameKey: manifest.ui.name.Banners
+          categoryKey: manifest.ui.category.Management
         conversionScript: siteinfo/intents/banner/conversion_v1.py
         names:
           kind: Banner
@@ -73,9 +79,11 @@ spec:
         path: siteinfo/crds/siteinfo.eda.nokia.com_defaultmtus.yaml
         schema: siteinfo/openapiv3/eda_oas_siteinfo.eda.nokia.com_defaultmtus.json
         ui:
-          category: Site Profiles
+          category: Site profiles
           name: Default MTU
           icon: Port
+          nameKey: manifest.ui.name.Default MTU
+          categoryKey: manifest.ui.category.Site profiles
         conversionScript: siteinfo/intents/defaultmtu/conversion_v1.py
         names:
           kind: DefaultMTU
@@ -93,9 +101,11 @@ spec:
         path: siteinfo/crds/siteinfo.eda.nokia.com_systemloadbalancers.yaml
         schema: siteinfo/openapiv3/eda_oas_siteinfo.eda.nokia.com_systemloadbalancers.json
         ui:
-          category: Site Profiles
-          name: Load Balancing
+          category: Site profiles
+          name: Load balancing
           icon: Traffic
+          nameKey: manifest.ui.name.Load balancing
+          categoryKey: manifest.ui.category.Site profiles
         conversionScript: siteinfo/intents/systemloadbalancer/conversion_v1.py
         names:
           kind: SystemLoadBalancer
@@ -130,8 +140,10 @@ spec:
         schema: siteinfo/openapiv3/eda_oas_siteinfo.eda.nokia.com_dnsclients.json
         ui:
           category: Management
-          name: DNS Clients
+          name: DNS clients
           icon: FindCircle
+          nameKey: manifest.ui.name.DNS clients
+          categoryKey: manifest.ui.category.Management
         names:
           kind: DNSClient
           listKind: DNSClientList
@@ -157,6 +169,8 @@ spec:
         trigger:
           kind: DNSClientState
         type: state
+    - i18n:
+        path: siteinfo/i18n/en_US.json
   dependencies:
     - file:
         path: siteinfo/intents
@@ -166,6 +180,8 @@ spec:
         path: common/
     - file:
         path: utils/
+    - file:
+        path: core/pysrc
     - file:
         path: routing/api/v1/pysrc
     - file:

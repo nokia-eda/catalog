@@ -8,16 +8,16 @@ spec:
   title: Discord
   author: nokia
   description: Sample description
-  image: ghcr.io/nokia-eda/apps/discord:v7.0.2
+  image: ghcr.io/nokia-eda/apps/discord:v8.0.0
   supportedCoreVersions:
-    - "v6.0"
+    - "v7.0"
   appInfo:
     categories:
       - integrations
     documentation: discord/docs
     settings: discord/settings/openapi/eda_oas_discord.eda.nokia.com_appsettings.json
     ociSpecVersion: v1.0.0
-    appImageDigest: sha256:e5deac2d0b9cbb444058eef85ff7aea88c57023a9adb9dce9b169fca433fd8b6
+    appImageDigest: sha256:8cfeffd2a25d77b15548510d2b11f7d610ae5e69315067e243835b4269daaf03
   components:
     - crd:
         api:
@@ -27,6 +27,8 @@ spec:
         ui:
           category: Discord
           name: Bots
+          nameKey: manifest.ui.name.Bots
+          categoryKey: manifest.ui.category.Discord
         names:
           kind: Bot
           listKind: BotList
@@ -39,7 +41,9 @@ spec:
         schema: discord/openapiv3/eda_oas_discord.eda.nokia.com_slashcommands.json
         ui:
           category: Discord
-          name: Slash Commands
+          name: Slash commands
+          nameKey: manifest.ui.name.Slash commands
+          categoryKey: manifest.ui.category.Discord
         names:
           kind: SlashCommand
           listKind: SlashCommandList
@@ -53,13 +57,17 @@ spec:
         ui:
           category: Discord
           name: Notifications
+          nameKey: manifest.ui.name.Notifications
+          categoryKey: manifest.ui.category.Discord
         names:
           kind: Notification
           listKind: NotificationList
           plural: notifications
           singular: notification
     - cr:
-        path: discord/manifests/deployment.yaml
+        path: discord/operators/controller/config/deployment.yaml
+    - i18n:
+        path: discord/i18n/en_US.json
   dependencies:
     - container:
         image: image/discord-controller

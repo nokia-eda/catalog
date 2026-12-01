@@ -8,7 +8,7 @@ spec:
   title: Security
   description: |
     This application provides resources related to security for various Network Operating Systems.
-  image: ghcr.io/nokia-eda/apps/security:v7.0.2
+  image: ghcr.io/nokia-eda/apps/security:v8.0.0
   gitReference: 1da44402c90fbeba1161ccb8ea3350ef0353843d
   gitPathPrefix: /
   author: Nokia
@@ -16,23 +16,26 @@ spec:
     documentation: security/docs
     categories:
       - "system"
+      - "security"
     ociSpecVersion: v1.0.0
-    appImageDigest: sha256:b1ff5843c66f3b0164b2ee5a1a441923d9d090024294dee55a26ec21ca505d14
+    appImageDigest: sha256:872e81069b48b686db2df19355d2ffb8c45211743e760bad4b189c8d127bebc7
   supportedEndpoints:
     - "srl:24.10.*"
     - "srl:25.3.*"
     - "srl:25.7.*"
     - "srl:25.10.*"
     - "srl:26.3.*"
+    - "srl:26.7.*"
+    - "srl:26.10.*"
     - "sros:24.10.r4+"
     - "sros:25.3.r2+"
     - "sros:25.7.*"
     - "sros:25.10.*"
     - "sros:26.3.*"
-    - "eos:4.33.2f:beta"
-    - "nxos:10.5.2:alpha"
+    - "sros:26.7.*"
+    - "sros:26.10.*"
   supportedCoreVersions:
-    - "v6.0"
+    - "v7.0"
   components:
     - crd:
         path: security/crds/security.eda.nokia.com_keychains.yaml
@@ -41,6 +44,8 @@ spec:
           category: Secrets
           name: Keychains
           icon: SecretKeys
+          nameKey: manifest.ui.name.Keychains
+          categoryKey: manifest.ui.category.Secrets
         api:
           expose: readWrite
         conversionScript: security/intents/keychain/conversion_v1.py
@@ -54,8 +59,10 @@ spec:
         schema: security/openapiv3/eda_oas_security.eda.nokia.com_keychaindeployments.json
         ui:
           category: Secrets
-          name: Keychain Deployments
+          name: Keychain deployments
           icon: Deploy
+          nameKey: manifest.ui.name.Keychain deployments
+          categoryKey: manifest.ui.category.Secrets
         api:
           expose: readWrite
         conversionScript: security/intents/keychaindeployment/conversion_v1.py
@@ -74,6 +81,8 @@ spec:
         type: config
         trigger:
           kind: KeychainDeployment
+    - i18n:
+        path: security/i18n/en_US.json
   dependencies:
     - file:
         path: security/intents
@@ -84,7 +93,9 @@ spec:
     - file:
         path: utils/
     - file:
+        path: core/pysrc
+    - file:
         path: security/api/v1/pysrc
   requirements:
     - appId: interfaces.eda.nokia.com
-      version: v7.0.2
+      version: v8.0.0

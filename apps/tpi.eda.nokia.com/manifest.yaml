@@ -7,36 +7,45 @@ spec:
     categories:
       - integrations
     documentation: tpi/docs
+    readme: tpi/README.md
+    license: LICENSE
     settings: tpi/settings/openapi/eda_oas_tpi.eda.nokia.com_appsettings.json
     ociSpecVersion: v1.0.0
-    appImageDigest: sha256:0fa66e0f45aff376bc210d7f334227554fab07b3e8082f28397806a65a69e704
-  author: nokia
+    appImageDigest: sha256:08bc072792ad30dcfef0ecefc7358457c744b4c25ce4bb21a45826a6a02c940a
+  author: Nokia
   description: Import and export EDA objects via TPI (xlsx-based batch processing)
+  gitPathPrefix: /
   group: tpi.eda.nokia.com
-  image: ghcr.io/nokia-eda/apps/tpi:v2.0.0
+  image: ghcr.io/nokia-eda/apps/tpi:v8.0.0
   supportedCoreVersions:
-    - v6.0
+    - "v7.0"
   title: TPI
   version: v1
   components:
     - cr:
-        path: tpi/workflows/tpiexport.yaml
+        path: tpi/workflows/tpiexport/core_v1_flowdefinition.yaml
     - cr:
-        path: tpi/workflows/tpiimport.yaml
+        path: tpi/workflows/tpiimport/core_v1_flowdefinition.yaml
     - cr:
-        path: tpi/workflows/tpiimportdryrun.yaml
-    - cr:
-        path: tpi/tpi-manager.yaml
+        path: tpi/workflows/tpiimportdryrun/core_v1_flowdefinition.yaml
     - cr:
         path: tpi/config/tpi-config.yaml
+    - cr:
+        path: tpi/operators/controller/config/service.yaml
+    - cr:
+        path: tpi/manifests/webhook.yaml
+    - cr:
+        path: tpi/operators/controller/config/deployment.yaml
     - crd:
         api:
           expose: readWrite
         path: tpi/crds/tpi.eda.nokia.com_tpiexports.yaml
         schema: tpi/openapiv3/eda_oas_tpi.eda.nokia.com_tpiexports.json
+        namespaced: true
         workflow: true
         ui:
-          name: TPI Export
+          name: TPI export
+          nameKey: manifest.ui.name.TPI export
         names:
           kind: TPIExport
           listKind: TPIExportList
@@ -47,9 +56,11 @@ spec:
           expose: readWrite
         path: tpi/crds/tpi.eda.nokia.com_tpiimports.yaml
         schema: tpi/openapiv3/eda_oas_tpi.eda.nokia.com_tpiimports.json
+        namespaced: true
         workflow: true
         ui:
-          name: TPI Import
+          name: TPI import
+          nameKey: manifest.ui.name.TPI import
         names:
           kind: TPIImport
           listKind: TPIImportList
@@ -60,12 +71,15 @@ spec:
           expose: readWrite
         path: tpi/crds/tpi.eda.nokia.com_tpifilters.yaml
         schema: tpi/openapiv3/eda_oas_tpi.eda.nokia.com_tpifilters.json
+        namespaced: true
         kubernetes:
           importPolicy: all
           exportPolicy: all
         ui:
           category: TPI
-          name: TPI Filter
+          name: TPI filter
+          nameKey: manifest.ui.name.TPI filter
+          categoryKey: manifest.ui.category.TPI
         names:
           kind: TPIFilter
           listKind: TPIFilterList
@@ -76,12 +90,15 @@ spec:
           expose: readWrite
         path: tpi/crds/tpi.eda.nokia.com_tpis.yaml
         schema: tpi/openapiv3/eda_oas_tpi.eda.nokia.com_tpis.json
+        namespaced: true
         kubernetes:
           importPolicy: all
           exportPolicy: all
         ui:
           category: TPI
           name: TPI
+          nameKey: manifest.ui.name.TPI
+          categoryKey: manifest.ui.category.TPI
         names:
           kind: TPI
           listKind: TPIList
@@ -92,12 +109,15 @@ spec:
           expose: readWrite
         path: tpi/crds/tpi.eda.nokia.com_tpistorages.yaml
         schema: tpi/openapiv3/eda_oas_tpi.eda.nokia.com_tpistorages.json
+        namespaced: true
         kubernetes:
           importPolicy: all
           exportPolicy: all
         ui:
           category: TPI
-          name: TPI Storage
+          name: TPI storage
+          nameKey: manifest.ui.name.TPI storage
+          categoryKey: manifest.ui.category.TPI
         names:
           kind: TPIStorage
           listKind: TPIStorageList
@@ -108,17 +128,19 @@ spec:
           expose: readWrite
         path: tpi/crds/tpi.eda.nokia.com_tpiimportdryruns.yaml
         schema: tpi/openapiv3/eda_oas_tpi.eda.nokia.com_tpiimportdryruns.json
+        namespaced: true
         workflow: true
         ui:
-          name: TPI Import Dry Run
+          name: TPI import dry run
+          nameKey: manifest.ui.name.TPI import dry run
         names:
           kind: TPIImportDryRun
           listKind: TPIImportDryRunList
           plural: tpiimportdryruns
           singular: tpiimportdryrun
+    - i18n:
+        path: tpi/i18n/en_US.json
   dependencies:
-    - file:
-        path: tpi/api/v1/pysrc
     - file:
         path: tpi/api
     - container:
